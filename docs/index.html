@@ -341,6 +341,15 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <li><b>Tidy inside zones.</b> When the map has zones, <b>Tidy &gt; Whole map</b> arranges the nodes outside every zone as usual and arranges each zone's nodes inside that zone: every tree in the zone gets the layout you chose, and the trees (a lone node counts as one) sit in rows from left to right, wrapping at the zone's width. A zone keeps its corner and width and grows only as tall as it needs. A zone that grows into the one above it moves down with its nodes. Tidy on a selected branch does not look at zones. A zone that holds other zones is left alone.</li>
     <li>Zones are saved in the map file (the <code>zones</code> key), are included in PNG and SVG exports and show faintly on the minimap. They are hidden while the Date Axis is on. A map with no zones is saved exactly as before.</li>
   </ul>
+  <h3 id="shapes">Node shapes</h3>
+  <p>Every node is a rounded box until you say otherwise. A node can instead be a <b>pill</b>, a <b>square</b>, an <b>ellipse</b>, a <b>database</b> (a cylinder), a <b>hexagon</b>, a <b>diamond</b> or a <b>document</b> (a box with a folded corner), which helps a diagram say what each thing is: a data store, a service, a decision, a file.</p>
+  <ul>
+    <li><b>Set one</b> by right-clicking a node, choosing <b>Node shape</b> and picking one from the list (the current one is ticked; <b>Rounded</b> puts it back). Select several nodes (Ctrl+click) first and the right-click list changes them all. Ctrl+K finds each shape too.</li>
+    <li>A shape belongs to that one node. Its children do not follow it.</li>
+    <li>Colour, status, due date and tags look the same on every shape. Links still join at the edge of the node. Keep diamond labels short: the points need room.</li>
+    <li>The <b>Date Axis</b> keeps its own markers and bars, so shapes show only on the normal map. They are drawn in PNG and SVG exports, copied with copy and paste, and saved in the map file (the <code>shape</code> key). A map that uses none is saved exactly as before.</li>
+    <li>Both controls are specialist items: <b>Simple Menus</b> hides them.</li>
+  </ul>
   <figure><img src="img/balanced.png" alt="A balanced tree layout" loading="lazy"><figcaption>Balanced tree: branches fan out on both sides of the root.</figcaption></figure>
   <p><b>Snap to grid</b> (Settings) keeps manual layouts neat. <b>Lane Bands</b> do the same job on the Date Axis. <b>Fit All</b> (<kbd>F</kbd>) and <b>Centre</b> (<kbd>Home</kbd>) help you find your way back.</p>
 </section>
@@ -865,8 +874,8 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>Publishing a release (maintainers).</b> Replace <code>MindLoom.html</code>, update the version and notes in <code>version.json</code> and the header of <code>README.md</code>, commit, and update <code>main</code>.</li>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
-  <pre><code>{ "version": "1.62.1", "date": "2026-11-25", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.62.1. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <pre><code>{ "version": "1.63.0", "date": "2026-11-30", "notes": "What changed" }</code></pre>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.63.0. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>

@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.62.1)
+# MINDLOOM FEATURES (v1.63.0)
 
 https://healeychris.github.io/MindLoom/
 
@@ -10,7 +10,16 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.62.1
+WHAT'S NEW IN 1.63.0
+
+Node shapes: a node can be a pill, square, ellipse, database (cylinder), hexagon, diamond or document
+  Right-click a node, choose Node shape and pick one (the current one is ticked). Select several nodes first to change them all
+  A shape belongs to that one node: its children do not follow it. Rounded puts it back to the usual box
+  The Date Axis keeps its own markers. Shapes are drawn in PNG and SVG exports and are saved in the map file
+  Hidden by Simple Menus. A map that uses no shapes is saved exactly as before
+
+
+EARLIER IN 1.62.1
 
 Licence added (PolyForm Internal Use 1.0.0). It is shown in About and in the LICENSE file. No change to how the app works.
 

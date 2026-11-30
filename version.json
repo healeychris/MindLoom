@@ -1,1 +1,1 @@
-{"version": "1.62.1", "date": "2026-11-25", "notes": "MindLoom is now licensed under the PolyForm Internal Use License 1.0.0: free to use at work or at home, but not for resale or redistribution. The licence is shown in About and in the LICENSE file."}
+{"version": "1.63.0", "date": "2026-11-30", "notes": "Node shapes: a node can now be a pill, square, ellipse, database, hexagon, diamond or document, set one node at a time from the details panel or a Node shape submenu in the right-click menu. The Date Axis keeps its own markers. The size budget is now 1 MB."}

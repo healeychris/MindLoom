@@ -251,6 +251,29 @@
   .node.search-dim { opacity:0.12; }
   .node.link-source { box-shadow:0 0 0 2px rgba(255,200,60,0.7), 0 0 20px rgba(255,200,60,0.25); }
   .node.is-root { border-style:double; border-width:3px; }
+  /* Node shapes (203-shapes.js). The database cap height (14px) matches DB_RY in 010-core.js */
+  .node.shp-pill { border-radius:999px; padding-left:20px; padding-right:20px; }
+  .node.shp-square { border-radius:0; }
+  .node.shp-ellipse { border-radius:50%; padding:10px 26px; }
+  .node.shp-database { border-radius:50% / 14px; padding:24px 18px 12px; }
+  .node.shp-database::after { content:''; position:absolute; left:-2px; right:-2px; top:-2px; height:28px; border-radius:50%; border:0 solid; border-bottom-width:2px; border-color:inherit; pointer-events:none; }
+  /* Hexagon, diamond and document are cut with clip-path on two layers: ::before is the border colour, ::after the fill (--shc and --shb are set in 070-render.js).
+     The node itself stays transparent so its badges are not clipped; selection and the critical glow use drop-shadow, which follows the shape. 14px and 16px match SHAPE_CUT and SHAPE_FOLD. */
+  .node.shp-hexagon, .node.shp-diamond, .node.shp-document { background:transparent !important; border-color:transparent !important; box-shadow:none !important; isolation:isolate; }
+  .node.shp-hexagon::before, .node.shp-diamond::before, .node.shp-document::before, .node.shp-hexagon::after, .node.shp-diamond::after, .node.shp-document::after { content:''; position:absolute; z-index:-1; pointer-events:none; }
+  .node.shp-hexagon::before, .node.shp-diamond::before, .node.shp-document::before { inset:-2px; background:var(--shc); }
+  .node.shp-hexagon::after, .node.shp-diamond::after, .node.shp-document::after { inset:0; background:var(--shb); }
+  .node.shp-hexagon { padding:8px 26px; }
+  .node.shp-hexagon::before { clip-path:polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); }
+  .node.shp-hexagon::after { clip-path:polygon(12px 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0 50%); }
+  .node.shp-diamond { padding:16px 46px; }
+  .node.shp-diamond::before { clip-path:polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .node.shp-diamond::after { clip-path:polygon(50% 3px, calc(100% - 5px) 50%, 50% calc(100% - 3px), 5px 50%); }
+  .node.shp-document { padding:8px 22px 8px 14px; }
+  .node.shp-document::before { clip-path:polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%); }
+  .node.shp-document::after { clip-path:polygon(0 0, calc(100% - 15px) 0, 100% 15px, 100% 100%, 0 100%); }
+  .node.shp-hexagon.selected, .node.shp-diamond.selected, .node.shp-document.selected { filter:drop-shadow(0 0 2px var(--accent)) drop-shadow(0 0 3px var(--accent)); }
+  .node.shp-hexagon.crit, .node.shp-diamond.crit, .node.shp-document.crit { filter:drop-shadow(0 0 4px rgba(245,197,24,0.9)); }
   .node .label { outline:none; flex:1; min-width:0; white-space:nowrap; }
   .node .label[contenteditable="true"] { cursor:text; background:rgba(0,0,0,0.25); border-radius:3px; padding:1px 3px; margin:-1px -3px; }
   .node.collapsed { opacity:0.65; }
@@ -1930,6 +1953,14 @@ const COMMANDS=[
   {id:"ctx.pasteSelection",fn:"pasteSelection",label:"Paste as child",hint:"Ctrl+V",tip:"Paste a copied branch (or plain text) under this node"},
   {id:"ctx.duplicateSelected",fn:"duplicateSelected",label:"Duplicate",tip:"Copy the selected node together with everything beneath it"},
   {id:"ctx.openShiftDates",fn:"openShiftDates",label:"Shift dates&hellip;",tip:"Move the dates of the selected branch (and nodes linked to it) by days, weeks or months"},
+  {id:"ctx.shapeRounded",fn:"setShape",args:[""],adv:true,elId:"cx-sh-rounded",label:"Rounded",tip:"Draw this node (or all selected nodes) as the usual rounded box"},
+  {id:"ctx.shapePill",fn:"setShape",args:["pill"],adv:true,elId:"cx-sh-pill",label:"Pill",tip:"Draw this node (or all selected nodes) as a pill"},
+  {id:"ctx.shapeSquare",fn:"setShape",args:["square"],adv:true,elId:"cx-sh-square",label:"Square",tip:"Draw this node (or all selected nodes) as a square-cornered box"},
+  {id:"ctx.shapeEllipse",fn:"setShape",args:["ellipse"],adv:true,elId:"cx-sh-ellipse",label:"Ellipse",tip:"Draw this node (or all selected nodes) as an ellipse"},
+  {id:"ctx.shapeDatabase",fn:"setShape",args:["database"],adv:true,elId:"cx-sh-database",label:"Database",tip:"Draw this node (or all selected nodes) as a database cylinder"},
+  {id:"ctx.shapeHexagon",fn:"setShape",args:["hexagon"],adv:true,elId:"cx-sh-hexagon",label:"Hexagon",tip:"Draw this node (or all selected nodes) as a hexagon"},
+  {id:"ctx.shapeDiamond",fn:"setShape",args:["diamond"],adv:true,elId:"cx-sh-diamond",label:"Diamond",tip:"Draw this node (or all selected nodes) as a diamond"},
+  {id:"ctx.shapeDocument",fn:"setShape",args:["document"],adv:true,elId:"cx-sh-document",label:"Document",tip:"Draw this node (or all selected nodes) as a document with a folded corner"},
   {id:"ctx.cycleDoneMode",fn:"cycleDoneMode",adv:true,elId:"cx-done",style:"display:none",label:"When done: Keep",tip:"For a list (a top-level node): what happens to its completed items. Keep, Move to Done (a folded Done node; set the status back to reopen), Fade or Hide. Click again for the next choice"},
   {id:"ctx.convertToRoot",fn:"convertToRoot",label:"Detach as root",tip:"Detach this node and its branch from its parent so it becomes its own top-level idea"},
   {id:"ctx.deleteSelected",fn:"deleteSelected",cls:"dd-item danger",label:"Delete",hint:"Del",tip:"Delete the selected node and everything beneath it"}
@@ -2210,6 +2241,19 @@ const MENU_CTX=`
   {{ctx.zoneAround}}
   {{ctx.openShiftDates}}
   {{ctx.convertToRoot}}
+  <div class="dd-submenu adv">
+    <button class="dd-item" id="cx-shape" title="Change the outline of the selected node (or all selected nodes)">Node shape</button>
+    <div class="dd-submenu-items">
+      {{ctx.shapeRounded}}
+      {{ctx.shapePill}}
+      {{ctx.shapeSquare}}
+      {{ctx.shapeEllipse}}
+      {{ctx.shapeDatabase}}
+      {{ctx.shapeHexagon}}
+      {{ctx.shapeDiamond}}
+      {{ctx.shapeDocument}}
+    </div>
+  </div>
   {{ctx.cycleDoneMode}}
   <div class="dd-sep"></div>
   {{ctx.deleteSelected}}`;
@@ -2333,6 +2377,11 @@ const HELP=[
 ];
 document.getElementById('about-keys').innerHTML=HELP.filter(r=>r.t).map(r=>'<kbd>'+r.k+'</kbd><span>'+r.t+'</span>').join('\n');
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+// Node shapes (203-shapes.js): '' is the usual rounded box. Hexagon, diamond and document are cut with clip-path
+const DB_RY=14;   // height of the database cap, shared by the CSS and the exports
+const SHAPES=['pill','square','ellipse','database','hexagon','diamond','document'],SHAPE_LABEL={'':'Rounded',pill:'Pill',square:'Square',ellipse:'Ellipse',database:'Database',hexagon:'Hexagon',diamond:'Diamond',document:'Document'};
+const SHAPE_CLIP=['hexagon','diamond','document'];   // drawn by clip-path, so the border is a second layer (see styles.css)
+const SHAPE_CUT=14,SHAPE_FOLD=16;   // hexagon point and document fold, shared by the CSS and the exports
 
 // ── Filename helper: MindLoom-DDMMYYYY.ext ──
 function dfn(ext){const d=new Date();const dd=String(d.getDate()).padStart(2,'0');const mm=String(d.getMonth()+1).padStart(2,'0');const yyyy=d.getFullYear();return 'MindLoom-'+yyyy+mm+dd+'.'+ext;}
@@ -2747,6 +2796,7 @@ function sanitizeNodes(raw){
     {const o=out[out.length-1];   // When done (272-done.js)
      if(['move','fade','hide'].includes(r.doneMode)&&o.parentId===null)o.doneMode=r.doneMode;
      if(r.doneBin===true)o.doneBin=true;
+     if(SHAPES.includes(r.shape))o.shape=r.shape;   // Node shape (203-shapes.js); left out when it is the usual box
      if(cleanUid(r.doneFrom))o.doneFrom=r.doneFrom;
      if(Array.isArray(r.doneOff)&&r.doneOff.length===2&&r.doneOff.every(Number.isFinite))o.doneOff=r.doneOff.map(Number);}
     // Merge bookkeeping (see 035-doc.js). A file from before format 6 has none, so the id is worked out from the node's
@@ -2792,7 +2842,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.62.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.63.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3345,6 +3395,7 @@ function render(){
     if(depth===0){el.style.fontSize='16px';el.style.fontWeight='600';el.style.padding='10px 18px';}
     if(node.collapsed)el.classList.add('collapsed');
     if(node.status==='critical')el.classList.add('crit');
+    if(node.shape&&!dateMode){el.classList.add('shp-'+node.shape);if(SHAPE_CLIP.includes(node.shape)){const _sc=dmLaneColor(node)||c;el.style.setProperty('--shb',_sc.bg);el.style.setProperty('--shc',_sc.border);}}
     if(doneFaded(node))el.classList.add('done-fade');
     if(node.parentId===null&&node.doneMode)el.title='When done: '+DONE_LABEL[node.doneMode];
     if(node.id===selectedId)el.classList.add('selected');
@@ -4565,7 +4616,7 @@ function duplicateSelected(){
   beginChange();const idMap={};const dnow=new Date().toISOString();
   function dup(n,pid,top){
     const nid=nextId++;idMap[n.id]=nid;
-    nodes.push({id:nid,text:top?n.text+' (copy)':n.text,x:n.x+40,y:n.y+40,parentId:pid,collapsed:n.collapsed,colorId:n.colorId,notes:n.notes,project:n.project||'',owner:n.owner||'',checks:cleanChecks(n.checks),progress:cleanPct(n.progress),repeat:cleanRepeat(n.repeat),lastDone:n.lastDone||'',status:n.status||'',doneAt:n.doneAt||'',marker:n.marker||'',tags:getNodeTags(n),due:n.due||'',start:n.start||'',createdAt:dnow,modifiedAt:dnow});
+    nodes.push({id:nid,text:top?n.text+' (copy)':n.text,x:n.x+40,y:n.y+40,parentId:pid,collapsed:n.collapsed,colorId:n.colorId,notes:n.notes,project:n.project||'',owner:n.owner||'',checks:cleanChecks(n.checks),progress:cleanPct(n.progress),repeat:cleanRepeat(n.repeat),lastDone:n.lastDone||'',status:n.status||'',doneAt:n.doneAt||'',marker:n.marker||'',...(n.shape?{shape:n.shape}:{}),tags:getNodeTags(n),due:n.due||'',start:n.start||'',createdAt:dnow,modifiedAt:dnow});
     for(const ch of gch(n.id))dup(ch,nid,false);
   }
   dup(orig,orig.parentId,true);
@@ -4615,7 +4666,7 @@ function buildClip(){
   const add=n=>{idx.set(n.id,order.length);order.push(n);gch(n.id).forEach(add);}; // parents always come before their children
   tops.forEach(add);
   const x0=Math.min(...tops.map(n=>n.x)),y0=Math.min(...tops.map(n=>n.y));
-  const items=order.map(n=>({text:n.text,rx:Math.round(n.x-x0),ry:Math.round(n.y-y0),parent:topSet.has(n.id)?-1:idx.get(n.parentId),collapsed:!!n.collapsed,colorId:n.colorId,notes:n.notes||'',project:n.project||'',owner:n.owner||'',checks:cleanChecks(n.checks),progress:cleanPct(n.progress),repeat:cleanRepeat(n.repeat),lastDone:n.lastDone||'',status:n.status||'',marker:n.marker||'',tags:getNodeTags(n),due:n.due||'',start:n.start||'',deps:depsOf(n).filter(d=>idx.has(d)).map(d=>idx.get(d))}));
+  const items=order.map(n=>({text:n.text,rx:Math.round(n.x-x0),ry:Math.round(n.y-y0),parent:topSet.has(n.id)?-1:idx.get(n.parentId),collapsed:!!n.collapsed,colorId:n.colorId,notes:n.notes||'',project:n.project||'',owner:n.owner||'',checks:cleanChecks(n.checks),progress:cleanPct(n.progress),repeat:cleanRepeat(n.repeat),lastDone:n.lastDone||'',status:n.status||'',marker:n.marker||'',...(n.shape?{shape:n.shape}:{}),tags:getNodeTags(n),due:n.due||'',start:n.start||'',deps:depsOf(n).filter(d=>idx.has(d)).map(d=>idx.get(d))}));
   items.forEach((it,i)=>{if(order[i].by)it.by=order[i].by;});
   const links=crossLinks.filter(l=>idx.has(l.from)&&idx.has(l.to)).map(l=>({from:idx.get(l.from),to:idx.get(l.to),label:l.label||'',type:l.type||''}));
   const outside=crossLinks.filter(l=>idx.has(l.from)!==idx.has(l.to)).length;
@@ -4636,7 +4687,7 @@ function parseClip(text){
       colorId:COLORS.some(c=>c.id===r.colorId)?r.colorId:'default',
       notes:String(r.notes||''),project:String(r.project||''),owner:String(r.owner||''),checks:cleanChecks(r.checks),progress:cleanPct(r.progress),repeat:cleanRepeat(r.repeat),lastDone:normDate(r.lastDone)||'',
       status:STATUSES.includes(r.status)?r.status:'',
-      marker:['dot','diamond','star','triangle'].includes(r.marker)?r.marker:'',
+      marker:['dot','diamond','star','triangle'].includes(r.marker)?r.marker:'',shape:SHAPES.includes(r.shape)?r.shape:'',
       tags:cleanTags(r.tags),due:normDate(r.due),start:normDate(r.start),
       deps:[...new Set((Array.isArray(r.deps)?r.deps:[]).filter(d=>Number.isInteger(d)&&d>=0&&d<d_len&&d!==i))]
     });
@@ -4676,7 +4727,7 @@ function pasteClip(clip,forceRoot){
     if(ch.length)by=Math.max(...ch.map(c=>{const e=elOf(c.id);return c.y+(e?e.offsetHeight:36)+14;}));
   }else{const o=importOrigin();bx=o.x;by=o.y;}
   by=freeY(bx,by,bw,bh);
-  clip.nodes.forEach((r,i)=>{nodes.push({id:ids[i],text:r.text,x:bx+r.rx,y:by+r.ry,parentId:r.parent>=0?ids[r.parent]:(target?target.id:null),collapsed:r.collapsed,colorId:r.colorId,notes:r.notes,project:r.project,owner:r.owner,checks:cleanChecks(r.checks),progress:cleanPct(r.progress),repeat:cleanRepeat(r.repeat),lastDone:normDate(r.lastDone)||'',status:r.status,marker:r.marker,tags:r.tags,due:r.due,start:r.start,deps:r.deps.map(i=>ids[i]),createdAt:now,modifiedAt:now});if(r.by)nodes[nodes.length-1].by=r.by;});
+  clip.nodes.forEach((r,i)=>{nodes.push({id:ids[i],text:r.text,x:bx+r.rx,y:by+r.ry,parentId:r.parent>=0?ids[r.parent]:(target?target.id:null),collapsed:r.collapsed,colorId:r.colorId,notes:r.notes,project:r.project,owner:r.owner,checks:cleanChecks(r.checks),progress:cleanPct(r.progress),repeat:cleanRepeat(r.repeat),lastDone:normDate(r.lastDone)||'',status:r.status,marker:r.marker,...(r.shape?{shape:r.shape}:{}),tags:r.tags,due:r.due,start:r.start,deps:r.deps.map(i=>ids[i]),createdAt:now,modifiedAt:now});if(r.by)nodes[nodes.length-1].by=r.by;});
   clip.links.forEach(l=>{crossLinks.push({from:ids[l.from],to:ids[l.to],label:l.label,type:l.type||''});});
   endChange();
   const first=clip.nodes.findIndex(r=>r.parent<0);
@@ -6227,7 +6278,7 @@ function collectCommands(){
     });
   });
   document.querySelectorAll('#toolbar > .tb-btn, #toolbar > .tb-group > .tb-btn').forEach(b=>add(b,'Toolbar'));
-  document.querySelectorAll('#ctx-menu .dd-item').forEach(b=>add(b,'Selected node'));
+  document.querySelectorAll('#ctx-menu .dd-item').forEach(b=>{let cat='Selected node';const sm=b.closest('.dd-submenu'),h=sm&&sm.querySelector(':scope > .dd-item');if(h&&h!==b)cat+=' \u203a '+h.textContent.replace(/\s+/g,' ').trim();add(b,cat);});
   return out;
 }
 function openPalette(){
@@ -7020,6 +7071,20 @@ function zoneExport(ctx,z,x1,y1,pad){
   if(z.title){ctx.fillStyle=pngInk.main;ctx.font='600 13px system-ui,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(z.title,x+14,y+ZONE_TITLE/2,z.w-28);}
   ctx.restore();
 }
+// ── Node shapes ──
+// A node may carry shape: 'pill' | 'square' | 'ellipse' | 'database' | 'hexagon' | 'diamond' | 'document'. No shape means the usual
+// rounded box, and the field is left out of saved files then, so a map that never uses shapes saves exactly as before. Shapes are set
+// one node at a time (a child does not follow its parent) and apply on the map only: the Date Axis keeps its own markers.
+// The look is in styles.css (.shp-*); PNG and SVG export draw the same outlines in shapePath() (210-export-png.js).
+// Right-click > Node shape (or Ctrl+K) sets the selected node, or every node in a multi-selection. The details panel has a picker too.
+function setShape(s){
+  const ids=multiSelected.size>1?[...multiSelected]:(selectedId?[selectedId]:[]);
+  const first=ids.length&&gn(ids[0]);if(!first){toast('Select a node first');return;}
+  if(!SHAPES.includes(s))s='';
+  const now=new Date().toISOString();
+  change(()=>{for(const id of ids){const n=gn(id);if(!n)continue;if(s)n.shape=s;else delete n.shape;n.modifiedAt=now;}});
+  toast((ids.length>1?ids.length+' nodes':'"'+first.text+'"')+': '+SHAPE_LABEL[s].toLowerCase()+(dateMode?' (shown when the Date Axis is off)':''));
+}
 // ── Export PNG ──
 // Text and strokes that sit directly on the page background switch to dark ink when the background is light
 let pngInk={main:'#e9ecf2',sub:'#c9ced8',text:'#d4d8e0',link:'rgba(255,200,60,0.6)',linkLab:'rgba(255,220,100,0.85)'};
@@ -7088,6 +7153,19 @@ function dmExportChain(ctx,x1,y1,pad){
     }
   }
 }
+// Outline of a node for PNG and SVG: the usual rounded box (r=8) or one of the shapes in 203-shapes.js
+function shapePath(ctx,x,y,w,h,s){
+  const K=0.5523;
+  if(s==='ellipse'){const a=w/2,b=h/2,cx=x+a,cy=y+b;ctx.moveTo(cx,y);ctx.bezierCurveTo(cx+a*K,y,x+w,cy-b*K,x+w,cy);ctx.bezierCurveTo(x+w,cy+b*K,cx+a*K,y+h,cx,y+h);ctx.bezierCurveTo(cx-a*K,y+h,x,cy+b*K,x,cy);ctx.bezierCurveTo(x,cy-b*K,cx-a*K,y,cx,y);ctx.closePath();return;}
+  if(s==='database'){const ry=Math.min(DB_RY,h/4),a=w/2,cx=x+a,k=ry*K;ctx.moveTo(x,y+ry);ctx.bezierCurveTo(x,y+ry-k,cx-a*K,y,cx,y);ctx.bezierCurveTo(cx+a*K,y,x+w,y+ry-k,x+w,y+ry);ctx.lineTo(x+w,y+h-ry);ctx.bezierCurveTo(x+w,y+h-ry+k,cx+a*K,y+h,cx,y+h);ctx.bezierCurveTo(cx-a*K,y+h,x,y+h-ry+k,x,y+h-ry);ctx.closePath();return;}
+  if(s==='hexagon'){const c=SHAPE_CUT,m=y+h/2;ctx.moveTo(x+c,y);ctx.lineTo(x+w-c,y);ctx.lineTo(x+w,m);ctx.lineTo(x+w-c,y+h);ctx.lineTo(x+c,y+h);ctx.lineTo(x,m);ctx.closePath();return;}
+  if(s==='diamond'){ctx.moveTo(x+w/2,y);ctx.lineTo(x+w,y+h/2);ctx.lineTo(x+w/2,y+h);ctx.lineTo(x,y+h/2);ctx.closePath();return;}
+  if(s==='document'){const f=SHAPE_FOLD;ctx.moveTo(x,y);ctx.lineTo(x+w-f,y);ctx.lineTo(x+w,y+f);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.closePath();return;}
+  const r=s==='pill'?Math.min(w,h)/2:s==='square'?0:8;
+  ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();
+}
+// The front edge of a database's top cap, or a document's folded corner
+function shapeCap(ctx,x,y,w,s){if(s==='document'){ctx.beginPath();ctx.moveTo(x+w-SHAPE_FOLD,y);ctx.lineTo(x+w-SHAPE_FOLD,y+SHAPE_FOLD);ctx.lineTo(x+w,y+SHAPE_FOLD);ctx.stroke();return;}if(s!=='database')return;const ry=DB_RY;ctx.beginPath();ctx.moveTo(x,y+ry);ctx.bezierCurveTo(x,y+ry+ry*1.333,x+w,y+ry+ry*1.333,x+w,y+ry);ctx.stroke();}
 function dmExportNode(ctx,node,el,x1,y1,pad){
   const i=dmInfo(node);if(!i)return false;
   const c=dmLaneColor(node)||gc(node.colorId),x=node.x-x1+pad,y=node.y-y1+pad,h=el.offsetHeight;
@@ -7162,7 +7240,7 @@ function exportDraw(ctx,b){
   for(const lk of (critX?[]:crossLinks)){const nA=gn(lk.from),nB=gn(lk.to);if(!nA||!nB||isHidden(nA)||isHidden(nB))continue;const fxv=fxf(lk.from,lk.to);if(fxv===0)continue;const eA=elOf(nA.id);const eB=elOf(nB.id);if(!eA||!eB)continue;const ax=nA.x+eA.offsetWidth/2-x1+pad,ay=nA.y+eA.offsetHeight/2-y1+pad;const bx=nB.x+eB.offsetWidth/2-x1+pad,by=nB.y+eB.offsetHeight/2-y1+pad;const tcol=(depMap&&lk.type)?typeColor(lk.type):null;ctx.globalAlpha=fxv;ctx.beginPath();ctx.setLineDash(tcol?[]:[10,5]);const dx=bx-ax,dy=by-ay;const cpx=(ax+bx)/2-dy*0.3,cpy=(ay+by)/2+dx*0.3;const lp=sqx?linkPts(nA,nB,rcs):null;if(lp){lp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(lp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(ax,ay);ctx.quadraticCurveTo(cpx,cpy,bx,by);}ctx.strokeStyle=tcol||pngInk.link;ctx.lineWidth=tcol?3:2.5;ctx.stroke();ctx.setLineDash([]);
     if(lk.label){let tx=(ax+2*cpx+bx)/4,ty=(ay+2*cpy+by)/4;if(lp){const m=polyMid(lp);tx=m.x;ty=m.y;}ctx.font='11px system-ui,sans-serif';ctx.fillStyle=pngInk.linkLab;ctx.textAlign='center';ctx.fillText(lk.label,tx,ty-4);ctx.textAlign='start';}ctx.globalAlpha=1;}
   // Nodes
-  for(const node of nodes){if(isHidden(node)||(slideX&&slideHides(node)))continue;const el=elOf(node.id);if(!el)continue;if(dateMode){ctx.globalAlpha=(slideX&&node.status!=='critical')?0.5:1;const done=dmExportNode(ctx,node,el,x1,y1,pad);ctx.globalAlpha=1;if(done)continue;}ctx.globalAlpha=doneFaded(node)?0.45:1;const c=gc(node.colorId);const x=node.x-x1+pad,y=node.y-y1+pad;const w=el.offsetWidth,h=el.offsetHeight;const crit=node.status==='critical';ctx.fillStyle=c.bg;ctx.strokeStyle=crit?'#f5c518':c.border;ctx.lineWidth=crit?3:(isRoot(node)?3:2);if(crit){ctx.shadowColor='rgba(245,197,24,0.8)';ctx.shadowBlur=18;}ctx.beginPath();const r=8;ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();ctx.fill();ctx.stroke();ctx.shadowColor='transparent';ctx.shadowBlur=0;const _lab=el.querySelector('.label'),_bw=isRoot(node)?3:2;ctx.fillStyle='#d4d8e0';ctx.font=(gdepth(node)===0?'600 16':'14')+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='start';ctx.fillText(node.text,x+_bw+(_lab?_lab.offsetLeft:12),y+_bw+(_lab?_lab.offsetTop+_lab.offsetHeight/2:(h-2*_bw)/2),w-28);pngChips(ctx,el,x,y,_bw);if(node.status==='critical'){ctx.fillStyle='#f5c518';ctx.beginPath();ctx.moveTo(x+w-2,y-18);ctx.lineTo(x+w+14,y+8);ctx.lineTo(x+w-18,y+8);ctx.closePath();ctx.fill();}else if(node.status==='blocked'){ctx.fillStyle='#bf3a3a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u26A0',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='completed'){ctx.fillStyle='#3a9f55';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u2713',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='awaiting'){ctx.fillStyle='#bf8f2a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u23F3',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='ongoing'){ctx.fillStyle='#3a7abf';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u25B6',x+w-4,y+1);ctx.textAlign='start';}}
+  for(const node of nodes){if(isHidden(node)||(slideX&&slideHides(node)))continue;const el=elOf(node.id);if(!el)continue;if(dateMode){ctx.globalAlpha=(slideX&&node.status!=='critical')?0.5:1;const done=dmExportNode(ctx,node,el,x1,y1,pad);ctx.globalAlpha=1;if(done)continue;}ctx.globalAlpha=doneFaded(node)?0.45:1;const c=gc(node.colorId);const x=node.x-x1+pad,y=node.y-y1+pad;const w=el.offsetWidth,h=el.offsetHeight;const crit=node.status==='critical';ctx.fillStyle=c.bg;ctx.strokeStyle=crit?'#f5c518':c.border;ctx.lineWidth=crit?3:(isRoot(node)?3:2);if(crit){ctx.shadowColor='rgba(245,197,24,0.8)';ctx.shadowBlur=18;}ctx.beginPath();shapePath(ctx,x,y,w,h,dateMode?'':node.shape);ctx.fill();ctx.stroke();shapeCap(ctx,x,y,w,dateMode?'':node.shape);ctx.shadowColor='transparent';ctx.shadowBlur=0;const _lab=el.querySelector('.label'),_bw=isRoot(node)?3:2;ctx.fillStyle='#d4d8e0';ctx.font=(gdepth(node)===0?'600 16':'14')+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='start';ctx.fillText(node.text,x+_bw+(_lab?_lab.offsetLeft:12),y+_bw+(_lab?_lab.offsetTop+_lab.offsetHeight/2:(h-2*_bw)/2),w-28);pngChips(ctx,el,x,y,_bw);if(node.status==='critical'){ctx.fillStyle='#f5c518';ctx.beginPath();ctx.moveTo(x+w-2,y-18);ctx.lineTo(x+w+14,y+8);ctx.lineTo(x+w-18,y+8);ctx.closePath();ctx.fill();}else if(node.status==='blocked'){ctx.fillStyle='#bf3a3a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u26A0',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='completed'){ctx.fillStyle='#3a9f55';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u2713',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='awaiting'){ctx.fillStyle='#bf8f2a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u23F3',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='ongoing'){ctx.fillStyle='#3a7abf';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u25B6',x+w-4,y+1);ctx.textAlign='start';}}
   ctx.globalAlpha=1;
   if(slideX)dmExportLegend(ctx,cw,ch,y1,pad);
 }
@@ -7464,6 +7542,7 @@ function onNodeContext(e,node){
   {const bm=$('#cx-bm'),cl=$('#cx-col'),hasKids=gch(node.id).length>0;
    bm.textContent=bookmarks.includes(node.id)?'Remove bookmark':'Bookmark';
    cl.firstChild.nodeValue=node.collapsed?'Expand ':'Collapse ';cl.style.display=hasKids?'':'none';$('#cx-impact').style.display=depMap?'':'none';
+   for(const k of ['',...SHAPES])$('#cx-sh-'+(k||'rounded')).textContent=((node.shape||'')===k?'\u2713 ':'')+SHAPE_LABEL[k];
    const cd=$('#cx-done');cd.style.display=node.parentId===null?'':'none';cd.textContent='When done: '+DONE_LABEL[node.doneMode||''];}
   ctxMenu.style.left=e.clientX+'px';ctxMenu.style.top=e.clientY+'px';ctxMenu.classList.add('visible');
   // keep the whole menu on screen
@@ -7476,7 +7555,12 @@ function onNodeContext(e,node){
 function hideCtx(){ctxMenu.classList.remove('visible');hideZoneMenu();}
 document.addEventListener('click',e=>{if(!ctxMenu.contains(e.target))hideCtx();});
 wrap.addEventListener('contextmenu',e=>{if(e.target===wrap||e.target===canvas||e.target===svgEl){e.preventDefault();hideCtx();zoneCanvasMenu(e);}});
-
+// A right-click submenu near the bottom of the screen slides up so every item stays visible
+ctxMenu.addEventListener('mouseover',e=>{
+  const sm=e.target.closest&&e.target.closest('.dd-submenu'),it=sm&&sm.querySelector(':scope > .dd-submenu-items');if(!it)return;
+  it.style.top='-3px';const over=it.getBoundingClientRect().bottom-(innerHeight-8);
+  if(over>0)it.style.top=Math.max(-3-over,8-sm.getBoundingClientRect().top)+'px';
+});
 // ── Keyboard ──
 document.addEventListener('keydown',e=>{
   const ctrl=e.ctrlKey||e.metaKey;
