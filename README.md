@@ -1,16 +1,42 @@
-# MINDLOOM FEATURES (v1.63.0)
+# MINDLOOM FEATURES (v1.65.1)
 
-https://healeychris.github.io/MindLoom/
+Use MindLoom online:  https://mindloom.fun
+User Guide:           https://mindloom.fun/guide/
 
-USER GUIDE: see the docs folder (index.html), published with GitHub Pages. It covers every feature with screenshots,
-step-by-step recipes, example maps (docs/examples) and a technical reference.
+MindLoom is one file. Download MindLoom.html from this repo and open it in any browser, or use it at mindloom.fun. It works without an internet connection and keeps your maps on your computer.
+
+USER GUIDE: see mindloom.fun/guide (the docs/guide folder in this repo, published with GitHub Pages). It covers every feature with screenshots,
+step-by-step recipes, example maps (docs/guide/examples) and a technical reference.
 
 
 LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.63.0
+WHAT'S NEW IN 1.65.1
+
+MindLoom now has its own address: https://mindloom.fun opens the app, and the User Guide is at https://mindloom.fun/guide/
+  About > User Guide and Cheat sheet link to the new addresses. The guide has an Open MindLoom link at the top
+  The cheat sheet is now at mindloom.fun/guide/cheatsheet.html (the old address redirects). Nothing changes in how the app works
+
+
+EARLIER IN 1.65.0
+
+Control and risk map: a new template (File > New from template > Governance and compliance)
+  Risks, the controls that reduce them and the evidence that proves each control, in three lanes. Two gaps are left in the sample on purpose
+  View > Control and risk gap check lists risks with no control, controls with no evidence, controls with no risk, controls with no owner and evidence not linked to a control
+  Red nodes are risks, green nodes are controls and teal nodes are evidence. A link of any type, in either direction, joins them. Click a row to go to that node
+  Two new link types for Application Mapping Structures: mitigated by and evidenced by
+
+
+EARLIER IN 1.64.0
+
+Two-way cross-links: tick Arrows both ways in the link dialog (Application Mapping Structures) to draw an arrowhead at each end
+  Each item then relies on the other, so Show impact follows the link both ways. Untick it to go back to one arrow
+  Kept when you save, copy and paste, duplicate and merge. Maps that use no two-way links are saved exactly as before
+
+
+EARLIER IN 1.63.0
 
 Node shapes: a node can be a pill, square, ellipse, database (cylinder), hexagon, diamond or document
   Right-click a node, choose Node shape and pick one (the current one is ticked). Select several nodes first to change them all
@@ -59,7 +85,7 @@ Deleting several nodes no longer asks first. A message says what was deleted, wi
 The save badge reads "Not saved to a file" with a Save button until the map is in a file
 The Date Axis shows a hint when nothing on the map has a date yet
 A tidier About box: core features, shortcuts and tips on three tabs
-One-page cheat sheet to print: docs/cheatsheet.html (or docs/MindLoom-cheatsheet.pdf), also linked from About and the User Guide
+One-page cheat sheet to print: docs/guide/cheatsheet.html (or docs/guide/MindLoom-cheatsheet.pdf), online at mindloom.fun/guide/cheatsheet.html, also linked from About and the User Guide
 Behind the scenes: every undoable edit now goes through one route, and the app has a 650 KB size budget
 
 EARLIER IN 1.58
