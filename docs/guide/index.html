@@ -628,7 +628,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <h3>Using a shared folder, OneDrive or SharePoint</h3>
   <p>Keep the map file in a folder that syncs to each person's computer. If two people save the same file before it has synced, OneDrive keeps both and adds the computer name to one of them. Open the main file, merge the duplicate into it, save, then delete the duplicate.</p>
   <h3 id="shared-map">Shared map (automatic merging)</h3>
-  <p>If everyone keeps the same map file in a synced folder, <b>Shared map</b> does the merging for you. It works in Edge and Chrome, is off by default, and is hidden when <a href="#simple-menus">Simple Menus</a> is on. When you switch it on, a short message explains what it does and that the file must be in a shared location that is replicated between everyone, such as a OneDrive or SharePoint folder synced to your computer. Tick <b>Don't show this again</b> to skip it next time.</p>
+  <p>If everyone keeps the same map file in a synced folder, <b>Shared map</b> does the merging for you. It works in Edge and Chrome, is off by default, and is hidden when <a href="#simple-menus">Simple Menus</a> is on. When you switch it on, a short message explains what it does and that the file must be in a shared location that is replicated between everyone, such as a OneDrive or SharePoint folder synced to your computer. Tick <b>Don't show this again</b> to skip the explanation next time. The message also asks for your name (the same name as Settings &rarr; Your name, filled in if you have set it), so the others can see who you are. You are only asked once per browser.</p>
   <ol>
     <li>Everyone opens the shared file with <b>File &rarr; Open</b> (the first person can use <b>Save As</b> to create it).</li>
     <li>Choose <b>File &rarr; Shared map: Off</b> to switch it on (if no file is open yet, the message button asks where to save one), and allow the browser to write to the file when it asks.</li>
@@ -641,6 +641,15 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <li>Changes from others do not add Undo steps, so <b>Undo</b> only ever reverses your own edits.</li>
     <li>It switches off if you open another file, start a new map, or the file turns out to be a different map. It lasts for this visit only, so switch it on again next time.</li>
     <li>Saved views, baselines, bookmarks, colour names and settings are still not merged.</li>
+  </ul>
+  <h4 id="who-is-here">Who has the map open</h4>
+  <p>While Shared map is on, a small people button appears in the toolbar. It shows the initials of the others who have the map open and how many are editing, and clicking it lists everyone by name. A green ring or the word <b>editing</b> means that person changed something in the last two minutes; <b>here</b> means they have the map open.</p>
+  <ul>
+    <li>It works through the shared file itself. About every 30 seconds each person's copy writes a small &ldquo;still here&rdquo; entry (name, last seen, last change) into the file, and reads the others' on each sync. So it is close to live, not instant: allow 15 to 60 seconds, more if the folder is slow to sync.</li>
+    <li>Someone drops off about a minute and a half after closing the map or leaving its window (the entry is only written while the window is visible). Nobody is removed the instant they leave.</li>
+    <li>It uses each computer's own clock, so it assumes the clocks are roughly right, as they are on a work network.</li>
+    <li>If someone has not set a name they appear as <b>Someone</b>. The list is kept out of Undo, exports, templates and Merge from file, and the file stays an ordinary MindLoom map for anyone who opens it without Shared map.</li>
+    <li>Without a server it cannot show which item each person is working on. That needs a live connection, and is planned for a later server version.</li>
   </ul>
   <p>MindLoom still never goes online by itself: this only reads and writes the one file you chose, in your own folder. Two people changing the very same field at the very same moment is settled by the more recent change, and a change you make in the seconds before another person's sync can lose to theirs if their clock is ahead.</p>
   <div class="callout warn"><b class="t">Things to know</b>"More recent" goes by each computer's clock, so a clock that is badly wrong can pick the wrong change. Deletions are remembered for 90 days. A file last saved by MindLoom 1.38 or earlier has no record of deletions or of which fields changed, so its whole items are compared by their last-changed time. Merging needs both copies to come from the same original map.</div>
@@ -661,7 +670,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td>Snap to Grid</td><td>Keeps nodes aligned when you drag</td></tr>
     <tr><td>Hover Popups</td><td>Show a preview when you hover a node (off by default)</td></tr>
     <tr><td>Highlight Selection</td><td>Fade everything unrelated to the selected node</td></tr>
-    <tr><td>Your name</td><td>Added to the changes and comments you make, so a shared map shows who did what. Also used by <a href="#merge">Merge from file</a> and <a href="#shared-map">Shared map</a></td></tr>
+    <tr><td>Your name</td><td>Added to the changes and comments you make, so a shared map shows who did what. Also used by <a href="#merge">Merge from file</a> and <a href="#shared-map">Shared map</a>, where it is also shown to the others as who has the map open</td></tr>
     <tr><td>Hide Completed</td><td>Remove finished items from view</td></tr>
     <tr><td>Baselines</td><td>Save and compare planned dates (<a href="#dateaxis">details</a>)</td></tr>
     <tr><td>Date Axis settings</td><td>A submenu of options for the Date Axis (table below)</td></tr>
@@ -881,7 +890,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.65.2. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.66.0. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>

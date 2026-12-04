@@ -47,7 +47,7 @@
   .tb-btn.needs-sel.dim { opacity:0.4; }
   #cmd-btn { order:5; gap:6px; }
   #toolbar .spacer { order:4; }
-  #save-badge { order:6; } #due-badge { order:7; } #stats { order:8; }
+  #who-chip { order:6; } #save-badge { order:6; } #due-badge { order:7; } #stats { order:8; }
   .cmd-kbd { font-family:var(--font); font-size:10px; border:1px solid var(--border); border-radius:4px; padding:0 4px; color:var(--text-muted); }
   #mobile-bar { display:none; position:fixed; left:0; right:0; bottom:0; height:52px; background:var(--surface); border-top:1px solid var(--border); align-items:center; justify-content:space-around; gap:2px; padding:0 4px; z-index:100; }
   #mobile-bar .tb-btn { padding:10px 11px; font-size:13px; }
@@ -595,6 +595,19 @@
   @media (hover:none) { .node .more-btn { visibility:visible; } .node .collapse-btn.vis { display:flex; } }
 
   /* ── Save status, agenda, tidy ── */
+  #who-chip { font-size:11px; white-space:nowrap; display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); }
+  .pr-avs { display:inline-flex; } .pr-avs .pr-av { margin-left:-5px; } .pr-avs .pr-av:first-child { margin-left:0; }
+  .pr-av { width:18px; height:18px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:9px; font-weight:600; color:#fff; border:2px solid var(--surface); box-sizing:content-box; flex:none; }
+  .pr-av.ed { box-shadow:0 0 0 2px #5ad1a1; } .pr-more { margin-left:-2px; }
+  #who-pop { position:fixed; z-index:530; display:none; width:250px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:10px 12px; box-shadow:0 12px 36px rgba(0,0,0,.5); font-size:12px; }
+  #who-pop.visible { display:block; } #who-pop h4 { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); font-weight:500; margin:0 0 6px; }
+  .pr-row { display:flex; align-items:center; gap:8px; padding:4px 0; } .pr-row .pr-av { width:22px; height:22px; font-size:10px; }
+  .pr-nm { flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .pr-nm i { color:var(--text-muted); font-style:normal; }
+  .pr-st { color:var(--text-muted); font-size:11px; } .pr-st.ed { color:#5ad1a1; font-weight:600; }
+  .pr-note { margin-top:8px; padding-top:8px; border-top:1px solid var(--border); color:var(--text-muted); line-height:1.45; font-size:11px; }
+  #sh-name { width:100%; padding:6px 8px; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; font:inherit; }
+  #sh-name:focus { outline:none; border-color:var(--accent); }
+  #sh-box.sh-short .sh-sec:not(.sh-name), #sh-box.sh-short .tp-chk { display:none; }
   #save-badge { font-size:11px; white-space:nowrap; }
   #save-badge.sb-ok { color:#7fd69a; border-color:rgba(127,214,154,0.35); }
   #save-badge.sb-warn { color:#ffc866; border-color:rgba(255,160,40,0.55); }
@@ -1265,7 +1278,7 @@
     body { background:#fff !important; color:#000 !important; overflow:visible !important; height:auto !important; }
     #toolbar, #filter-bar, #color-bar, #bulk-bar, #minimap, #legend,
     #detail-panel, #ctx-menu, #about-overlay, #shift-overlay, #bulk-overlay, #impact-bar, #impact-panel, #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #ws-panel, #ws-bar, #cv-panel, #rc-panel, #rc-overlay, #search-box, #focus-panel,
-    #stats-panel, #agenda-panel, #timeline-overlay, #mobile-bar, #cmd-overlay, #qc-overlay, #board-overlay, #report-overlay, #tl-tip, #demo-section, #drop-hint, #dm-empty, #save-badge, #stats, #link-banner, #toast, .collapse-btn, .more-btn,
+    #stats-panel, #agenda-panel, #timeline-overlay, #mobile-bar, #cmd-overlay, #qc-overlay, #board-overlay, #report-overlay, #tl-tip, #demo-section, #drop-hint, #dm-empty, #save-badge, #who-chip, #who-pop, #stats, #link-banner, #toast, .collapse-btn, .more-btn,
     #bookmarks-panel, #views-panel, #xp-panel, #bl-panel, #act-panel, #why-bar, #due-badge, #dm-tip,
     .info-dot, .status-icon { display:none !important; }
     body.print-report > *:not(#report-overlay) { display:none !important; }
@@ -1672,16 +1685,18 @@
   </div>
 </div>
 
+<div id="who-pop" role="dialog" aria-label="Who has this map open"></div>
 <div id="sh-overlay" onclick="if(event.target===this)closeSharedIntro()">
   <div id="sh-box" role="dialog" aria-label="Shared map">
     <button class="dc-close" onclick="closeSharedIntro()" title="Close (Esc)" aria-label="Close">&times;</button>
     <h2>Shared map</h2>
     <div class="dc-sub">Several people work on one map file at the same time.</div>
-    <div class="sh-sec"><h4>What it does</h4><p>About every 15 seconds, and whenever you save, MindLoom reads the file, merges in what the others have changed, then writes the result back. Nobody&rsquo;s changes are overwritten, and the Activity panel shows who changed what.</p></div>
+    <div class="sh-sec"><h4>What it does</h4><p>About every 15 seconds, and whenever you save, MindLoom reads the file, merges in what the others have changed, then writes the result back. Nobody&rsquo;s changes are overwritten, and the Activity panel shows who changed what. A small people button in the toolbar shows who else has the map open and who is editing.</p></div>
     <div class="sh-sec"><h4>What you need</h4>
       <p><b>Save the file in a shared location that is replicated between everyone</b>, such as a OneDrive or SharePoint folder synced to your computer (Dropbox works too). Everyone then opens that same file.</p>
       <p>A file kept only on your own computer, or on a drive that does not sync, will not be shared with anyone.</p>
-      <p>Use Chrome or Edge, and set your name under Settings so changes are signed.</p></div>
+      <p>Use Chrome or Edge.</p></div>
+    <div class="sh-sec sh-name"><h4>Your name</h4><p>Shown to the others who have this map open, and added to the changes and comments you make. Kept in this browser, so you are only asked once.</p><input id="sh-name" type="text" maxlength="40" autocomplete="off" placeholder="For example, Chris H" aria-label="Your name"></div>
     <div class="lt-actions"><label class="tp-chk"><input type="checkbox" id="sh-seen"> Don&rsquo;t show this again</label><div class="r"><button class="lt-btn" type="button" onclick="closeSharedIntro()">Cancel</button><button class="lt-btn primary" id="sh-go" type="button" onclick="sharedIntroGo()">Turn on Shared map</button></div></div>
   </div>
 </div>
@@ -2216,6 +2231,7 @@ const MENU_TOOLBAR=`
 
   <div class="spacer"></div>
   <button class="tb-btn sb-muted" id="save-badge" onclick="saveToFile()" title="Save status: click to save the map to a file"></button>
+  <button class="tb-btn" id="who-chip" style="display:none" onclick="togglePres(event)" aria-haspopup="dialog" title="Shared map: who has this map open"></button>
   <button class="tb-btn" id="due-badge" style="display:none" onclick="showDueAttention()" title="Overdue and due-today items. Click to show only those."></button>
   <div id="stats"></div>`;
 const MENU_CTX=`
@@ -2855,7 +2871,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.65.2';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.66.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3079,13 +3095,15 @@ window.addEventListener('beforeunload',flushSave);
 window.addEventListener('pagehide',flushSave);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)flushSave();});
 let currentFileHandle=null;
-let autoFile=false,autoBusy=false,sharedMap=false,autoOptOut=false;
+let autoFile=false,autoBusy=false,sharedMap=false,autoOptOut=false,presOut=null;
 
 // A map with no zones is saved exactly as before: the key is left out, so older files and older copies of MindLoom see no change
 function noEmptyZones(o){if(!zones.length)delete o.zones;return o;}
 function getSaveData(compact){
   stampChanges();
-  return JSON.stringify(noEmptyZones(docCollect(f=>f.file!==0,{format:FORMAT_NAME,version:FORMAT_VERSION})),null,compact?0:2);
+  const o=noEmptyZones(docCollect(f=>f.file!==0,{format:FORMAT_NAME,version:FORMAT_VERSION}));
+  if(presOut&&presOut.length)o.presence=presOut;   // Shared map only: who has the map open, written by sharedSync
+  return JSON.stringify(o,null,compact?0:2);
 }
 
 // ── Save status and rolling backups ──
@@ -5096,7 +5114,7 @@ function removeBookmark(id){
 // ── Auto-save to file ──
 // Writes to the file you saved or opened, about every 15 seconds while there are changes. It lasts for this visit only and is
 // switched off when you start a new map or open a different file, so it can never overwrite a file you did not choose.
-function updateAutoUI(){const b=document.getElementById('autofile-toggle');if(b)b.textContent='Auto-save to file: '+(autoFile?'On':'Off');const s=document.getElementById('shared-toggle');if(s)s.textContent='Shared map: '+(sharedMap?'On':'Off');updateSaveBadge();rememberFile();}
+function updateAutoUI(){const b=document.getElementById('autofile-toggle');if(b)b.textContent='Auto-save to file: '+(autoFile?'On':'Off');const s=document.getElementById('shared-toggle');if(s)s.textContent='Shared map: '+(sharedMap?'On':'Off');updateSaveBadge();if(typeof presShow==='function')presShow();rememberFile();}
 function stopAutoFile(quiet){if(!autoFile)return;autoFile=false;sharedMap=false;updateAutoUI();if(!quiet)toast('Auto-save to file is off');}
 async function autoFileWrite(){
   if(sharedMap)return sharedSync();
@@ -8409,6 +8427,47 @@ $('#mg-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='
 // Several people keep one map file in a synced folder (OneDrive, SharePoint sync, Dropbox). Every 15 seconds, and when you save,
 // the file is read and merged into your map first, then written back, so nobody's changes are overwritten. Edge and Chrome only.
 let sharedMod=0;
+// Who is here. While Shared map is on, every copy writes a small entry (name, last seen, last edit) into the file about every 30 seconds
+// while its window is visible, and reads the others' entries on each sync. Someone is "here" for 90 seconds after their last entry and
+// "editing" for 2 minutes after their last change. It is only as live as the sync, and uses each computer's own clock.
+const PRES_BEAT=30000,PRES_LIVE=90000,PRES_EDIT=120000,PRES_KEEP=300000;
+let presLast=0,presEditAt=0,presPeers=[];
+const presId=(()=>{let v=storageGet('mindloom.client');if(!v){v=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);storageSet('mindloom.client',v);}return v;})();
+const presName=()=>logAuthor||'Someone';
+function presClean(a){const now=Date.now();return (Array.isArray(a)?a:[]).map(e=>e&&typeof e==='object'?{id:String(e.id||'').slice(0,24),name:String(e.name||'Someone').slice(0,40),seen:Number(e.seen)||0,edit:Number(e.edit)||0}:null).filter(e=>e&&e.id&&e.seen&&now-e.seen<PRES_KEEP).slice(0,40);}
+function presBuild(theirs){return theirs.filter(e=>e.id!==presId).concat([{id:presId,name:presName(),seen:Date.now(),edit:presEditAt}]);}
+const presInit=n=>{const w=String(n).trim().split(/\s+/).filter(Boolean);return ((w[0]||'?')[0]+(w.length>1?w[w.length-1][0]:'')).toUpperCase();};
+const presHue=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))%360;return h;};
+function presList(){
+  const now=Date.now(),me={id:presId,name:presName(),seen:now,edit:presEditAt,me:true};
+  const o=presPeers.filter(e=>e.id!==presId&&now-e.seen<PRES_LIVE).map(e=>({...e,editing:e.edit&&now-e.edit<PRES_EDIT}));
+  o.sort((a,b)=>(b.editing-a.editing)||a.name.localeCompare(b.name));
+  me.editing=!!(presEditAt&&now-presEditAt<PRES_EDIT);
+  return [me].concat(o);
+}
+const presAv=e=>'<span class="pr-av'+(e.editing?' ed':'')+'" style="background:hsl('+presHue(e.id)+' 45% 38%)" aria-hidden="true">'+esc(presInit(e.name))+'</span>';
+function presShow(){
+  const b=document.getElementById('who-chip');if(!b)return;
+  if(!sharedMap){b.style.display='none';closePres();return;}
+  const l=presList(),o=l.slice(1),ed=o.filter(e=>e.editing).length;
+  b.style.display='';
+  b.innerHTML=(o.length?'<span class="pr-avs">'+o.slice(0,3).map(presAv).join('')+'</span>'+(o.length>3?'<span class="pr-more">+'+(o.length-3)+'</span>':'')+'<span>'+o.length+' other'+(o.length>1?'s':'')+(ed?' \u00B7 '+ed+' editing':'')+'</span>':'<span>Only you</span>');
+  b.title=o.length?o.map(e=>e.name+(e.editing?' (editing)':'')).join(', ')+'. Click for details.':'Nobody else has this map open right now. Click for details.';
+  const pop=document.getElementById('who-pop');if(pop&&pop.classList.contains('visible'))presFill();
+}
+function presFill(){
+  const l=presList(),now=Date.now();
+  document.getElementById('who-pop').innerHTML='<h4>Who has this map open</h4>'+l.map(e=>'<div class="pr-row">'+presAv(e)+'<span class="pr-nm">'+esc(e.name)+(e.me?' <i>(you)</i>':'')+'</span><span class="pr-st'+(e.editing?' ed':'')+'">'+(e.editing?'editing':'here')+'</span></div>').join('')
+    +'<div class="pr-note">Updates about every 30 seconds. People drop off after closing the map or leaving its window for a minute or two.'+(logAuthor?'':' <a href="#" onclick="setAuthorName();closePres();return false">Set your name</a> so others see it.')+'</div>';
+}
+function closePres(){const p=document.getElementById('who-pop');if(p)p.classList.remove('visible');}
+function togglePres(ev){
+  const p=document.getElementById('who-pop'),b=document.getElementById('who-chip');if(!p||!b)return;
+  if(p.classList.contains('visible')){closePres();return;}
+  presFill();const r=b.getBoundingClientRect();p.style.top=(r.bottom+6)+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';p.classList.add('visible');ev&&ev.stopPropagation();
+}
+document.addEventListener('click',e=>{const p=document.getElementById('who-pop');if(p&&p.classList.contains('visible')&&!p.contains(e.target))closePres();});
+setInterval(()=>{if(sharedMap)presShow();},15000);
 const sharedBusyEl=()=>{const a=document.activeElement,t=a?a.tagName:'';return t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||(a&&a.isContentEditable)||editingId||dragNode;};
 function stopShared(msg){sharedMap=false;updateAutoUI();if(msg)toast(msg);}
 async function sharedSync(manual){
@@ -8417,43 +8476,52 @@ async function sharedSync(manual){
   autoBusy=true;
   try{
     const f=await currentFileHandle.getFile();
-    if(!manual&&f.lastModified===sharedMod&&!refreshDirty())return;
+    const beatDue=!document.hidden&&Date.now()-presLast>=PRES_BEAT;   // a quiet "still here" write, so the others can see you
+    if(!manual&&f.lastModified===sharedMod&&!refreshDirty()&&!beatDue){presShow();return;}
     const text=await f.text();let got=0;const wasDirty=lastFileSig===null||refreshDirty();
+    if(lastFileSig!==null&&refreshDirty())presEditAt=Date.now();   // your own unsaved changes: you are editing
+    let theirPres=[];
     if(text.trim()){
       const pr=mgParse(text);
       if(!pr)return; // half-synced or damaged: leave it alone and look again next time
+      theirPres=presClean(pr.d.presence);
       stampChanges();
       const p=mergePlan({nodes,crossLinks,deleted,nextId},pr.theirs),r=p.rep;
       if(!r.common&&nodes.length>1){stopShared('That file is a different map, so Shared map is off');return;}
       if(r.changes){got=r.added.length+r.updated.length+r.deleted.length+r.back.length+r.moved+r.minor+r.lAdd+r.lUpd+r.lDel;const dn=detailNodeId,dp=detailPinned;mgApply(p,true);if(dn&&gn(dn)&&elOf(dn))showDetail(dn,elOf(dn),dp);}
     }
-    if(wasDirty||!text.trim()){
-      const out=getSaveData();
+    presPeers=theirPres;
+    if(wasDirty||!text.trim()||beatDue){
+      presOut=presBuild(theirPres);const out=getSaveData();presOut=null;presLast=Date.now();
       if((await currentFileHandle.getFile()).lastModified!==f.lastModified){setTimeout(()=>sharedSync(true),3000);return;} // changed while we were reading: go round again
       const w=await currentFileHandle.createWritable();await w.write(out);await w.close();
     }
     sharedMod=(await currentFileHandle.getFile()).lastModified;
-    lastFileSig=sigOf();lastFileSavedAt=Date.now();lastFileName=currentFileHandle.name;refreshDirty();updateSaveBadge();
+    lastFileSig=sigOf();lastFileSavedAt=Date.now();lastFileName=currentFileHandle.name;refreshDirty();updateSaveBadge();presShow();
     if(got)toast('Shared map: '+got+' change'+(got>1?'s':'')+' from others');
   }catch(e){
     if(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')){autoFile=false;stopShared('Shared map stopped: no permission for the file. Press Ctrl+S to save again');}
-  }finally{autoBusy=false;}
+  }finally{autoBusy=false;presOut=null;}
 }
 // First, say what Shared map does and where the file has to live. "Don't show again" is remembered.
 function toggleShared(){
   if(sharedMap){stopShared('Shared map is off');return;}
-  if(prefs.sharedSeen)return startShared();
+  if(prefs.sharedSeen&&logAuthor)return startShared();   // explained before, and the name is known
   $('#sh-go').textContent=currentFileHandle?'Turn on Shared map':'Choose where to save\u2026';
-  $('#sh-seen').checked=false;$('#sh-overlay').classList.add('visible');$('#sh-go').focus();
+  $('#sh-box').classList.toggle('sh-short',!!prefs.sharedSeen);   // seen the explanation already: just ask for the name
+  $('#sh-name').value=logAuthor;
+  $('#sh-seen').checked=false;$('#sh-overlay').classList.add('visible');($('#sh-name').value&&!prefs.sharedSeen?$('#sh-go'):$('#sh-name')).focus();
 }
 function closeSharedIntro(){$('#sh-overlay').classList.remove('visible');}
 async function sharedIntroGo(){
   if($('#sh-seen').checked){prefs.sharedSeen=true;savePrefs();}
+  const nm=$('#sh-name').value.trim().slice(0,40);   // the same name the Activity panel signs changes with
+  if(nm!==logAuthor){logAuthor=nm;storageSet('mindloom.author',nm);updateAuthorBtn();}
   closeSharedIntro();
   if(!currentFileHandle){await saveAsFile();if(!currentFileHandle)return;}
   startShared();
 }
-$('#sh-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeSharedIntro();}});
+$('#sh-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeSharedIntro();}else if(e.key==='Enter'&&e.target.id==='sh-name'){e.preventDefault();sharedIntroGo();}});
 async function startShared(){
   if(!window.showSaveFilePicker){toast('Shared map needs Chrome or Edge');return;}
   if(!currentFileHandle){toast('Open the shared map file first (File > Open), or Save As to start a new one, then switch this on');return;}
