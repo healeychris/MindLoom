@@ -2871,7 +2871,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.67.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.67.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -8992,27 +8992,28 @@ const TPL=[
   T('Backups and restore tests','',null,'Infrastructure',[],{c:'green',key:'c3',x:620,y:224}),T('Patch policy','',null,'Infrastructure',[],{c:'green',key:'c4',x:937,y:224,n:'Sample gap: no evidence is linked to this control yet.'}),
   T('MFA report','',null,'',[],{c:'teal',key:'e1',x:40,y:394}),T('Review sign-off','',null,'',[],{c:'teal',key:'e2',x:222,y:394}),T('Backup and restore logs','',null,'',[],{c:'teal',key:'e3',x:449,y:394})],
   links:[['r1','c1','','mitigated by'],['r1','c2','','mitigated by'],['r2','c3','','mitigated by'],['r4','c4','','mitigated by'],['c1','e1','','evidenced by'],['c2','e2','','evidenced by'],['c3','e3','','evidenced by']]})},
- {id:'team',cat:'people',lay:'b',name:'Shared team map',desc:'A map several people work on together. It explains how to share it (Shared map or Merge from file), lists who is on it, sets ground rules and gives each person a branch. Notes on each box say what to do.',uses:'Shared map · Merge from file · Owners',spec:()=>({noStarts:true,labels:{blue:'The map',teal:'How we share',purple:'People',amber:'Ground rules',green:'Work',pink:'Open question'},roots:[
-  T('Team map','',null,'',[],{c:'blue',n:'A map that several people work on together. Replace this title with your project, rename the people, and delete anything you do not need. The teal branch says how the map is shared, and the notes on each box say what to do.'},[
-   T('How we share this map','',null,'',[],{c:'teal',n:'Pick one of these and tell the team which. You can change later.'},[
-    T('Shared map (live)','',null,'',[],{c:'teal',n:'Best when everyone can reach one folder. Save the map file in a folder that everyone has synced to their computer (OneDrive, SharePoint or Dropbox), and have everyone open that same file. Each person then chooses File > Shared map, and MindLoom asks for their name. About every 15 seconds it merges in what the others changed, and the people button in the toolbar shows who has the map open and who is editing. Use Chrome or Edge.'}),
-    T('Merge from file','',null,'',[],{c:'teal',n:'Works anywhere, and with no shared folder. Each person works on their own copy and sends it to the map owner, who chooses File > Merge from file. Items are combined one by one, so nobody\'s changes are lost. It also rescues the duplicate copy that OneDrive makes when two people save at the same moment.'}),
-    T('Send a copy to read','',null,'',[],{c:'teal',n:'For people who only need to read the map: File > Export PNG or Export Markdown, the Report button for a summary of what is overdue or blocked, or Print. MindLoom is a single file that works offline, so you can also send MindLoom.html with the map.'})]),
-   T('Who is on this map','',null,'',[],{c:'purple',n:'Replace these with your own people. Each person sets their name when MindLoom asks (or in Settings), so their changes and comments carry it.'},[
-    T('Alex Morgan','',null,'',['Map owner'],{c:'purple',n:'Looks after the structure, and does the merging if you use Merge from file.'}),
-    T('Sam Patel','',null,'',['Contributor'],{c:'purple'}),
-    T('Jordan Lee','',null,'',['Reviewer'],{c:'purple'})]),
-   T('Ground rules','',null,'',[],{c:'amber'},[
-    T('Work in your own branch','',null,'',[],{c:'amber',n:'Add and change things under your own branch. Ask before restructuring someone else\'s.'}),
-    T('Mark done, do not delete','',null,'',[],{c:'amber',n:'Set an item to completed or blocked instead of deleting it, so the others can see what happened.'}),
-    T('Comment, do not overwrite','',null,'',[],{c:'amber',n:'To question someone else\'s item, add a comment instead of rewriting it. Turn on Settings > Advanced Activity & Comments, and the Activity panel shows who changed what.'}),
-    T('Save to the shared file','',null,'',[],{c:'amber',n:'Do not Save As to a private copy and carry on there, or your changes will never reach the others.'})]),
-   T('Work by person','',null,'',[],{c:'green',n:'One branch each. The owner on each item is what the Owner filter and the Report use.'},[
-    T('Alex: structure','ongoing',null,'Alex Morgan',[],{c:'green'},[T('Agree the headings','completed',null,'Alex Morgan',[],{c:'green',key:'a1'}),T('Sign off the map','',14,'Alex Morgan',[],{c:'green',key:'a2'})]),
-    T('Sam: first draft','ongoing',null,'Sam Patel',[],{c:'green'},[T('Draft the plan','ongoing',5,'Sam Patel',[],{c:'green',key:'s1'}),T('Collect the numbers','',9,'Sam Patel',[],{c:'green',key:'s2'})]),
-    T('Jordan: review','',null,'Jordan Lee',[],{c:'green'},[T('Review the draft','',10,'Jordan Lee',[],{c:'green',key:'j1'}),T('List the risks','',12,'Jordan Lee',[],{c:'green',key:'j2'})])]),
-   T('Open questions','',null,'',[],{c:'pink',n:'Park anything the team needs to decide here, and add a comment to the box to answer it.'},[
-    T('Who signs this off?','',null,'',[],{c:'pink'}),T('How often do we review?','',null,'',[],{c:'pink'})])])]})},
+ {id:'team',cat:'people',keep:1,name:'Shared team map',desc:'How a team shares one map, in the order you do it: open the shared file, choose Shared map, enter your name, work in your own branch, and see who has it open and who is editing. Notes on each box say what to do.',uses:'Shared map · Merge from file · Who is here',spec:()=>({noStarts:true,labels:{blue:'The map',amber:'Step, in order',purple:'Your name',green:'Editing now',teal:'Good to know',pink:'Alternative'},roots:[
+  T('Working on one map together','',null,'',[],{c:'blue',n:'How a team shares one MindLoom map, in the order you do it. Read the numbered steps left to right. The last step shows what everyone sees once several people have the map open.',x:0,y:493},[
+    T('1. Open the shared file','',null,'',[],{c:'amber',n:'Save the map file in a folder everyone has synced to their computer (OneDrive, SharePoint or Dropbox). Everyone opens that same file.',key:'k2',x:330,y:10},[
+      T('One file, one folder','',null,'',[],{c:'teal',n:'Do not email copies around. Everyone opens the same file from the synced folder.',x:700,y:12})]),
+    T('2. Choose File > Shared map','',null,'',[],{c:'amber',n:'Each person turns on Shared map from the File menu. Use Chrome or Edge.',dep:['k2'],key:'k4',x:330,y:136},[
+      T('Changes merge automatically','',null,'',[],{c:'teal',n:'About every 15 seconds MindLoom merges in what the others changed. Nobody\'s changes are overwritten.',x:700,y:106}),
+      T('No shared folder?','',null,'',[],{c:'pink',n:'Use File > Merge from file instead. Each person works on their own copy and sends it to the map owner, who merges them one by one.',x:700,y:170})]),
+    T('3. Enter your name','',null,'',[],{c:'amber',n:'MindLoom asks for your name the first time you switch Shared map on. You are only asked once per browser.',dep:['k4'],key:'k7',x:330,y:294},[
+      T('Shown to the others','',null,'',[],{c:'purple',n:'Your name appears in the list of who has the map open.',x:700,y:264}),
+      T('Signs your changes','',null,'',[],{c:'purple',n:'The same name is added to your changes and comments in the Activity panel.',x:700,y:328})]),
+    T('4. Work in your own branch','',null,'',[],{c:'amber',n:'Add and change things under your own branch. Ask before restructuring someone else\'s.',dep:['k7'],key:'k10',x:330,y:452},[
+      T('Mark done, do not delete','',null,'',[],{c:'amber',n:'Set an item to completed or blocked, so the others can see what happened.',x:700,y:422}),
+      T('Comment, do not overwrite','',null,'',[],{c:'amber',n:'To question someone else\'s item, add a comment instead of rewriting it.',x:700,y:486})]),
+    T('5. See who has it open','',null,'',[],{c:'amber',n:'A people button appears in the toolbar while Shared map is on. It shows how many others have the map open and how many are editing. Click it for the list by name. Green means that person changed something in the last two minutes.',dep:['k10'],x:330,y:698},[
+      T('Alex Morgan','',null,'',['editing'],{c:'green',n:'Changed something in the last two minutes.',x:700,y:577}),
+      T('Sam Patel','',null,'',['here'],{c:'blue',n:'Has the map open, no recent changes.',x:700,y:653}),
+      T('Jordan Lee','',null,'',['here'],{c:'blue',n:'Has the map open, no recent changes.',x:700,y:729}),
+      T('Toolbar: 3 others, 1 editing','',null,'',[],{c:'teal',n:'This is what the people button reads for the three people above. If nobody else is on the map it reads Only you.',x:700,y:814})]),
+    T('Good to know','',null,'',[],{c:'teal',n:'Limits of sharing through a file.',x:330,y:976},[
+      T('Updates take 15 to 60 seconds','',null,'',[],{c:'teal',n:'The list is as live as the sync, so allow a little time.',x:700,y:914}),
+      T('People drop off after closing','',null,'',[],{c:'teal',n:'About a minute and a half after someone closes the map or leaves its window.',x:700,y:978}),
+      T('No per-item position yet','',null,'',[],{c:'teal',n:'Showing which item each person is on needs a live server, planned for a later version.',x:700,y:1042})])])]})},
 ];
 // Card pictures (130x62 SVG): a sketch of each starter's layout
 const TPL_PIC={
