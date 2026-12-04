@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.66.0)
+# MINDLOOM FEATURES (v1.67.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.66.0
+WHAT'S NEW IN 1.67.0
+
+New template: Shared team map (File > New from template). A starting map for a team working on one map together. It explains Shared map and Merge from file, lists who is on it, sets ground rules and gives each person a branch
+
+EARLIER IN 1.66.0
 
 Shared map now asks for your name when you switch it on, the same name that signs your changes and comments
 A new people button in the toolbar shows who else has the shared map open and who is editing. Click it for the list
