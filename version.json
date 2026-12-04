@@ -1,1 +1,1 @@
-{"version": "1.65.1", "date": "2026-12-03", "notes": "The app now lives at mindloom.fun and the User Guide at mindloom.fun/guide. About links point to the new addresses. Includes 1.65.0: the Control and risk map template and gap check, new link types mitigated by and evidenced by, and two-way cross-links."}
+{"version": "1.65.2", "date": "2026-12-04", "notes": "The New map from template window keeps its buttons (Use template, Cancel, Open existing map) in view at any window height; only the template cards scroll. Also tidier on phones."}

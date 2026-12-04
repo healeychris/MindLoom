@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.65.1)
+# MINDLOOM FEATURES (v1.65.2)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.65.1
+WHAT'S NEW IN 1.65.2
+
+The New map from template window keeps its buttons (Use template, Cancel, Open existing map) in view at any window height. Only the template cards scroll. It is also tidier on a phone
+
+EARLIER IN 1.65.1
 
 MindLoom now has its own address: https://mindloom.fun opens the app, and the User Guide is at https://mindloom.fun/guide/
   About > User Guide and Cheat sheet link to the new addresses. The guide has an Open MindLoom link at the top

@@ -998,9 +998,10 @@
   .node.ws-sticky .node-tags, .node.ws-sticky .info-dot, .node.ws-sticky .node-due, .node.ws-sticky .status-icon, .node.ws-sticky .collapse-btn { display:none; } .node.ws-sticky .more-btn { color:#1d222c; }
   .node.ws-sticky.fdim, .node.ws-frame.fdim { opacity:1!important; filter:none!important; }
   .ws-cnt { align-self:flex-start; display:inline-block; margin-top:6px; font-size:10px; padding:1px 7px; border:1px solid currentColor; border-radius:4px; opacity:.6; }
-  #tp-overlay #tp-box { width:1040px; }
-  #tp-box .tp-main { display:flex; gap:18px; margin-top:4px; }
-  #tp-side { width:180px; flex:none; display:flex; flex-direction:column; gap:2px; }
+  #tp-overlay #tp-box { width:1040px; display:flex; flex-direction:column; overflow:hidden; }
+  #tp-box .tp-main { display:flex; gap:18px; margin-top:4px; flex:1 1 auto; min-height:0; }
+  #tp-box .lt-actions { flex:none; margin-top:12px; padding-top:12px; border-top:1px solid var(--border); }
+  #tp-side { width:180px; flex:none; display:flex; flex-direction:column; gap:2px; overflow-y:auto; }
   #tp-side h4 { margin:2px 0 4px; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--text-muted); font-weight:500; }
   #tp-side hr { border:none; border-top:1px solid var(--border); margin:8px 0; }
   .tp-cat, .tp-mine { display:flex; align-items:center; padding:6px 10px; border-radius:6px; color:var(--text-muted); cursor:pointer; }
@@ -1010,7 +1011,7 @@
   .tp-none { padding:4px 10px; color:var(--text-muted); opacity:.7; }
   .tp-save { padding:6px 10px; color:var(--accent); cursor:pointer; }
   .tp-del { text-decoration:none; color:var(--text-muted); font-size:15px; margin-left:6px; } .tp-del:hover { color:#ff7b86; }
-  #tp-grid { flex:1; display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; align-content:start; }
+  #tp-grid { flex:1; min-height:0; overflow-y:auto; padding:2px 4px 2px 2px; display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; align-content:start; }
   .tp-card { display:flex; flex-direction:column; gap:7px; padding:12px; background:var(--bg); border:1px solid var(--border); border-radius:10px; cursor:pointer; }
   .tp-card:hover, .tp-card:focus-visible { border-color:var(--accent); outline:none; }
   .tp-card.sel { border:2px solid var(--accent); padding:11px; }
@@ -1053,6 +1054,13 @@
   .node.cov-gap { box-shadow:0 0 0 3px rgba(255,123,134,0.55); }
   .node .cov-badge { align-self:flex-start; margin-top:5px; font-size:11px; font-weight:400; padding:1px 6px; border-radius:4px; border:1px solid #ff7b86; color:#ff7b86; line-height:1.4; }
   .tp-left { display:flex; align-items:center; gap:16px; }
+  @media (max-width:720px) {
+    #tp-box .tp-main { flex-direction:column; gap:10px; overflow-y:auto; }
+    #tp-side { width:auto; overflow:visible; flex:none; }
+    #tp-grid { overflow:visible; flex:none; padding:0; }
+    #tp-box .lt-actions { flex-wrap:wrap; }
+    #tp-box .lt-actions .r, .tp-left { flex-wrap:wrap; gap:8px 12px; }
+  }
   .tp-chk { display:flex; align-items:center; gap:6px; color:var(--text-muted); cursor:pointer; }
   #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #sh-overlay, #rc-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:520; display:none; align-items:center; justify-content:center; }
   #lt-overlay.visible, #dc-overlay.visible, #mg-overlay.visible, #tp-overlay.visible, #sh-overlay.visible, #rc-overlay.visible { display:flex; }
@@ -2847,7 +2855,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.65.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.65.2';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
