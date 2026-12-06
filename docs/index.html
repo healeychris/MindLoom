@@ -1404,6 +1404,30 @@
   .wl-chk { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); cursor:pointer; }
   #sh-box .sh-guide { margin:6px 0 2px; }
   .wl-more { flex-wrap:wrap; }
+
+  /* ── Secret themes (110-edit.js): Theme button clicked 10 times quickly. Screen only ── */
+  body.st-retro{--bg:#000;--surface:#041004;--surface-hover:#0a2a0a;--border:#1f5f1f;--text:#33ff66;--text-muted:#1fbf4a;--accent:#66ff88;--font:'Courier New',ui-monospace,monospace}
+  body.st-retro #canvas-wrap{background:#000 !important;background-image:repeating-linear-gradient(0deg,rgba(51,255,102,.05) 0 1px,transparent 1px 3px) !important}
+  body.st-retro .node{background:#000 !important;border:1px solid #33ff66 !important;color:#33ff66 !important;box-shadow:0 0 6px rgba(51,255,102,.45) !important;border-radius:0 !important}
+  body.st-retro .node *,body.st-retro #toolbar *{font-family:'Courier New',ui-monospace,monospace !important}
+  body.st-retro .node *{color:#33ff66 !important}
+  body.st-retro .node-due,body.st-retro .node-tag{background:transparent !important;border-color:#1f8f3f !important}
+  body.st-retro #connectors path,body.st-retro #connectors line{stroke:#33ff66 !important;filter:drop-shadow(0 0 2px #33ff66)}
+  body.st-retro #toolbar .brand::after{content:'_';animation:st-blink 1s steps(1) infinite}
+  @keyframes st-blink{50%{opacity:0}}
+  body.st-blueprint{--bg:#0b3d91;--surface:#0a347c;--surface-hover:#124aa6;--border:#6d93d6;--text:#eaf2ff;--text-muted:#b8cdf0;--accent:#fff;--font:'Segoe Print','Bradley Hand','Comic Sans MS',cursive}
+  body.st-blueprint #canvas-wrap{background-color:#0b3d91 !important;background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px) !important;background-size:100px 100px,100px 100px,20px 20px,20px 20px !important}
+  body.st-blueprint .node{background:rgba(11,61,145,.6) !important;border:1.5px dashed #fff !important;color:#fff !important;box-shadow:none !important}
+  body.st-blueprint .node *{color:#eaf2ff !important;font-family:var(--font) !important}
+  body.st-blueprint .node-due,body.st-blueprint .node-tag{background:transparent !important;border:1px solid rgba(255,255,255,.5) !important}
+  body.st-blueprint #connectors path,body.st-blueprint #connectors line{stroke:#fff !important;stroke-opacity:.85 !important}
+  body.st-synthwave{--bg:#1a0b2e;--surface:#240f40;--surface-hover:#35175c;--border:#7b2cbf;--text:#ffe6ff;--text-muted:#e0a3ff;--accent:#ff4fd8}
+  body.st-synthwave #canvas-wrap{background:linear-gradient(180deg,#12052b 0%,#2b0b4f 55%,#ff4fd8 140%) !important}
+  body.st-synthwave #canvas-wrap::before{content:'';position:absolute;left:-50%;right:-50%;bottom:0;height:45%;background-image:linear-gradient(rgba(255,79,216,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(255,79,216,.5) 1px,transparent 1px);background-size:60px 40px;transform:perspective(300px) rotateX(60deg);transform-origin:bottom;pointer-events:none}
+  body.st-synthwave .node{background:rgba(36,15,64,.85) !important;border:1.5px solid #ff4fd8 !important;color:#ffe6ff !important;box-shadow:0 0 10px #ff4fd8,inset 0 0 8px rgba(0,234,255,.35) !important}
+  body.st-synthwave .node *{color:#ffe6ff !important}
+  body.st-synthwave #connectors path,body.st-synthwave #connectors line{stroke:#00eaff !important;filter:drop-shadow(0 0 3px #00eaff)}
+  body.st-synthwave #toolbar .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-webkit-background-clip:text;background-clip:text;color:transparent !important}
 </style>
 </head>
 <body>
@@ -1977,7 +2001,7 @@ const COMMANDS=[
   {id:"view.showImpactSelected",fn:"showImpactSelected",label:"Show impact of selected",tip:"Highlight everything that relies on the selected node, and what it relies on"},
   {id:"view.openDepCheck",fn:"openDepCheck",label:"Dependency check&hellip;",tip:"List nodes with no links, no owner or no wave, and waves that look out of order"},
   {id:"view.openControlCheck",fn:"openControlCheck",label:"Control and risk gap check&hellip;",tip:"List risks with no control, and controls with no evidence, risk or owner (red = risk, green = control, teal = evidence)"},
-  {id:"settings.toggleTheme",fn:"toggleTheme",elId:"theme-toggle",label:"Theme: Dark",tip:"Switch between the dark and light theme"},
+  {id:"settings.toggleTheme",fn:"toggleTheme",elId:"theme-toggle",stay:1,label:"Theme: Dark",tip:"Switch between the dark and light theme"},
   {id:"settings.toggleConnStyle",fn:"toggleConnStyle",elId:"conn-toggle",label:"Connectors: Curved",tip:"Switch the lines between curved and squared (right-angle) routing that goes around nodes"},
   {id:"settings.toggleSimpleMenus",fn:"toggleSimpleMenus",elId:"simple-toggle",label:"Simple Menus: Off",tip:"Hide the specialist items (saved views, bookmarks, baselines, link types, activity history and so on) so only the everyday ones show. Ctrl+K still finds every command. Off by default; remembered in this browser"},
   {id:"settings.toggleActivity",fn:"toggleActivity",adv:true,elId:"act-toggle",label:"Advanced Activity &amp; Comments: Off",tip:"Keep comments and a history of changes (status, dates, owner) for each item. Off by default; saved with this map"},
@@ -2069,7 +2093,7 @@ const COMMANDS=[
 ];
 const CMD={};COMMANDS.forEach(c=>{if(CMD[c.id])throw new Error('duplicate command id '+c.id);CMD[c.id]=c;});
 const cmdCall=c=>c.fn+'('+(c.args||[]).map(a=>typeof a==='string'?"'"+a+"'":a).join(',')+')';
-const cmdClose=c=>{const p=c.id.split('.')[0];return p==='ctx'?'ctx':(p==='tb'||p==='app')?'':'dd';};
+const cmdClose=c=>{if(c.stay)return '';const p=c.id.split('.')[0];return p==='ctx'?'ctx':(p==='tb'||p==='app')?'':'dd';};
 function cmdHtml(c){
   // 'adv' (a specialist item, hidden by Simple Menus) is a field on the command; it becomes the second class
   const base=c.cls||'dd-item',cl=c.adv?base.replace(/^(\S+)/,'$1 adv'):base,close=cmdClose(c);
@@ -2638,7 +2662,8 @@ let hoverPopup=false;
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
 let lightTheme=false;
-let storageFailed=false;   // the live map could not be written to browser storage (050-storage.js)
+let storageFailed=false;
+let secretTheme=-1,themeClicks=[],themeBefore=null;   // hidden themes (110-edit.js): screen only, never saved   // the live map could not be written to browser storage (050-storage.js)
 let bookmarks=[];
 let depMap=false,impactId=null,impactMode='up',impactMap=null,impactVia=null; // depMap: per map, opt-in dependency mapping (see Dependency mapping)
 let trackActivity=false; // per map: keep comments and change history (see Activity)
@@ -2952,7 +2977,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.71.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.72.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -4772,7 +4797,7 @@ function convertToRoot(){
 }
 
 // ── Theme: Dark, Light or Auto (follows the system; a browser setting, not saved in the map) ──
-function themeLabel(){return 'Theme: '+(prefs.themeAuto?'Auto ('+(lightTheme?'light':'dark')+')':(lightTheme?'Light':'Dark'));}
+function themeLabel(){if(secretTheme>=0)return 'Theme: '+SECRET_THEMES[secretTheme][2];return 'Theme: '+(prefs.themeAuto?'Auto ('+(lightTheme?'light':'dark')+')':(lightTheme?'Light':'Dark'));}
 function setTheme(light){
   lightTheme=light;
   document.body.classList.toggle('light-theme',lightTheme);
@@ -4784,7 +4809,37 @@ function setTheme(light){
   autoSave();render();
 }
 function systemLight(){try{return !matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}
-function toggleTheme(){   // Dark, then Light, then Auto, then Dark again
+// ── Secret themes: click the Theme button 10 times quickly. Further clicks step through them, then back to normal.
+// Screen only: a body class, never saved in the map or browser, and switched off while PNG/SVG exports are drawn ──
+const SECRET_THEMES=[['retro','\u{1F579}\uFE0F','Retro terminal'],['blueprint','\u{1F4D0}','Blueprint'],['synthwave','\u{1F306}','Synthwave']];
+function setSecret(i){
+  SECRET_THEMES.forEach(t=>document.body.classList.remove('st-'+t[0]));
+  secretTheme=i;if(i>=0)document.body.classList.add('st-'+SECRET_THEMES[i][0]);
+  $('#theme-toggle').textContent=themeLabel();
+}
+function secretPause(){const s=secretTheme;if(s>=0)setSecret(-1);return ()=>{if(s>=0)setSecret(s);};}
+function toggleTheme(){
+  const now=Date.now();
+  if(secretTheme>=0){
+    const n=secretTheme+1;themeClicks=[];
+    if(n<SECRET_THEMES.length){setSecret(n);toast(SECRET_THEMES[n][1]+' '+SECRET_THEMES[n][2]+' unlocked');}
+    else{setSecret(-1);toast('Back to normal');}
+    return;
+  }
+  if(themeClicks.length&&now-themeClicks[themeClicks.length-1]>700)themeClicks=[];
+  if(!themeClicks.length)themeBefore={light:lightTheme,auto:!!prefs.themeAuto,bg:bgColorId};
+  themeClicks.push(now);
+  if(themeClicks.length>=10){   // put the normal theme back as it was before the burst, then unlock
+    const b=themeBefore;themeClicks=[];
+    if(!!prefs.themeAuto!==b.auto){prefs.themeAuto=b.auto;savePrefs();}
+    if(lightTheme!==b.light)setTheme(b.light);
+    if(bgColorId!==b.bg)setBgColor(b.bg);
+    setSecret(0);toast(SECRET_THEMES[0][1]+' '+SECRET_THEMES[0][2]+' unlocked');
+    return;
+  }
+  themeCycle();
+}
+function themeCycle(){   // Dark, then Light, then Auto, then Dark again
   if(prefs.themeAuto){prefs.themeAuto=false;savePrefs();setTheme(false);}
   else if(lightTheme){prefs.themeAuto=true;savePrefs();setTheme(systemLight());}
   else setTheme(true);
@@ -7414,15 +7469,17 @@ function exportDraw(ctx,b){
   if(slideX)dmExportLegend(ctx,cw,ch,y1,pad);
 }
 function exportPNG(){
-  const b=exportBounds();if(!b)return;
-  const cv=document.createElement('canvas');const dpr=2;cv.width=b.cw*dpr;cv.height=b.ch*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
-  exportDraw(ctx,b);
+  const back=secretPause();let cv;
+  try{const b=exportBounds();if(!b)return;
+  cv=document.createElement('canvas');const dpr=2;cv.width=b.cw*dpr;cv.height=b.ch*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);
+  exportDraw(ctx,b);}finally{back();}
   cv.toBlob(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dfn('png');a.click();URL.revokeObjectURL(a.href);toast('PNG exported');});
 }
 function exportSVG(){
-  const b=exportBounds();if(!b)return;
-  const ctx=new SvgCtx(b.cw,b.ch);
-  exportDraw(ctx,b);
+  const back=secretPause();let ctx;
+  try{const b=exportBounds();if(!b)return;
+  ctx=new SvgCtx(b.cw,b.ch);
+  exportDraw(ctx,b);}finally{back();}
   const blob=new Blob([ctx.toString()],{type:'image/svg+xml'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=dfn('svg');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('SVG exported');
 }

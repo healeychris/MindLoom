@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.71.0)
+# MINDLOOM FEATURES (v1.72.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,12 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.71.0
+WHAT'S NEW IN 1.72.0
+
+A little hidden surprise for keen clickers. No change to how maps work, save or export.
+The Theme item in the Settings menu now keeps the menu open, so you can click through the themes.
+
+EARLIER IN 1.71.0
 
 Safer saving in the browser. If browser storage is full, MindLoom now removes the oldest backups so your latest changes are kept, and the save badge warns you ("Not kept in browser") if the map still cannot be stored. Save a file copy when you see it.
 Keyboard: Tab adds a child node only while a node is selected, otherwise it moves focus on as normal. F6 (Shift+F6) jumps between the toolbar and the map.
