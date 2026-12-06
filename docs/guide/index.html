@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MindLoom User Guide</title>
+<title>MindLoom User Guide: Mind Mapping and Planning, Step by Step</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f232b%22/%3E%3Cg fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 32 C18 32 18 18 13 18%22 stroke=%22%239a6fe0%22/%3E%3Cpath d=%22M24 32 C18 32 18 46 13 46%22 stroke=%22%233fa58a%22/%3E%3Cpath d=%22M40 32 C46 32 46 18 51 18%22 stroke=%22%23e0a43a%22/%3E%3Cpath d=%22M40 32 C46 32 46 46 51 46%22 stroke=%22%23d9558a%22/%3E%3C/g%3E%3Crect x=%225%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%239a6fe0%22/%3E%3Crect x=%225%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%233fa58a%22/%3E%3Crect x=%2245%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23e0a43a%22/%3E%3Crect x=%2245%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23d9558a%22/%3E%3Crect x=%2220%22 y=%2224%22 width=%2224%22 height=%2216%22 rx=%225%22 fill=%22%236b9eff%22/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="../icons/mindloom-180.png">
-<meta name="description" content="The complete user guide for MindLoom, a single-file offline mind-mapping and planning app.">
+<meta name="description" content="The complete MindLoom user guide: build mind maps, add owners, dates and status, plan on a timeline, share a map with your team and export to PowerPoint. Step by step, with screenshots.">
+<link rel="canonical" href="https://mindloom.fun/guide/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MindLoom">
+<meta property="og:url" content="https://mindloom.fun/guide/">
+<meta property="og:title" content="MindLoom User Guide">
+<meta property="og:description" content="Step-by-step guide to MindLoom, the free offline mind-mapping and planning app.">
+<meta property="og:image" content="https://mindloom.fun/icons/mindloom-512.png">
 <style>
 :root{--bg:#f7f8fa;--panel:#fff;--side:#eef0f4;--text:#1d2330;--muted:#5b6475;--accent:#2f6fed;--accent-soft:#e3ecff;--border:#d9dde6;--code:#eef0f4;--note:#fff7e0;--noteb:#f0d98a;--tip:#e6f6ec;--tipb:#9fd5b2;--warn:#fde8e8;--warnb:#eaa7a7}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12151c;--panel:#1a1e28;--side:#161a23;--text:#e6e9f0;--muted:#9aa3b5;--accent:#6ea0ff;--accent-soft:#222b44;--border:#2c3342;--code:#232938;--note:#2c2713;--noteb:#6b5a1c;--tip:#17291f;--tipb:#2f6b47;--warn:#2d1717;--warnb:#7a3434}}
@@ -664,7 +671,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <figure class="small"><img src="img/menu-settings.png" alt="The Settings menu" loading="lazy"><figcaption>The Settings menu, grouped into Appearance, Editing and Planning.</figcaption></figure>
   <table>
     <tr><th>Setting</th><th>What it does</th></tr>
-    <tr><td>Theme</td><td>Dark or light</td></tr>
+    <tr><td>Theme</td><td>Dark, Light or Auto (follows your system). Dark is the default; click to cycle. Auto is a setting of this browser, not of the map</td></tr>
     <tr><td>Connectors</td><td>Curved or squared lines</td></tr>
     <tr><td>Simple Menus</td><td>Hide the specialist items so only the everyday ones show (<a href="#simple-menus">details</a>)</td></tr>
     <tr><td>Background and pattern</td><td>Canvas colour, and a grid, dots or none</td></tr>
@@ -735,7 +742,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td><kbd>Ctrl+C / X / V</kbd></td><td>Copy, cut, paste branch</td><td><kbd>Ctrl+Drag</kbd></td><td>Re-parent a node</td></tr>
     <tr><td><kbd>Shift+Click</kbd></td><td>Multi-select</td><td><kbd>?</kbd></td><td>Help and shortcuts</td></tr>
     <tr><td><kbd>Arrows</kbd></td><td>Move between nodes</td><td><kbd>Enter</kbd> / <kbd>Esc</kbd></td><td>In Quick capture: add / close</td></tr>
-    <tr><td><kbd>Q</kbd></td><td>Quick capture: add a task to the Inbox</td><td></td><td></td></tr>
+    <tr><td><kbd>Q</kbd></td><td>Quick capture: add a task to the Inbox</td><td><kbd>F6</kbd></td><td>Jump between the toolbar and the map</td></tr>
     <!-- shortcuts:end -->
   </table>
   <figure><img src="img/about.png" alt="The About screen" loading="lazy"><figcaption>The About screen (press <kbd>?</kbd>) lists shortcuts and tips, and has a "Check for updates" button.</figcaption></figure>
@@ -894,7 +901,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.70.1. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.71.0. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>

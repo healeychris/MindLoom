@@ -4,12 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
-<title>MindLoom — Offline Mind Mapping and Planning</title>
+<title>MindLoom: Free Offline Mind Mapping and Project Planning</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f232b%22/%3E%3Cg fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 32 C18 32 18 18 13 18%22 stroke=%22%239a6fe0%22/%3E%3Cpath d=%22M24 32 C18 32 18 46 13 46%22 stroke=%22%233fa58a%22/%3E%3Cpath d=%22M40 32 C46 32 46 18 51 18%22 stroke=%22%23e0a43a%22/%3E%3Cpath d=%22M40 32 C46 32 46 46 51 46%22 stroke=%22%23d9558a%22/%3E%3C/g%3E%3Crect x=%225%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%239a6fe0%22/%3E%3Crect x=%225%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%233fa58a%22/%3E%3Crect x=%2245%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23e0a43a%22/%3E%3Crect x=%2245%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23d9558a%22/%3E%3Crect x=%2220%22 y=%2224%22 width=%2224%22 height=%2216%22 rx=%225%22 fill=%22%236b9eff%22/%3E%3C/svg%3E">
-<meta name="description" content="MindLoom: a mind map that grows into a plan. One file, works offline, no account.">
-<meta property="og:title" content="MindLoom">
+<meta name="description" content="A free mind-mapping and project planning app that works offline from one file. Turn ideas into plans with owners, dates and timelines. No account, no install.">
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+<link rel="canonical" href="https://mindloom.fun/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MindLoom">
+<meta property="og:url" content="https://mindloom.fun/">
+<meta property="og:title" content="MindLoom: Free Offline Mind Mapping and Project Planning">
 <meta property="og:description" content="A mind map that grows into a plan. One file, works offline, no account.">
 <meta property="og:image" content="https://mindloom.fun/icons/mindloom-512.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MindLoom","url":"https://mindloom.fun/","description":"A free mind-mapping and project planning app that works offline from one file. Turn ideas into plans with owners, dates and timelines. No account, no install.","applicationCategory":"BusinessApplication","operatingSystem":"Any modern web browser","image":"https://mindloom.fun/icons/mindloom-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"author":{"@type":"Person","name":"Chris Healey"}}</script>
 <meta name="theme-color" content="#1a1d23">
 <style>
   :root {
@@ -1738,7 +1745,7 @@
     <label class="wl-chk"><input type="checkbox" id="wl-hide"> Don&rsquo;t show this again (open on the template gallery instead)</label>
   </div>
 </div>
-<div id="tp-overlay" onclick="if(event.target===this)closeTemplates()">
+<div id="tp-overlay" data-nosnippet onclick="if(event.target===this)closeTemplates()">
   <div id="tp-box" role="dialog" aria-label="New map from template">
     <button class="dc-close" onclick="closeTemplates()" title="Close (Esc)" aria-label="Close">&times;</button>
     <h2>New map from template</h2>
@@ -2389,7 +2396,9 @@ const KEYS=[
   {s:'map',k:'y',c:true,pd:1,do:'edit.redo'},
   {s:'map',k:'f',c:true,pd:1,do:'view.toggleFilter'},
   {s:'map',k:'p',c:true,pd:1,do:'file.printMap'},
-  {s:'map',k:'Tab',c:false,do:(e)=>{if(e.shiftKey)return;e.preventDefault();keyRun('tb.addChild');}},
+  // Tab adds a child only while a node is selected; otherwise it moves focus on as usual, so the keyboard can leave the map. F6 jumps between the toolbar and the map
+  {s:'map',k:'Tab',c:false,do:(e)=>{if(e.shiftKey||!selectedId)return;e.preventDefault();keyRun('tb.addChild');}},
+  {s:'any',k:'F6',c:false,pd:1,do:(e)=>jumpRegion(e.shiftKey)},
   {s:'map',k:'Enter',c:false,pd:1,do:'tb.addSibling'},
   {s:'map',k:['Delete','Backspace'],c:false,pd:1,do:'edit.deleteSelected'},
   {s:'map',k:'F2',c:false,pd:1,do:'edit.editSelected'},
@@ -2471,7 +2480,8 @@ const HELP=[
   {k:'Esc',t:'Deselect / close panels',g:'Deselect / close panels',gp:'R9',cmd:null},
   {k:'?',t:'This screen',g:'Help and shortcuts',gp:'R14',cmd:'file.showAbout'},
   {k:'Ctrl+P',g:'Print',gp:'R11',cmd:'file.printMap'},
-  {k:'Enter / Esc',g:'In Quick capture: add / close',gp:'R15',cmd:null}
+  {k:'Enter / Esc',g:'In Quick capture: add / close',gp:'R15',cmd:null},
+  {k:'F6',t:'Jump between toolbar and map',g:'Jump between the toolbar and the map',gp:'R16',cmd:null}
 ];
 document.getElementById('about-keys').innerHTML=HELP.filter(r=>r.t).map(r=>'<kbd>'+r.k+'</kbd><span>'+r.t+'</span>').join('\n');
 const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
@@ -2628,6 +2638,7 @@ let hoverPopup=false;
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
 let lightTheme=false;
+let storageFailed=false;   // the live map could not be written to browser storage (050-storage.js)
 let bookmarks=[];
 let depMap=false,impactId=null,impactMode='up',impactMap=null,impactVia=null; // depMap: per map, opt-in dependency mapping (see Dependency mapping)
 let trackActivity=false; // per map: keep comments and change history (see Activity)
@@ -2941,7 +2952,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.70.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.71.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -2972,7 +2983,7 @@ const DOC_FIELDS=[
   {k:'bgPatternId',get:()=>bgPatternId,load:d=>{if(d.bgPatternId)setBgPattern(d.bgPatternId);}},
   {k:'bookmarks',get:()=>bookmarks,undo:1,map:1,load:d=>{bookmarks=(Array.isArray(d.bookmarks)?d.bookmarks:[]).filter(Number.isInteger);}},
   {k:'hiddenRoots',get:()=>[...hiddenRoots],undo:1,map:1,load:d=>{hiddenRoots=new Set((Array.isArray(d.hiddenRoots)?d.hiddenRoots:[]).filter(Number.isInteger));}},
-  {k:'lightTheme',get:()=>lightTheme,load:d=>{if(d.lightTheme!==undefined){lightTheme=!!d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent='Theme: '+(lightTheme?'Light':'Dark');}}},
+  {k:'lightTheme',get:()=>lightTheme,load:d=>{if(d.lightTheme!==undefined&&!prefs.themeAuto){lightTheme=!!d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent=themeLabel();}}},
   {k:'connStyle',get:()=>connStyle,load:d=>{if(d.connStyle!==undefined)setConnStyle(d.connStyle,true);}},
   {k:'dateMode',get:()=>dateMode,load:d=>setDateMode(!!d.dateMode,true)},
   {k:'dateOrigin',get:()=>dateOrigin,map:1,load:d=>{dateOrigin=(typeof d.dateOrigin==='string')?d.dateOrigin:'';}},
@@ -3105,7 +3116,7 @@ function init(){
       if(d.hideCompleted!==undefined){hideCompleted=d.hideCompleted;$('#completed-toggle').textContent='Hide Completed: '+(hideCompleted?'On':'Off');}
       if(d.colorLabels) d.colorLabels.forEach(cl=>{const c=COLORS.find(x=>x.id===cl.id);if(c&&cl&&typeof cl.label==='string')c.label=cl.label;});
       buildLegend();updateSwatchLabels();
-      if(d.lightTheme!==undefined){lightTheme=d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent='Theme: '+(lightTheme?'Light':'Dark');}
+      if(d.lightTheme!==undefined&&!prefs.themeAuto){lightTheme=d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent=themeLabel();}
       bookmarks=(Array.isArray(d.bookmarks)?d.bookmarks:[]).filter(Number.isInteger);zones=sanitizeZones(d.zones);
       savedViews=sanitizeViews(d.savedViews);
       nodes.forEach(n=>{if(!n.colorId)n.colorId='default';if(n.notes===undefined)n.notes='';if(!n.project)n.project='';if(!n.owner)n.owner='';if(!n.status)n.status='';if(!n.createdAt)n.createdAt=new Date().toISOString();if(!n.modifiedAt)n.modifiedAt=n.createdAt;});
@@ -3151,7 +3162,7 @@ function flushSave(){
   if(saveTimer===null)return;
   clearTimeout(saveTimer);saveTimer=null;
   stampChanges();
-  storageSet(STORE_KEY,JSON.stringify(noEmptyZones(docCollect(()=>true))));
+  saveMainCopy(JSON.stringify(noEmptyZones(docCollect(()=>true))));
   updateSaveBadge();pushBackup('auto',false);
 }
 // Two tabs of the same file share one browser store: warn instead of silently overwriting each other
@@ -3201,6 +3212,7 @@ function updateSaveBadge(){
   else if(autoFile&&everSaved&&!dirty){txt='\u2713 Auto-saved';cls='sb-ok';tip=(lastFileName||'File')+' \u00B7 '+fmtClock(lastFileSavedAt)+'. Auto-save to file is on.';}
   else if(autoFile&&everSaved){txt='\u25CF Saving soon\u2026';cls='sb-warn';tip='Auto-save to file is on. Changes are written about every 15 seconds.';}
   else if(everSaved&&!dirty){txt='\u2713 Saved to file';cls='sb-ok';tip=(lastFileName||'File')+' \u00B7 '+fmtClock(lastFileSavedAt)+'. Click to save again.';}
+  else if(storageFailed&&(dirty||!everSaved)){txt='\u26A0 Not kept in browser';act=1;cls='sb-stale';tip='Browser storage is full or blocked, so changes are not being kept in this browser. Click to save a file copy (Ctrl+S).';}
   else if(everSaved){txt='\u25CF Unsaved changes';act=1;cls=mins>=15?'sb-stale':'sb-warn';tip='Changed for '+mins+' min since '+(lastFileName||'the file')+' was saved at '+fmtClock(lastFileSavedAt)+'. Click to save (Ctrl+S).';}
   else if(dirty){txt='\u25CF Not saved to a file';act=1;cls=mins>=15?'sb-stale':'sb-warn';tip='Changes are kept in this browser only. Click to save a file copy (Ctrl+S).';}
   else{txt='Not saved to a file';cls='sb-muted';act=1;tip='Your map is kept in this browser only. Click to save a file copy (Ctrl+S).';}
@@ -3220,6 +3232,27 @@ function readBackups(){
   catch(e){return [];}
 }
 // Rolling copies kept in the browser (newest first). `force` skips the time limit (used before anything destructive).
+// The live map comes before its backups: if the store is full, drop the oldest backups (routine first, then protected) until it fits
+function saveMainCopy(json){
+  const tryIt=(k,v)=>{try{localStorage.setItem(k,v);return true;}catch(e){return false;}};
+  let ok=tryIt(STORE_KEY,json),freed=false;
+  if(!ok){
+    const list=readBackups(),isProt=b=>PROTECTED_LABELS.includes(b.label);
+    while(!ok&&list.length){
+      let i=-1;for(let k=list.length-1;k>=0;k--){if(!isProt(list[k])){i=k;break;}}
+      list.splice(i<0?list.length-1:i,1);freed=true;
+      try{if(list.length)localStorage.setItem(BK_KEY,JSON.stringify(list));else localStorage.removeItem(BK_KEY);}catch(e){}
+      ok=tryIt(STORE_KEY,json);
+    }
+  }
+  if(ok){
+    if(freed)toast('Browser storage was nearly full, so older backups were removed. Saving a file copy is safest');
+    if(storageFailed){storageFailed=false;storageWarned=false;}
+  }else if(!storageFailed){
+    storageFailed=true;storageWarned=true;toast('Browser storage is full or blocked. Your changes are not being kept in this browser, so use File > Save');
+  }
+  return ok;
+}
 function pushBackup(label,force){
   if(nodes.length<2)return;
   if(!force&&Date.now()-lastBackupAt<BACKUP_EVERY)return;
@@ -4738,17 +4771,26 @@ function convertToRoot(){
   toast('Detached as root node');
 }
 
-// ── Theme Toggle ──
-function toggleTheme(){
-  lightTheme=!lightTheme;
+// ── Theme: Dark, Light or Auto (follows the system; a browser setting, not saved in the map) ──
+function themeLabel(){return 'Theme: '+(prefs.themeAuto?'Auto ('+(lightTheme?'light':'dark')+')':(lightTheme?'Light':'Dark'));}
+function setTheme(light){
+  lightTheme=light;
   document.body.classList.toggle('light-theme',lightTheme);
-  $('#theme-toggle').textContent='Theme: '+(lightTheme?'Light':'Dark');
+  $('#theme-toggle').textContent=themeLabel();
   // Keep the canvas in step with the theme unless the current background already suits it
   const lightBg=bgColorId==='cream'||bgColorId==='white';
   if(lightTheme&&!lightBg)setBgColor('cream');
   else if(!lightTheme&&lightBg)setBgColor('dark');
   autoSave();render();
 }
+function systemLight(){try{return !matchMedia('(prefers-color-scheme: dark)').matches;}catch(e){return false;}}
+function toggleTheme(){   // Dark, then Light, then Auto, then Dark again
+  if(prefs.themeAuto){prefs.themeAuto=false;savePrefs();setTheme(false);}
+  else if(lightTheme){prefs.themeAuto=true;savePrefs();setTheme(systemLight());}
+  else setTheme(true);
+}
+function applyAutoTheme(){if(prefs.themeAuto&&lightTheme!==systemLight())setTheme(systemLight());else if(prefs.themeAuto)$('#theme-toggle').textContent=themeLabel();}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyAutoTheme);}catch(e){}
 
 // ── Copy / cut / paste branches ──
 // A clip is plain text (JSON with a marker) on the system clipboard, so a branch also pastes into another map or browser tab.
@@ -7714,6 +7756,12 @@ document.addEventListener('keydown',e=>{
   if(e.altKey)return;
   keyDo('map',e,k,false);
 });
+// F6: move keyboard focus between the toolbar and the map (Tab adds a child node while a node is selected)
+function jumpRegion(){
+  const tbar=$('#toolbar'),inBar=tbar&&tbar.contains(document.activeElement);
+  if(inBar){const el=(selectedId&&elOf(selectedId))||document.querySelector('#canvas .node[tabindex="0"]')||document.querySelector('#canvas .node');if(el)el.focus();}
+  else{const b=tbar&&[...tbar.querySelectorAll('button')].find(x=>x.offsetWidth>0);if(b)b.focus();}
+}
 // Escape on the map: deselect and close whatever is open
 function escapeMap(){selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
 function navigateArrow(key){if(!selectedId){selectNode(nodes[0]?.id);return;}const n=gn(selectedId);if(!n)return;if(key==='ArrowRight'){const ch=gch(selectedId).filter(c=>!isHidden(c));if(ch.length)selectNode(ch[0].id);}else if(key==='ArrowLeft'){if(n.parentId)selectNode(n.parentId);}else if(key==='ArrowDown'||key==='ArrowUp'){if(n.parentId===null){const roots=getRoots();const idx=roots.findIndex(r=>r.id===selectedId);if(key==='ArrowDown'&&idx<roots.length-1)selectNode(roots[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(roots[idx-1].id);return;}const sibs=gch(n.parentId).filter(c=>!isHidden(c));const idx=sibs.findIndex(s=>s.id===selectedId);if(key==='ArrowDown'&&idx<sibs.length-1)selectNode(sibs[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(sibs[idx-1].id);}}
@@ -10016,7 +10064,7 @@ function selfTest(){
 $('#selftest-btn').addEventListener('click',selfTest);
 $('#about-ver').textContent='Version '+APP_VERSION;
 init();
-setSimpleMenus(prefs.simple,true);
+setSimpleMenus(prefs.simple,true);applyAutoTheme();
 </script>
 </body>
 </html>
