@@ -1,1 +1,1 @@
-{"version": "1.69.1", "date": "2026-12-06", "notes": "The Welcome screen now shows every time MindLoom opens, with Continue last session when there is one, until you tick Don't show this again; then MindLoom opens on the template gallery. Includes 1.69.0 Welcome screen and 1.68.0 guided tour."}
+{"version": "1.69.2", "date": "2026-12-06", "notes": "File > Load is now File > Open. Includes 1.69.1: the Welcome screen shows each time MindLoom opens, with Continue last session, until you tick Don't show this again."}

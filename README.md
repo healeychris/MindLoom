@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.69.1)
+# MINDLOOM FEATURES (v1.69.2)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.69.1
+WHAT'S NEW IN 1.69.2
+
+File > Load is now called File > Open
+
+EARLIER IN 1.69.1
 
 The Welcome screen now shows every time MindLoom opens, not just the first time. Continue last session is offered at the top when you have one
   Tick "Don't show this again" and MindLoom opens on the template gallery instead. The Welcome screen is always under File > Welcome screen

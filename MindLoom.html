@@ -1917,7 +1917,7 @@ const COMMANDS=[
   {id:"file.saveAsFile",fn:"saveAsFile",label:"Save As&hellip;",tip:"Save a copy of the map under a new file name"},
   {id:"file.toggleShared",fn:"toggleShared",adv:true,elId:"shared-toggle",label:"Shared map: Off",tip:"Several people share one map file in a synced folder: each save first merges in the others' changes (Chrome and Edge)"},
   {id:"file.toggleAutoFile",fn:"toggleAutoFile",elId:"autofile-toggle",label:"Auto-save to file: Off",tip:"Keep your file up to date automatically while this page is open (Chrome and Edge)"},
-  {id:"file.loadFromFile",fn:"loadFromFile",label:"Load",tip:"Open a previously saved map file"},
+  {id:"file.loadFromFile",fn:"loadFromFile",label:"Open&hellip;",tip:"Open a previously saved map file"},
   {id:"file.importCSV",fn:"importCSV",label:"Import CSV",tip:"Create nodes from a CSV spreadsheet"},
   {id:"file.importMarkdown",fn:"importMarkdown",label:"Import Markdown",tip:"Create nodes from a Markdown outline (headings and bullets)"},
   {id:"file.openMerge",fn:"openMerge",adv:true,label:"Merge from file&hellip;",tip:"Combine another copy of this map into yours, item by item: a colleague's copy, or a duplicate made by OneDrive. You see what will change before anything happens"},
@@ -2935,8 +2935,8 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.1';
-const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.2';
+const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function storageSet(k,v){
@@ -3334,7 +3334,7 @@ function applyLoadedData(text,name){
     const fresh=sanitizeNodes(d.nodes);
     if(!fresh.length)throw new Error('No nodes in file');
     if(Number(d.version)>FORMAT_VERSION)toast('This file was saved by a newer MindLoom (v'+d.version+'). Some details may be ignored');
-    hideDetail();pushBackup('before load',true);replaceMap();
+    hideDetail();pushBackup('before open',true);replaceMap();
     nodes=fresh;crossLinks=sanitizeLinks(d.crossLinks,nodes);nextId=nextIdFor(nodes,d.nextId);logSync();
     // Every other field comes from the table, so stale values from the previous map cannot leak in
     docLoad(d,()=>true);docExtrasUI();stampReset();
