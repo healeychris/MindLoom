@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.67.1)
+# MINDLOOM FEATURES (v1.68.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,14 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.67.1
+WHAT'S NEW IN 1.68.0
+
+A guided 1-minute tour for new users. A ring and a card point at each control in turn: add a child and a sibling, move around the map, colours, the details panel, connectors, map type, saving, and Esc and undo
+  Start it from "New here? Take the 1-minute tour" on the start screen, or File > Take the 1-minute tour at any time
+  Where a card asks you to try something, it moves on by itself when you have done it. Next and Skip tour are always there
+  It runs on a blank practice map. If you have a map open, MindLoom asks first and backs it up
+
+EARLIER IN 1.67.1
 
 The Shared team map template is redone as a step-by-step flow: open the shared file, choose Shared map, enter your name, work in your own branch, and see who has the map open and who is editing. Notes on each box say what to do
 

@@ -1350,6 +1350,31 @@
   .node.rc-person .rc-av { width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:600; font-size:12px; color:#fff; flex:none; }
   .node.rc-person .rc-role { display:block; color:rgba(255,255,255,.62); font-size:11px; font-weight:400; }
   .node.rc-gap { outline:2px dashed #ff7b86; outline-offset:3px; }
+
+  /* ── Guided tour ── */
+  #tp-side .tp-tour { border:1px solid var(--accent); background:var(--accent-dim); border-radius:8px; padding:8px 11px; margin-bottom:10px; cursor:pointer; line-height:1.4; }
+  .tp-tour b { display:block; font-size:12px; color:var(--text); }
+  .tp-tour span { font-size:11px; color:var(--text-muted); }
+  .tp-tour:hover { filter:brightness(1.15); }
+  #tour-ring { position:fixed; z-index:950; border-radius:8px; box-shadow:0 0 0 9999px rgba(8,10,16,.6); outline:2px solid var(--accent); pointer-events:none; display:none; transition:left .18s,top .18s,width .18s,height .18s; }
+  #tour-arr { position:fixed; z-index:952; width:0; height:0; border:9px solid transparent; pointer-events:none; display:none; }
+  #tour-card { position:fixed; z-index:951; background:var(--surface); color:var(--text); border:1px solid var(--accent); border-radius:12px; padding:14px 16px 12px; font-size:14px; line-height:1.45; box-shadow:0 12px 40px rgba(0,0,0,.5); user-select:text; }
+  #tour-card h3 { font-size:16px; margin:0 0 6px; }
+  #tour-card p { margin:0 0 12px; color:var(--text-muted); }
+  #tour-card p b { color:var(--text); }
+  #tour-card kbd { background:var(--bg); border:1px solid var(--border); border-radius:4px; padding:0 5px; font:12px monospace; color:var(--text); }
+  #tour-card .tr-do { color:#6ebe8c; font-weight:600; margin:-4px 0 12px; }
+  #tour-card.ok { border-color:#6ebe8c; }
+  .tr-dots { display:flex; gap:3px; margin-bottom:10px; }
+  .tr-dots i { flex:1; height:3px; border-radius:2px; background:var(--border); }
+  .tr-dots i.on { background:var(--accent); }
+  .tr-ft { display:flex; align-items:center; gap:8px; }
+  .tr-n { flex:1; color:var(--text-muted); font-size:12px; }
+  #tour-card button { font:inherit; font-size:13px; border-radius:7px; padding:5px 12px; border:1px solid var(--border); background:var(--surface-hover); color:var(--text); cursor:pointer; }
+  #tour-card button.pri { background:var(--accent); border-color:var(--accent); color:#08101f; font-weight:600; }
+  #tour-card button.tr-skip { background:none; border:none; color:var(--text-muted); padding:5px 4px; }
+  #tour-card button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  @media (prefers-reduced-motion:reduce) { #tour-ring { transition:none; } }
 </style>
 </head>
 <body>
@@ -1870,6 +1895,7 @@ const COMMANDS=[
   {id:"file.openTemplates",fn:"openTemplates",adv:true,label:"New from template&hellip;",tip:"Start from a ready-made map (roadmap, risk tree, stakeholders, workshop, requirements, applications) or one of your own saved templates"},
   {id:"file.saveAsTemplate",fn:"saveAsTemplate",adv:true,label:"Save as template&hellip;",tip:"Keep the current map as a template in this browser, to start new maps from later"},
   {id:"file.newMap",fn:"newMap",cls:"dd-item danger",label:"New Map",tip:"Start a new empty map (your current map is backed up first)"},
+  {id:"file.startTour",fn:"startTour",label:"Take the 1-minute tour",tip:"A short guided walk through the basics on a practice map: adding nodes, moving around, the details panel, connectors and saving"},
   {id:"file.openGuide",fn:"openGuide",label:"User Guide&hellip;",tip:"Open the full illustrated User Guide in your browser. It needs an internet connection; MindLoom itself never goes online on its own."},
   {id:"file.showAbout",fn:"showAbout",label:"About MindLoom",tip:"Version, features and information about MindLoom"},
   {id:"edit.undo",fn:"undo",label:"Undo",hint:"Ctrl+Z",tip:"Undo the last change to the map: nodes, links, bookmarks and hidden trees (not saved views or display settings)"},
@@ -2048,6 +2074,7 @@ const MENU_TOOLBAR=`
       {{file.saveAsTemplate}}
       {{file.newMap}}
       <div class="dd-sep"></div>
+      {{file.startTour}}
       {{file.openGuide}}
       {{file.showAbout}}
     </div>
@@ -2871,7 +2898,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.67.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.68.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3058,7 +3085,7 @@ function init(){
   const _bk=readBackups();lastBackupSig=_bk.length?_bk[0].h:'';
   pushBackup('on open',true);
   updateSaveBadge();setInterval(saveTick,30000);
-  if(!prefs.nostart)openTemplates();
+  if(!prefs.nostart)openTemplates();else tourNudge();
 }
 function createDefault(){
   const cx=window.innerWidth/2,cy=(window.innerHeight-44)/2;
@@ -9044,7 +9071,7 @@ function closeTemplates(){$('#tp-overlay').classList.remove('visible');}
 function lastSession(){return readBackups().find(b=>b.label==='last session')||null;}
 function tplDraw(){
   const ls=lastSession(),on=(k,i)=>tplSel&&tplSel.k===k&&tplSel.i===i,mine=tplMine();
-  $('#tp-side').innerHTML=(ls?'<div class="tp-last" data-last="1" tabindex="0" role="button" title="Reopen the map that was open when you last closed MindLoom, including changes you had not saved"><b>Continue last session</b><span>'+ls.count+' nodes &middot; '+esc(new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t))+'</span></div>':'')+TPL_CAT.map(c=>'<div class="tp-cat'+(tplCat===c[0]?' sel':'')+'" data-cat="'+c[0]+'">'+c[1]+'</div>').join('')
+  $('#tp-side').innerHTML='<div class="tp-tour" data-tour="1" tabindex="0" role="button" title="A one-minute walk through the basics, on a practice map"><b>New here? Take the 1-minute tour</b><span>Learn the basics step by step</span></div>'+(ls?'<div class="tp-last" data-last="1" tabindex="0" role="button" title="Reopen the map that was open when you last closed MindLoom, including changes you had not saved"><b>Continue last session</b><span>'+ls.count+' nodes &middot; '+esc(new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t))+'</span></div>':'')+TPL_CAT.map(c=>'<div class="tp-cat'+(tplCat===c[0]?' sel':'')+'" data-cat="'+c[0]+'">'+c[1]+'</div>').join('')
     +'<hr><h4>Your templates</h4>'+(mine.length?mine.map((t,i)=>'<div class="tp-mine'+(on('m',i)?' sel':'')+'" data-k="m" data-i="'+i+'" title="'+esc(t.n+' nodes, saved '+t.at)+'"><span>'+esc(t.name)+'</span><u class="tp-del" title="Delete this template" data-del="'+i+'">&times;</u></div>').join(''):'<div class="tp-none">None yet</div>')
     +'<div class="tp-save" onclick="saveAsTemplate()">+ Save current map as template</div>';
   $('#tp-grid').innerHTML=TPL.map((t,i)=>tplCat!=='all'&&t.cat!==tplCat?'':'<div class="tp-card'+(on('b',i)?' sel':'')+'" data-k="b" data-i="'+i+'" data-id="'+t.id+'" tabindex="0" role="button"><div class="tp-pic">'+tplPic(t.id)+'</div><b>'+esc(t.name)+(t.pop?'<em>Popular</em>':'')+'</b><span>'+esc(t.desc)+'</span><i>'+esc(t.uses)+'</i></div>').join('');
@@ -9080,6 +9107,7 @@ function saveAsTemplate(){
   if(tplStore(a)){tplDraw();toast('Saved as a template');}
 }
 const tplPick=e=>{
+  if(e.target.closest('[data-tour]')){startTour();return;}
   if(e.target.closest('[data-last]')){continueLast();return;}
   const del=e.target.closest('[data-del]');
   if(del){const a=tplMine(),i=+del.dataset.del;if(a[i]&&confirm('Delete the template "'+a[i].name+'"?')){a.splice(i,1);tplStore(a);tplSel=null;tplDraw();}return;}
@@ -9090,7 +9118,7 @@ const tplPick=e=>{
 $('#tp-grid').addEventListener('click',tplPick);$('#tp-side').addEventListener('click',tplPick);
 $('#tp-side').addEventListener('dblclick',e=>{if(e.target.closest('.tp-mine')&&tplSel)tplApply($('#tp-addto').checked);});
 $('#tp-grid').addEventListener('dblclick',e=>{if(e.target.closest('.tp-card')&&tplSel)tplApply($('#tp-addto').checked);});
-$('#tp-side').addEventListener('keydown',e=>{if(e.target.closest('.tp-last')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();continueLast();}});
+$('#tp-side').addEventListener('keydown',e=>{if(e.target.closest('.tp-tour')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();startTour();return;}if(e.target.closest('.tp-last')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();continueLast();}});
 $('#tp-grid').addEventListener('keydown',e=>{const c=e.target.closest('.tp-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click();}});
 $('#tp-start').addEventListener('change',e=>{prefs.nostart=!e.target.checked;savePrefs();});
 $('#tp-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeTemplates();}});
@@ -9660,6 +9688,133 @@ function cycleDoneMode(){
   const mv=lastDoneSweep&&lastDoneSweep.moved,had=!!doneBinFor(r,false);
   toast('"'+r.text+'" when done: '+DONE_LABEL[m]+(m==='move'?(mv?' ('+mv+' moved to Done)':'. Completed items go into a folded Done node'):m==='fade'?'. Completed items are dimmed':m==='hide'?'. Completed items are hidden':had?'. Items already in Done stay there':''));
 }
+// ── Guided tour ──
+// A dimmed screen with a ring round one control and a card that explains it: Back, Next, Skip.
+// It runs on a blank practice map (a map with work in it is backed up first). Steps that ask the user to do something move on by
+// themselves when it is done, and Next always works. Esc is left alone, so it still closes menus and panels the way it normally does.
+// Each step: el (what to ring), side (where the card sits, a name or a function of the element), pre/post (set up and tidy up),
+// ok (true once the user has done what the card asked, compared with the state when the step began) and do (the "your turn" line).
+let tourOn=false,tourI=0,tourBase=null,tourKey='',tourTick=null,tourAdv=0;
+const tourVis=e=>e&&e.offsetWidth>0&&e.offsetHeight>0?e:null;
+const tourBtn=cmd=>tourVis([...document.querySelectorAll('[data-cmd="'+cmd+'"]')].find(e=>e.offsetWidth>0));
+const tourRoot=()=>nodes.find(n=>n.parentId===null)||null;
+const tourKid=()=>{const r=tourRoot();return r&&nodes.find(n=>n.parentId===r.id)||null;};
+const tourNodeEl=n=>n?tourVis(elOf(n.id)):null;
+const tourPanel=()=>detailPanel.classList.contains('visible');
+function tourSnap(){return {n:nodes.length,z:zoom,x:panX,y:panY,pos:nodes.map(n=>n.id+':'+Math.round(n.x)+','+Math.round(n.y)).join(';'),col:nodes.map(n=>n.colorId).join(','),cs:connStyle};}
+const tourSelect=pref=>{if(!selectedId||!gn(selectedId)){const n=pref||tourRoot();if(n)selectNode(n.id);}};
+const TOUR=[
+ {title:'Welcome to MindLoom',body:'A map is a tree of ideas. This is the <b>root</b>, where you start. Double-click it to rename it.<br>This tour takes about a minute.',
+  el:()=>tourNodeEl(tourRoot()),side:'right'},
+ {title:'Add a child node',body:'Select the root, then click <b>+ Child</b>, or press <kbd>Tab</kbd>. Type a name and press <kbd>Enter</kbd>.',do:'Your turn: add a child',
+  pre:()=>{const r=tourRoot();if(r)selectNode(r.id);},el:()=>tourBtn('tb.addChild'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
+ {title:'Add a second one',body:'Select a node, then click <b>+ Sibling</b>, or press <kbd>Enter</kbd>, to add another beside it.',do:'Your turn: add another',
+  pre:()=>tourSelect(tourKid()),el:()=>tourBtn('tb.addSibling'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
+ {title:'Move around the map',body:'Drag a node to move it. Drag the empty background to pan, and scroll to zoom. Press <kbd>F</kbd> to fit everything in view.',do:'Your turn: move or zoom',
+  el:()=>tourNodeEl(tourKid()||tourRoot()),side:'right',ok:b=>{const s=tourSnap();return s.z!==b.z||s.x!==b.x||s.y!==b.y||s.pos!==b.pos;}},
+ {title:'Colours group your ideas',body:'Select a node, then click a colour to give it a category. Children follow their parent’s colour. You can rename the colours later.',do:'Your turn: pick a colour',
+  pre:()=>tourSelect(tourKid()),el:()=>tourVis($('#color-bar')),side:'above',ok:b=>tourSnap().col!==b.col},
+ {title:'The details panel',body:'Notes, owner, status, due dates and tags live here. Select a node and press <kbd>I</kbd>, or click the <b>⋯</b> on it.',do:'Your turn: open it',
+  pre:()=>tourSelect(tourKid()),post:()=>dismissDetail(),
+  el:()=>tourPanel()?tourVis(detailPanel):tourVis(selectedId&&elOf(selectedId)&&elOf(selectedId).querySelector('.more-btn')),
+  side:e=>e===detailPanel?'left':'right',ok:()=>tourPanel()},
+ {title:'Change the connectors',body:'The lines between nodes can be <b>curved</b> or <b>squared</b>. Click this to switch, and click again to switch back.',do:'Your turn: try it',
+  pre:()=>{dismissDetail();tourMenu();},post:()=>closeDD(),ensure:()=>tourMenu(),
+  el:()=>tourBtn('settings.toggleConnStyle'),side:'right',ok:b=>connStyle!==b.cs},
+ {title:'Map type',body:'This is the <b>map type</b>. It decides which planning views the toolbar shows, so a plain mind map stays simple. Every view is still under <b>View</b>.',
+  el:()=>tourVis($('#tb-type')),side:'below'},
+ {title:'Saving your work',body:'MindLoom keeps your map in this browser, but that is <b>not a file</b>. Click <b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) once to choose a file. After that, auto-save keeps that file up to date as you work.',
+  el:()=>tourVis($('#save-badge')),side:'below'},
+ {title:'Getting out of things',body:'<kbd>Esc</kbd> closes whatever is open: a panel, a menu, a node you are renaming. Press it again to deselect. Made a mistake? <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.',
+  el:()=>tourNodeEl(tourKid()||tourRoot()),side:'right'},
+ {title:'You are set',body:'Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search every command. Replay this tour any time from <b>File</b>, and open the <b>User Guide</b> for the rest.',
+  el:()=>tourVis($('#cmd-btn')),side:'below'}
+];
+function tourMenu(){const b=tourVis($('#dd-settings > .tb-btn'));if(b&&!$('#dd-settings .dropdown-menu').classList.contains('open'))toggleDD('dd-settings');}
+function tourFresh(){return nodes.length===1&&nodes[0].text==='Central Idea'&&!nodes[0].notes&&!nodes[0].status&&!nodes[0].tags.length&&!crossLinks.length;}
+function startTour(){
+  if(tourOn)return;
+  if(!tourFresh()){
+    if(!confirm('The tour uses a blank practice map.\nYour current map is backed up first (File > Restore backup), and any file it is saved to is left alone.\n\nStart the tour?'))return;
+    dismissDetail();pushBackup('before tour',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();
+  }
+  closeTemplates();closeDD();hideCtx();
+  prefs.tourSeen=true;savePrefs();
+  tourOn=true;tourI=0;
+  const ring=document.createElement('div');ring.id='tour-ring';
+  const arr=document.createElement('div');arr.id='tour-arr';
+  const card=document.createElement('div');card.id='tour-card';card.setAttribute('role','dialog');card.setAttribute('aria-labelledby','tour-t');card.setAttribute('aria-live','polite');
+  card.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;if(a==='skip')tourEnd(false);else if(a==='back')tourGo(-1);else tourGo(1);});
+  document.body.append(ring,arr,card);document.body.classList.add('tour-on');
+  tourEnter();
+  tourTick=setInterval(tourStep,150);
+}
+function tourEnter(){
+  const s=TOUR[tourI];tourAdv=0;tourKey='';
+  if(s.pre)s.pre();
+  tourBase=tourSnap();
+  const c=$('#tour-card'),last=tourI===TOUR.length-1;
+  c.classList.remove('ok');
+  c.innerHTML='<div class="tr-dots">'+TOUR.map((_,i)=>'<i'+(i<=tourI?' class="on"':'')+'></i>').join('')+'</div>'
+    +'<h3 id="tour-t">'+s.title+'</h3><p>'+s.body+'</p>'+(s.do?'<div class="tr-do">'+s.do+'</div>':'')
+    +'<div class="tr-ft"><button type="button" class="tr-skip" data-a="skip">'+(last?'Close':'Skip tour')+'</button><span class="tr-n">'+(tourI+1)+' of '+TOUR.length+'</span>'
+    +(tourI?'<button type="button" data-a="back">Back</button>':'')+'<button type="button" class="pri" data-a="next">'+(last?'Done':'Next')+'</button></div>';
+  tourPlace();
+}
+function tourGo(d){
+  if(!tourOn)return;
+  const s=TOUR[tourI];if(s.post)s.post();
+  const n=tourI+d;
+  if(n>=TOUR.length){tourEnd(true);return;}
+  if(n<0)return;
+  tourI=n;tourEnter();
+}
+function tourEnd(done){
+  if(!tourOn)return;
+  const s=TOUR[tourI];if(s&&s.post)s.post();
+  tourOn=false;clearInterval(tourTick);
+  ['#tour-ring','#tour-arr','#tour-card'].forEach(q=>{const e=$(q);if(e)e.remove();});
+  document.body.classList.remove('tour-on');
+  if(done)toast('That is the tour. Replay it any time from File > Take the 1-minute tour');
+}
+function tourStep(){
+  if(!tourOn)return;
+  const s=TOUR[tourI];let el=s.el();
+  if(!el&&s.ensure){s.ensure();el=s.el();}
+  const r=el?el.getBoundingClientRect():null,key=r?[r.left,r.top,r.width,r.height,innerWidth,innerHeight].map(Math.round).join():'none';
+  if(key!==tourKey){tourKey=key;tourPlace();}
+  if(s.ok&&!tourAdv&&s.ok(tourBase)){
+    tourAdv=1;const c=$('#tour-card'),d=c.querySelector('.tr-do');c.classList.add('ok');if(d)d.textContent='✓ Done. Moving on…';
+    const at=tourI;setTimeout(()=>{if(tourOn&&tourI===at)tourGo(1);},800);
+  }
+}
+// Put the ring round the element and the card beside it, on the side that fits, with an arrow towards the element
+function tourPlace(){
+  const c=$('#tour-card'),ring=$('#tour-ring'),arr=$('#tour-arr');if(!c)return;
+  const s=TOUR[tourI],vw=innerWidth,vh=innerHeight,phone=vw<=720,cw=Math.min(320,vw-24);
+  c.style.width=cw+'px';const ch=c.offsetHeight;let el=s.el();
+  if(el&&getComputedStyle(el).position!=='fixed'&&el.getBoundingClientRect().bottom<0)el=null;
+  if(!el){ring.style.display='none';arr.style.display='none';
+    c.style.left=Math.round((vw-cw)/2)+'px';c.style.top=phone?'auto':Math.round(Math.max(12,(vh-ch)/3))+'px';c.style.bottom=phone?'64px':'auto';return;}
+  const pad=6,r=el.getBoundingClientRect(),rx=r.left-pad,ry=r.top-pad,rw=r.width+pad*2,rh=r.height+pad*2;
+  ring.style.display='block';Object.assign(ring.style,{left:rx+'px',top:ry+'px',width:rw+'px',height:rh+'px'});
+  if(phone){arr.style.display='none';c.style.left=Math.round((vw-cw)/2)+'px';c.style.bottom='64px';c.style.top='auto';return;}
+  c.style.bottom='auto';
+  const want=typeof s.side==='function'?s.side(el):s.side,gap=14,order=[want,'below','above','right','left'].filter((v,i,a)=>a.indexOf(v)===i);
+  const cx=rx+rw/2,cy=ry+rh/2,cl=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+  const pos=side=>side==='below'?[cl(cx-cw/2,12,vw-cw-12),ry+rh+gap]:side==='above'?[cl(cx-cw/2,12,vw-cw-12),ry-gap-ch]
+    :side==='right'?[rx+rw+gap,cl(cy-ch/2,12,vh-ch-12)]:[rx-gap-cw,cl(cy-ch/2,12,vh-ch-12)];
+  const fits=(x,y)=>x>=12&&y>=12&&x+cw<=vw-12&&y+ch<=vh-12&&(x+cw<=rx||x>=rx+rw||y+ch<=ry||y>=ry+rh);
+  let side=order.find(sd=>{const p=pos(sd);return fits(p[0],p[1]);})||want,p=pos(side);
+  const x=cl(p[0],12,Math.max(12,vw-cw-12)),y=cl(p[1],12,Math.max(12,vh-ch-12));
+  c.style.left=Math.round(x)+'px';c.style.top=Math.round(y)+'px';
+  arr.style.display='block';arr.style.borderColor='transparent';
+  const col=getComputedStyle(c).borderTopColor;
+  if(side==='below'||side==='above'){const ax=cl(cx,x+22,x+cw-22)-9;arr.style.left=Math.round(ax)+'px';arr.style.top=Math.round(side==='below'?y-18:y+ch)+'px';arr.style[side==='below'?'borderBottomColor':'borderTopColor']=col;}
+  else{const ay=cl(cy,y+22,y+ch-22)-9;arr.style.top=Math.round(ay)+'px';arr.style.left=Math.round(side==='right'?x-18:x+cw)+'px';arr.style[side==='right'?'borderRightColor':'borderLeftColor']=col;}
+}
+// A first-time nudge for people who switched the start screen off
+function tourNudge(){if(!prefs.tourSeen&&!prefs.tourOffered){prefs.tourOffered=true;savePrefs();setTimeout(()=>toast('New to MindLoom? Take a 1-minute tour.',{label:'Start tour',fn:startTour}),1400);}}
 // ── Self-test (hidden: About page, click the version number 5 times) ──
 function selfTest(){
   const res=[];const ok=(name,cond)=>res.push([name,!!cond]);
