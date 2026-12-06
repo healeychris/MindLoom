@@ -2847,6 +2847,103 @@ function cleanTags(raw){
   return [...new Set(list.map(t=>String(t).trim()).filter(Boolean))];
 }
 
+// ── Input validation (saved state, loaded files) ──
+function finiteOr(v,d){v=Number(v);return Number.isFinite(v)?v:d;}
+function nextIdFor(list,hint){return list.reduce((m,n)=>Math.max(m,n.id+1),Math.max(1,Math.floor(Number(hint))||1));}
+const STATUSES=['ongoing','completed','blocked','awaiting','critical'];
+function cleanIso(v){if(typeof v!=='string')return '';const t=Date.parse(v);return isFinite(t)?new Date(t).toISOString():'';}
+// When each node was marked Completed. Stamped here so every route (detail panel, board, agenda tick, bulk edit, import) is covered.
+function stampDone(arr){
+  const now=new Date().toISOString();
+  for(const n of (arr||nodes)){if(n.status==='completed'){if(!n.doneAt)n.doneAt=now;}else if(n.doneAt)n.doneAt='';}
+}
+// Returns a clean copy of the node list: unique integer ids, typed fields, parents that exist, no cycles
+const cleanUid=v=>(typeof v==='string'&&/^[\w-]{3,140}$/.test(v))?v:'';
+const makeUid=(id,created)=>{const t=Date.parse(created);return Number(id).toString(36)+'-'+(Number.isFinite(t)?t.toString(36):'0');};
+function sanitizeNodes(raw){
+  if(!Array.isArray(raw))return [];
+  const now=new Date().toISOString(),seen=new Set(),out=[];
+  for(const r of raw){
+    if(!r||typeof r!=='object')continue;
+    const id=Number(r.id);
+    if(!Number.isInteger(id)||id<1||seen.has(id))continue;
+    seen.add(id);
+    out.push({
+      id,text:String(r.text==null?'':r.text),
+      x:finiteOr(r.x,0),y:finiteOr(r.y,0),
+      parentId:(r.parentId===null||r.parentId===undefined)?null:Number(r.parentId),
+      collapsed:!!r.collapsed,
+      colorId:COLORS.some(c=>c.id===r.colorId)?r.colorId:'default',
+      notes:String(r.notes||''),project:String(r.project||''),owner:String(r.owner||''),checks:cleanChecks(r.checks),progress:cleanPct(r.progress),repeat:cleanRepeat(r.repeat),lastDone:normDate(r.lastDone)||'',
+      status:STATUSES.includes(r.status)?r.status:'',
+      marker:['dot','diamond','star','triangle'].includes(r.marker)?r.marker:'',
+      px:(r.px!==undefined&&r.px!==null&&Number.isFinite(Number(r.px)))?Number(r.px):undefined,
+      py:(r.py!==undefined&&r.py!==null&&Number.isFinite(Number(r.py)))?Number(r.py):undefined,
+      tags:cleanTags(r.tags),due:normDate(r.due),start:normDate(r.start),
+      deps:[...new Set((Array.isArray(r.deps)?r.deps:[]).map(Number).filter(Number.isInteger))],
+      createdAt:r.createdAt||now,modifiedAt:r.modifiedAt||r.createdAt||now,
+      doneAt:r.status==='completed'?(cleanIso(r.doneAt)||cleanIso(r.modifiedAt)||cleanIso(r.createdAt)||now):''
+    });
+    {const lg=cleanLog(r.log);if(lg.length)out[out.length-1].log=lg;}
+    {const o=out[out.length-1];   // When done (272-done.js)
+     if(['move','fade','hide'].includes(r.doneMode)&&o.parentId===null)o.doneMode=r.doneMode;
+     if(r.doneBin===true)o.doneBin=true;
+     if(SHAPES.includes(r.shape))o.shape=r.shape;   // Node shape (203-shapes.js); left out when it is the usual box
+     if(cleanUid(r.doneFrom))o.doneFrom=r.doneFrom;
+     if(Array.isArray(r.doneOff)&&r.doneOff.length===2&&r.doneOff.every(Number.isFinite))o.doneOff=r.doneOff.map(Number);}
+    // Merge bookkeeping (see 035-doc.js). A file from before format 6 has none, so the id is worked out from the node's
+    // number and creation time: everyone who opens the same old file gets the same ids
+    {const n=out[out.length-1];n.uid=cleanUid(r.uid)||makeUid(id,r.createdAt);n.mod=cleanIso(r.mod)||cleanIso(r.modifiedAt)||cleanIso(r.createdAt)||now;
+     if(typeof r.modBy==='string'&&r.modBy.trim())n.modBy=r.modBy.trim().slice(0,40);
+     if(typeof r.by==='string'&&r.by.trim())n.by=r.by.trim().slice(0,40); // who captured it (Workshop mode)
+     if(r.fm&&typeof r.fm==='object'){const fm={};for(const k of Object.keys(r.fm))if(/^\w{1,20}$/.test(k)&&/^[0-9a-z]{1,12}$/.test(String(r.fm[k])))fm[k]=String(r.fm[k]);if(Object.keys(fm).length)n.fm=fm;}}
+  }
+  const byId=new Map(out.map(n=>[n.id,n]));
+  out.forEach(n=>{if(n.parentId!==null&&(!byId.has(n.parentId)||n.parentId===n.id))n.parentId=null;});
+  out.forEach(n=>{n.deps=n.deps.filter(d=>d!==n.id&&byId.has(d));}); // prerequisites must exist
+  // Cut parent cycles (cut where the walk meets itself, so branches hanging off a cycle stay attached)
+  const state=new Map();
+  for(const start of out){
+    if(state.get(start.id)===2)continue;
+    const path=[];let x=start;
+    while(x&&state.get(x.id)!==2){
+      if(state.get(x.id)===1){x.parentId=null;break;}
+      state.set(x.id,1);path.push(x);
+      x=x.parentId===null?null:byId.get(x.parentId);
+    }
+    path.forEach(p=>state.set(p.id,2));
+  }
+  return out;
+}
+function sanitizeLinks(raw,list){
+  if(!Array.isArray(raw))return [];
+  const ids=new Set(list.map(n=>n.id)),seen=new Set(),out=[];
+  for(const l of raw){
+    if(!l)continue;
+    const f=Number(l.from),t=Number(l.to);
+    if(!ids.has(f)||!ids.has(t)||f===t||seen.has(f+'>'+t))continue;
+    seen.add(f+'>'+t);
+    out.push({from:f,to:t,label:String(l.label||''),type:String(l.type||'').slice(0,40)});
+    if(l.both===true)out[out.length-1].both=true;
+    {const m=cleanIso(l.mod);if(m)out[out.length-1].mod=m;}
+  }
+  return out;
+}
+// localStorage can throw (quota, blocked, private mode) - never let that break editing
+// Under file:// some browsers (Chrome) share one localStorage between every saved copy of this page, so key by path.
+// A copy with no data of its own starts from the old shared key, then keeps its own from then on.
+const OLD_KEY='mindmap_v5';
+const LEGACY_KEY='mindloom_v1';
+const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.1';
+const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
+let storageWarned=false;
+function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function storageSet(k,v){
+  try{localStorage.setItem(k,v);return true;}
+  catch(e){if(!storageWarned){storageWarned=true;toast('Browser storage unavailable — use File > Save to keep your work');}return false;}
+}
+
 // ── Map fields ──
 // The one description of what a map is made of. Saving to a file, saving to the browser, loading, undo, the
 // "unsaved changes" check, New Map and start-up all read this table, so a new field is added here and nowhere else.
