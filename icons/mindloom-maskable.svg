@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <title>MindLoom</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f3a"/><stop offset="1" stop-color="#1a1d23"/></linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/><g transform="translate(64 64) scale(.75)">
+  <g fill="none" stroke-width="22" stroke-linecap="round">
+    <path d="M200 256 C150 256 150 150 104 150" stroke="#9a6fe0"/>
+    <path d="M200 256 C150 256 150 362 104 362" stroke="#3fa58a"/>
+    <path d="M312 256 C362 256 362 150 408 150" stroke="#e0a43a"/>
+    <path d="M312 256 C362 256 362 362 408 362" stroke="#d9558a"/>
+  </g>
+  <rect x="58" y="112" width="92" height="76" rx="22" fill="#9a6fe0"/>
+  <rect x="58" y="324" width="92" height="76" rx="22" fill="#3fa58a"/>
+  <rect x="362" y="112" width="92" height="76" rx="22" fill="#e0a43a"/>
+  <rect x="362" y="324" width="92" height="76" rx="22" fill="#d9558a"/>
+  <rect x="176" y="206" width="160" height="100" rx="30" fill="#6b9eff"/>
+</g></svg>

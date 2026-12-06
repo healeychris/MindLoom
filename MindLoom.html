@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src https://raw.githubusercontent.com; form-action 'none'; base-uri 'none'; frame-src 'none'; object-src 'none'">
 <title>MindLoom — Offline Mind Mapping and Planning</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f232b%22/%3E%3Cg fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 32 C18 32 18 18 13 18%22 stroke=%22%239a6fe0%22/%3E%3Cpath d=%22M24 32 C18 32 18 46 13 46%22 stroke=%22%233fa58a%22/%3E%3Cpath d=%22M40 32 C46 32 46 18 51 18%22 stroke=%22%23e0a43a%22/%3E%3Cpath d=%22M40 32 C46 32 46 46 51 46%22 stroke=%22%23d9558a%22/%3E%3C/g%3E%3Crect x=%225%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%239a6fe0%22/%3E%3Crect x=%225%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%233fa58a%22/%3E%3Crect x=%2245%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23e0a43a%22/%3E%3Crect x=%2245%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23d9558a%22/%3E%3Crect x=%2220%22 y=%2224%22 width=%2224%22 height=%2216%22 rx=%225%22 fill=%22%236b9eff%22/%3E%3C/svg%3E">
+<meta name="description" content="MindLoom: a mind map that grows into a plan. One file, works offline, no account.">
+<meta property="og:title" content="MindLoom">
+<meta property="og:description" content="A mind map that grows into a plan. One file, works offline, no account.">
+<meta property="og:image" content="https://mindloom.fun/icons/mindloom-512.png">
+<meta name="theme-color" content="#1a1d23">
 <style>
   :root {
     --bg: #1a1d23;
@@ -2935,7 +2941,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.70.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.70.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
