@@ -1392,6 +1392,7 @@
   .wl-more { display:flex; justify-content:center; gap:18px; margin-top:14px; }
   .wl-link { font:inherit; font-size:12px; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px; }
   .wl-link:hover { text-decoration:underline; }
+  .wl-chk { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); cursor:pointer; }
 </style>
 </head>
 <body>
@@ -1725,11 +1726,13 @@
     <p class="wl-lead">A mind map that grows into a plan. Branch your ideas out on a page, then give them owners, dates and status, and see the same map as an agenda, a timeline, a board or a status report.</p>
     <div class="wl-facts"><span>One file</span><span>Works offline</span><span>No account</span><span>Your maps stay on your computer</span></div>
     <div class="wl-go">
+      <button type="button" class="wl-opt" id="wl-last" onclick="welcomeGo('last')" style="display:none"><b>Continue last session</b><span></span></button>
       <button type="button" class="wl-opt pri" id="wl-tour" onclick="welcomeGo('tour')"><b>Take the 1-minute tour</b><span>Learn the basics step by step on a practice map</span></button>
       <button type="button" class="wl-opt" id="wl-blank" onclick="welcomeGo('blank')"><b>Start with a blank map</b><span>One central idea, ready for you to build on</span></button>
       <button type="button" class="wl-opt" id="wl-tpl" onclick="welcomeGo('tpl')"><b>Choose a template</b><span>Project plans, workshops, risk maps and more</span></button>
     </div>
     <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button></div>
+    <label class="wl-chk"><input type="checkbox" id="wl-hide"> Don&rsquo;t show this again (open on the template gallery instead)</label>
   </div>
 </div>
 <div id="tp-overlay" onclick="if(event.target===this)closeTemplates()">
@@ -2844,103 +2847,6 @@ function cleanTags(raw){
   return [...new Set(list.map(t=>String(t).trim()).filter(Boolean))];
 }
 
-// ── Input validation (saved state, loaded files) ──
-function finiteOr(v,d){v=Number(v);return Number.isFinite(v)?v:d;}
-function nextIdFor(list,hint){return list.reduce((m,n)=>Math.max(m,n.id+1),Math.max(1,Math.floor(Number(hint))||1));}
-const STATUSES=['ongoing','completed','blocked','awaiting','critical'];
-function cleanIso(v){if(typeof v!=='string')return '';const t=Date.parse(v);return isFinite(t)?new Date(t).toISOString():'';}
-// When each node was marked Completed. Stamped here so every route (detail panel, board, agenda tick, bulk edit, import) is covered.
-function stampDone(arr){
-  const now=new Date().toISOString();
-  for(const n of (arr||nodes)){if(n.status==='completed'){if(!n.doneAt)n.doneAt=now;}else if(n.doneAt)n.doneAt='';}
-}
-// Returns a clean copy of the node list: unique integer ids, typed fields, parents that exist, no cycles
-const cleanUid=v=>(typeof v==='string'&&/^[\w-]{3,140}$/.test(v))?v:'';
-const makeUid=(id,created)=>{const t=Date.parse(created);return Number(id).toString(36)+'-'+(Number.isFinite(t)?t.toString(36):'0');};
-function sanitizeNodes(raw){
-  if(!Array.isArray(raw))return [];
-  const now=new Date().toISOString(),seen=new Set(),out=[];
-  for(const r of raw){
-    if(!r||typeof r!=='object')continue;
-    const id=Number(r.id);
-    if(!Number.isInteger(id)||id<1||seen.has(id))continue;
-    seen.add(id);
-    out.push({
-      id,text:String(r.text==null?'':r.text),
-      x:finiteOr(r.x,0),y:finiteOr(r.y,0),
-      parentId:(r.parentId===null||r.parentId===undefined)?null:Number(r.parentId),
-      collapsed:!!r.collapsed,
-      colorId:COLORS.some(c=>c.id===r.colorId)?r.colorId:'default',
-      notes:String(r.notes||''),project:String(r.project||''),owner:String(r.owner||''),checks:cleanChecks(r.checks),progress:cleanPct(r.progress),repeat:cleanRepeat(r.repeat),lastDone:normDate(r.lastDone)||'',
-      status:STATUSES.includes(r.status)?r.status:'',
-      marker:['dot','diamond','star','triangle'].includes(r.marker)?r.marker:'',
-      px:(r.px!==undefined&&r.px!==null&&Number.isFinite(Number(r.px)))?Number(r.px):undefined,
-      py:(r.py!==undefined&&r.py!==null&&Number.isFinite(Number(r.py)))?Number(r.py):undefined,
-      tags:cleanTags(r.tags),due:normDate(r.due),start:normDate(r.start),
-      deps:[...new Set((Array.isArray(r.deps)?r.deps:[]).map(Number).filter(Number.isInteger))],
-      createdAt:r.createdAt||now,modifiedAt:r.modifiedAt||r.createdAt||now,
-      doneAt:r.status==='completed'?(cleanIso(r.doneAt)||cleanIso(r.modifiedAt)||cleanIso(r.createdAt)||now):''
-    });
-    {const lg=cleanLog(r.log);if(lg.length)out[out.length-1].log=lg;}
-    {const o=out[out.length-1];   // When done (272-done.js)
-     if(['move','fade','hide'].includes(r.doneMode)&&o.parentId===null)o.doneMode=r.doneMode;
-     if(r.doneBin===true)o.doneBin=true;
-     if(SHAPES.includes(r.shape))o.shape=r.shape;   // Node shape (203-shapes.js); left out when it is the usual box
-     if(cleanUid(r.doneFrom))o.doneFrom=r.doneFrom;
-     if(Array.isArray(r.doneOff)&&r.doneOff.length===2&&r.doneOff.every(Number.isFinite))o.doneOff=r.doneOff.map(Number);}
-    // Merge bookkeeping (see 035-doc.js). A file from before format 6 has none, so the id is worked out from the node's
-    // number and creation time: everyone who opens the same old file gets the same ids
-    {const n=out[out.length-1];n.uid=cleanUid(r.uid)||makeUid(id,r.createdAt);n.mod=cleanIso(r.mod)||cleanIso(r.modifiedAt)||cleanIso(r.createdAt)||now;
-     if(typeof r.modBy==='string'&&r.modBy.trim())n.modBy=r.modBy.trim().slice(0,40);
-     if(typeof r.by==='string'&&r.by.trim())n.by=r.by.trim().slice(0,40); // who captured it (Workshop mode)
-     if(r.fm&&typeof r.fm==='object'){const fm={};for(const k of Object.keys(r.fm))if(/^\w{1,20}$/.test(k)&&/^[0-9a-z]{1,12}$/.test(String(r.fm[k])))fm[k]=String(r.fm[k]);if(Object.keys(fm).length)n.fm=fm;}}
-  }
-  const byId=new Map(out.map(n=>[n.id,n]));
-  out.forEach(n=>{if(n.parentId!==null&&(!byId.has(n.parentId)||n.parentId===n.id))n.parentId=null;});
-  out.forEach(n=>{n.deps=n.deps.filter(d=>d!==n.id&&byId.has(d));}); // prerequisites must exist
-  // Cut parent cycles (cut where the walk meets itself, so branches hanging off a cycle stay attached)
-  const state=new Map();
-  for(const start of out){
-    if(state.get(start.id)===2)continue;
-    const path=[];let x=start;
-    while(x&&state.get(x.id)!==2){
-      if(state.get(x.id)===1){x.parentId=null;break;}
-      state.set(x.id,1);path.push(x);
-      x=x.parentId===null?null:byId.get(x.parentId);
-    }
-    path.forEach(p=>state.set(p.id,2));
-  }
-  return out;
-}
-function sanitizeLinks(raw,list){
-  if(!Array.isArray(raw))return [];
-  const ids=new Set(list.map(n=>n.id)),seen=new Set(),out=[];
-  for(const l of raw){
-    if(!l)continue;
-    const f=Number(l.from),t=Number(l.to);
-    if(!ids.has(f)||!ids.has(t)||f===t||seen.has(f+'>'+t))continue;
-    seen.add(f+'>'+t);
-    out.push({from:f,to:t,label:String(l.label||''),type:String(l.type||'').slice(0,40)});
-    if(l.both===true)out[out.length-1].both=true;
-    {const m=cleanIso(l.mod);if(m)out[out.length-1].mod=m;}
-  }
-  return out;
-}
-// localStorage can throw (quota, blocked, private mode) - never let that break editing
-// Under file:// some browsers (Chrome) share one localStorage between every saved copy of this page, so key by path.
-// A copy with no data of its own starts from the old shared key, then keeps its own from then on.
-const OLD_KEY='mindmap_v5';
-const LEGACY_KEY='mindloom_v1';
-const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.0';
-const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
-let storageWarned=false;
-function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
-function storageSet(k,v){
-  try{localStorage.setItem(k,v);return true;}
-  catch(e){if(!storageWarned){storageWarned=true;toast('Browser storage unavailable — use File > Save to keep your work');}return false;}
-}
-
 // ── Map fields ──
 // The one description of what a map is made of. Saving to a file, saving to the browser, loading, undo, the
 // "unsaved changes" check, New Map and start-up all read this table, so a new field is added here and nowhere else.
@@ -3117,10 +3023,9 @@ function init(){
   initSig=sigOf();curSig=initSig;
   if(!readBackups().length){try{const ob=localStorage.getItem(OLD_KEY+':backups');if(ob)localStorage.setItem(BK_KEY,ob);}catch(e){}}
   const _bk=readBackups();lastBackupSig=_bk.length?_bk[0].h:'';
-  const firstVisit=!prefs.welcomed&&!_bk.length&&!prefs.tourSeen;
   pushBackup('on open',true);
   updateSaveBadge();setInterval(saveTick,30000);
-  if(!prefs.nostart){if(firstVisit)openWelcome();else openTemplates();}else tourNudge();
+  if(!prefs.nostart){if(!prefs.noWelcome)openWelcome();else openTemplates();}else tourNudge();
 }
 function createDefault(){
   const cx=window.innerWidth/2,cy=(window.innerHeight-44)/2;
@@ -9851,8 +9756,12 @@ function tourPlace(){
 // A first-time nudge for people who switched the start screen off
 function tourNudge(){if(!prefs.tourSeen&&!prefs.tourOffered){prefs.tourOffered=true;savePrefs();setTimeout(()=>toast('New to MindLoom? Take a 1-minute tour.',{label:'Start tour',fn:startTour}),1400);}}
 // ── Welcome screen ──
-// Shown instead of the template gallery on a first visit (no prefs.welcomed and no backups in this browser), and from File > Welcome screen
-function openWelcome(){closeDD();hideCtx();closeTemplates();prefs.welcomed=true;savePrefs();$('#wl-overlay').classList.add('visible');$('#wl-tour').focus();}
+// Shown when MindLoom opens, until the user ticks "Don't show this again" (prefs.noWelcome); then the template gallery opens instead.
+// Always under File > Welcome screen. When there is a last session it is offered first, as the gallery does.
+function openWelcome(){closeDD();hideCtx();closeTemplates();
+  const ls=lastSession(),lb=$('#wl-last');
+  if(ls){lb.querySelector('span').textContent=ls.count+' nodes \u00b7 '+new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t)+' \u00b7 carry on where you left off';lb.style.display='';}else lb.style.display='none';
+  $('#wl-hide').checked=!!prefs.noWelcome;$('#wl-overlay').classList.add('visible');$('#wl-tour').focus();}
 function closeWelcome(){$('#wl-overlay').classList.remove('visible');}
 function welcomeGo(a){
   closeWelcome();
@@ -9860,9 +9769,11 @@ function welcomeGo(a){
   else if(a==='tpl')openTemplates();
   else if(a==='open')loadFromFile();
   else if(a==='guide')openGuide();
+  else if(a==='last')continueLast();
   else if(a==='blank'){if(!tourFresh()){if(!confirm('Start a new blank map?\nYour current map is backed up first (File > Restore backup).'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();}
     const r=tourRoot();if(r){selectNode(r.id);}toast('Double-click the central idea to rename it. Press Tab to add a child.');}
 }
+$('#wl-hide').addEventListener('change',e=>{prefs.noWelcome=e.target.checked;savePrefs();toast(e.target.checked?'MindLoom will open on the template gallery. The Welcome screen is under File':'The Welcome screen will show when MindLoom opens');});
 $('#wl-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeWelcome();}});
 // ── Self-test (hidden: About page, click the version number 5 times) ──
 function selfTest(){
