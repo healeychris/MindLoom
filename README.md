@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.68.0)
+# MINDLOOM FEATURES (v1.69.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,13 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.68.0
+WHAT'S NEW IN 1.69.0
+
+A Welcome screen for first-time users. It says what MindLoom is, then offers three ways in: take the 1-minute tour, start with a blank map, or choose a template
+  Links underneath open a saved map or the User Guide
+  Returning users still open on the template gallery. The Welcome screen is always under File > Welcome screen
+
+EARLIER IN 1.68.0
 
 A guided 1-minute tour for new users. A ring and a card point at each control in turn: add a child and a sibling, move around the map, colours, the details panel, connectors, map type, saving, and Esc and undo
   Start it from "New here? Take the 1-minute tour" on the start screen, or File > Take the 1-minute tour at any time

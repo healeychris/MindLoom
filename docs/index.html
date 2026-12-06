@@ -1075,12 +1075,12 @@
     #tp-box .lt-actions .r, .tp-left { flex-wrap:wrap; gap:8px 12px; }
   }
   .tp-chk { display:flex; align-items:center; gap:6px; color:var(--text-muted); cursor:pointer; }
-  #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #sh-overlay, #rc-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:520; display:none; align-items:center; justify-content:center; }
-  #lt-overlay.visible, #dc-overlay.visible, #mg-overlay.visible, #tp-overlay.visible, #sh-overlay.visible, #rc-overlay.visible { display:flex; }
+  #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #sh-overlay, #rc-overlay, #wl-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:520; display:none; align-items:center; justify-content:center; }
+  #lt-overlay.visible, #dc-overlay.visible, #mg-overlay.visible, #tp-overlay.visible, #sh-overlay.visible, #rc-overlay.visible, #wl-overlay.visible { display:flex; }
   #lt-box, #dc-box, #mg-box, #tp-box, #sh-box, #rc-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; width:480px; max-width:94vw; max-height:90vh; overflow-y:auto; box-shadow:0 16px 48px rgba(0,0,0,0.5); position:relative; font-size:12px; }
   #lt-box h2, #dc-box h2, #mg-box h2, #tp-box h2, #sh-box h2, #rc-box h2 { font-size:15px; font-weight:600; color:var(--accent); margin-bottom:2px; }
   #lt-box .lt-sub, #dc-box .dc-sub, #mg-box .dc-sub, #tp-box .dc-sub, #sh-box .dc-sub, #rc-box .dc-sub { color:var(--text-muted); margin-bottom:10px; line-height:1.5; word-break:break-word; }
-  #lt-box .lt-close, #dc-box .dc-close, #mg-box .dc-close, #tp-box .dc-close, #sh-box .dc-close, #rc-box .dc-close { position:absolute; top:10px; right:14px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px; }
+  #lt-box .lt-close, #dc-box .dc-close, #mg-box .dc-close, #tp-box .dc-close, #sh-box .dc-close, #rc-box .dc-close, #wl-box .dc-close { position:absolute; top:10px; right:14px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px; }
   #lt-types { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   #lt-types button { background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:12px; border-radius:14px; padding:3px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
   #lt-types button i { width:9px; height:9px; border-radius:50%; display:inline-block; }
@@ -1277,7 +1277,7 @@
   @media print {
     body { background:#fff !important; color:#000 !important; overflow:visible !important; height:auto !important; }
     #toolbar, #filter-bar, #color-bar, #bulk-bar, #minimap, #legend,
-    #detail-panel, #ctx-menu, #about-overlay, #shift-overlay, #bulk-overlay, #impact-bar, #impact-panel, #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #ws-panel, #ws-bar, #cv-panel, #rc-panel, #rc-overlay, #search-box, #focus-panel,
+    #detail-panel, #ctx-menu, #about-overlay, #shift-overlay, #bulk-overlay, #impact-bar, #impact-panel, #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #wl-overlay, #ws-panel, #ws-bar, #cv-panel, #rc-panel, #rc-overlay, #search-box, #focus-panel,
     #stats-panel, #agenda-panel, #timeline-overlay, #mobile-bar, #cmd-overlay, #qc-overlay, #board-overlay, #report-overlay, #tl-tip, #demo-section, #drop-hint, #dm-empty, #save-badge, #who-chip, #who-pop, #stats, #link-banner, #toast, .collapse-btn, .more-btn,
     #bookmarks-panel, #views-panel, #xp-panel, #bl-panel, #act-panel, #why-bar, #due-badge, #dm-tip,
     .info-dot, .status-icon { display:none !important; }
@@ -1375,6 +1375,23 @@
   #tour-card button.tr-skip { background:none; border:none; color:var(--text-muted); padding:5px 4px; }
   #tour-card button:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
   @media (prefers-reduced-motion:reduce) { #tour-ring { transition:none; } }
+
+  /* ── Welcome screen ── */
+  #wl-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:26px 28px 18px; width:520px; max-width:94vw; max-height:92vh; overflow-y:auto; box-shadow:0 16px 48px rgba(0,0,0,0.5); position:relative; text-align:center; }
+  #wl-box .wl-pic { display:block; margin:0 auto 10px; }
+  #wl-box h2 { font-size:22px; font-weight:700; color:var(--text); margin:0 0 8px; }
+  #wl-box .wl-lead { color:var(--text-muted); font-size:14px; line-height:1.55; margin:0 auto 12px; max-width:440px; }
+  .wl-facts { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-bottom:18px; }
+  .wl-facts span { font-size:11px; color:var(--text-muted); border:1px solid var(--border); border-radius:20px; padding:3px 10px; }
+  .wl-go { display:flex; flex-direction:column; gap:8px; text-align:left; }
+  .wl-opt { font:inherit; display:block; width:100%; text-align:left; background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:11px 14px; color:var(--text); cursor:pointer; }
+  .wl-opt b { display:block; font-size:14px; }
+  .wl-opt span { display:block; font-size:12px; color:var(--text-muted); margin-top:2px; }
+  .wl-opt:hover, .wl-opt:focus-visible { border-color:var(--accent); background:var(--surface-hover); outline:none; }
+  .wl-opt.pri { background:var(--accent-dim); border-color:var(--accent); }
+  .wl-more { display:flex; justify-content:center; gap:18px; margin-top:14px; }
+  .wl-link { font:inherit; font-size:12px; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px; }
+  .wl-link:hover { text-decoration:underline; }
 </style>
 </head>
 <body>
@@ -1700,6 +1717,21 @@
   <div class="ws-keys"><kbd>Enter</kbd> add and keep typing <kbd>!</kbd> quick win <kbd>?</kbd> question <kbd>#</kbd> tag<span></span>Capturing as <button type="button" id="ws-name" title="Change your name (Settings &rsaquo; Your name)"><b id="ws-who"></b> &#9662;</button></div>
 </div>
 
+<div id="wl-overlay">
+  <div id="wl-box" role="dialog" aria-labelledby="wl-title">
+    <button class="dc-close" onclick="closeWelcome()" title="Close (Esc)" aria-label="Close">&times;</button>
+    <svg class="wl-pic" width="132" height="56" viewBox="0 0 132 56" aria-hidden="true"><path d="M52 28 C38 28 34 12 20 12 M52 28 C38 28 34 44 20 44 M80 28 C94 28 98 12 112 12 M80 28 C94 28 98 44 112 44" fill="none" stroke="var(--border)" stroke-width="2"/><rect x="46" y="18" width="40" height="20" rx="6" fill="var(--accent)"/><rect x="4" y="5" width="22" height="14" rx="4" fill="#9a6fe0"/><rect x="4" y="37" width="22" height="14" rx="4" fill="#3fa58a"/><rect x="106" y="5" width="22" height="14" rx="4" fill="#e0a43a"/><rect x="106" y="37" width="22" height="14" rx="4" fill="#d9558a"/></svg>
+    <h2 id="wl-title">Welcome to MindLoom</h2>
+    <p class="wl-lead">A mind map that grows into a plan. Branch your ideas out on a page, then give them owners, dates and status, and see the same map as an agenda, a timeline, a board or a status report.</p>
+    <div class="wl-facts"><span>One file</span><span>Works offline</span><span>No account</span><span>Your maps stay on your computer</span></div>
+    <div class="wl-go">
+      <button type="button" class="wl-opt pri" id="wl-tour" onclick="welcomeGo('tour')"><b>Take the 1-minute tour</b><span>Learn the basics step by step on a practice map</span></button>
+      <button type="button" class="wl-opt" id="wl-blank" onclick="welcomeGo('blank')"><b>Start with a blank map</b><span>One central idea, ready for you to build on</span></button>
+      <button type="button" class="wl-opt" id="wl-tpl" onclick="welcomeGo('tpl')"><b>Choose a template</b><span>Project plans, workshops, risk maps and more</span></button>
+    </div>
+    <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button></div>
+  </div>
+</div>
 <div id="tp-overlay" onclick="if(event.target===this)closeTemplates()">
   <div id="tp-box" role="dialog" aria-label="New map from template">
     <button class="dc-close" onclick="closeTemplates()" title="Close (Esc)" aria-label="Close">&times;</button>
@@ -1895,6 +1927,7 @@ const COMMANDS=[
   {id:"file.openTemplates",fn:"openTemplates",adv:true,label:"New from template&hellip;",tip:"Start from a ready-made map (roadmap, risk tree, stakeholders, workshop, requirements, applications) or one of your own saved templates"},
   {id:"file.saveAsTemplate",fn:"saveAsTemplate",adv:true,label:"Save as template&hellip;",tip:"Keep the current map as a template in this browser, to start new maps from later"},
   {id:"file.newMap",fn:"newMap",cls:"dd-item danger",label:"New Map",tip:"Start a new empty map (your current map is backed up first)"},
+  {id:"file.openWelcome",fn:"openWelcome",label:"Welcome screen",tip:"What MindLoom is, with quick ways to start: the tour, a blank map, a template, or a saved map"},
   {id:"file.startTour",fn:"startTour",label:"Take the 1-minute tour",tip:"A short guided walk through the basics on a practice map: adding nodes, moving around, the details panel, connectors and saving"},
   {id:"file.openGuide",fn:"openGuide",label:"User Guide&hellip;",tip:"Open the full illustrated User Guide in your browser. It needs an internet connection; MindLoom itself never goes online on its own."},
   {id:"file.showAbout",fn:"showAbout",label:"About MindLoom",tip:"Version, features and information about MindLoom"},
@@ -2074,6 +2107,7 @@ const MENU_TOOLBAR=`
       {{file.saveAsTemplate}}
       {{file.newMap}}
       <div class="dd-sep"></div>
+      {{file.openWelcome}}
       {{file.startTour}}
       {{file.openGuide}}
       {{file.showAbout}}
@@ -2898,7 +2932,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.68.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3083,9 +3117,10 @@ function init(){
   initSig=sigOf();curSig=initSig;
   if(!readBackups().length){try{const ob=localStorage.getItem(OLD_KEY+':backups');if(ob)localStorage.setItem(BK_KEY,ob);}catch(e){}}
   const _bk=readBackups();lastBackupSig=_bk.length?_bk[0].h:'';
+  const firstVisit=!prefs.welcomed&&!_bk.length&&!prefs.tourSeen;
   pushBackup('on open',true);
   updateSaveBadge();setInterval(saveTick,30000);
-  if(!prefs.nostart)openTemplates();else tourNudge();
+  if(!prefs.nostart){if(firstVisit)openWelcome();else openTemplates();}else tourNudge();
 }
 function createDefault(){
   const cx=window.innerWidth/2,cy=(window.innerHeight-44)/2;
@@ -9815,6 +9850,20 @@ function tourPlace(){
 }
 // A first-time nudge for people who switched the start screen off
 function tourNudge(){if(!prefs.tourSeen&&!prefs.tourOffered){prefs.tourOffered=true;savePrefs();setTimeout(()=>toast('New to MindLoom? Take a 1-minute tour.',{label:'Start tour',fn:startTour}),1400);}}
+// ── Welcome screen ──
+// Shown instead of the template gallery on a first visit (no prefs.welcomed and no backups in this browser), and from File > Welcome screen
+function openWelcome(){closeDD();hideCtx();closeTemplates();prefs.welcomed=true;savePrefs();$('#wl-overlay').classList.add('visible');$('#wl-tour').focus();}
+function closeWelcome(){$('#wl-overlay').classList.remove('visible');}
+function welcomeGo(a){
+  closeWelcome();
+  if(a==='tour')startTour();
+  else if(a==='tpl')openTemplates();
+  else if(a==='open')loadFromFile();
+  else if(a==='guide')openGuide();
+  else if(a==='blank'){if(!tourFresh()){if(!confirm('Start a new blank map?\nYour current map is backed up first (File > Restore backup).'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();}
+    const r=tourRoot();if(r){selectNode(r.id);}toast('Double-click the central idea to rename it. Press Tab to add a child.');}
+}
+$('#wl-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeWelcome();}});
 // ── Self-test (hidden: About page, click the version number 5 times) ──
 function selfTest(){
   const res=[];const ok=(name,cond)=>res.push([name,!!cond]);
