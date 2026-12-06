@@ -1352,10 +1352,6 @@
   .node.rc-gap { outline:2px dashed #ff7b86; outline-offset:3px; }
 
   /* ── Guided tour ── */
-  #tp-side .tp-tour { border:1px solid var(--accent); background:var(--accent-dim); border-radius:8px; padding:8px 11px; margin-bottom:10px; cursor:pointer; line-height:1.4; }
-  .tp-tour b { display:block; font-size:12px; color:var(--text); }
-  .tp-tour span { font-size:11px; color:var(--text-muted); }
-  .tp-tour:hover { filter:brightness(1.15); }
   #tour-ring { position:fixed; z-index:950; border-radius:8px; box-shadow:0 0 0 9999px rgba(8,10,16,.6); outline:2px solid var(--accent); pointer-events:none; display:none; transition:left .18s,top .18s,width .18s,height .18s; }
   #tour-arr { position:fixed; z-index:952; width:0; height:0; border:9px solid transparent; pointer-events:none; display:none; }
   #tour-card { position:fixed; z-index:951; background:var(--surface); color:var(--text); border:1px solid var(--accent); border-radius:12px; padding:14px 16px 12px; font-size:14px; line-height:1.45; box-shadow:0 12px 40px rgba(0,0,0,.5); user-select:text; }
@@ -1393,6 +1389,8 @@
   .wl-link { font:inherit; font-size:12px; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px; }
   .wl-link:hover { text-decoration:underline; }
   .wl-chk { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); cursor:pointer; }
+  #sh-box .sh-guide { margin:6px 0 2px; }
+  .wl-more { flex-wrap:wrap; }
 </style>
 </head>
 <body>
@@ -1726,12 +1724,11 @@
     <p class="wl-lead">A mind map that grows into a plan. Branch your ideas out on a page, then give them owners, dates and status, and see the same map as an agenda, a timeline, a board or a status report.</p>
     <div class="wl-facts"><span>One file</span><span>Works offline</span><span>No account</span><span>Your maps stay on your computer</span></div>
     <div class="wl-go">
-      <button type="button" class="wl-opt" id="wl-last" onclick="welcomeGo('last')" style="display:none"><b>Continue last session</b><span></span></button>
       <button type="button" class="wl-opt pri" id="wl-tour" onclick="welcomeGo('tour')"><b>Take the 1-minute tour</b><span>Learn the basics step by step on a practice map</span></button>
       <button type="button" class="wl-opt" id="wl-blank" onclick="welcomeGo('blank')"><b>Start with a blank map</b><span>One central idea, ready for you to build on</span></button>
       <button type="button" class="wl-opt" id="wl-tpl" onclick="welcomeGo('tpl')"><b>Choose a template</b><span>Project plans, workshops, risk maps and more</span></button>
     </div>
-    <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button></div>
+    <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('share')">How to share a map</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button></div>
     <label class="wl-chk"><input type="checkbox" id="wl-hide"> Don&rsquo;t show this again (open on the template gallery instead)</label>
   </div>
 </div>
@@ -1757,6 +1754,7 @@
       <p>A file kept only on your own computer, or on a drive that does not sync, will not be shared with anyone.</p>
       <p>Use Chrome or Edge.</p></div>
     <div class="sh-sec sh-name"><h4>Your name</h4><p>Shown to the others who have this map open, and added to the changes and comments you make. Kept in this browser, so you are only asked once.</p><input id="sh-name" type="text" maxlength="40" autocomplete="off" placeholder="For example, Chris H" aria-label="Your name"></div>
+    <div class="sh-guide"><button type="button" class="wl-link" onclick="startShareTour()">New to this? Show me step by step</button></div>
     <div class="lt-actions"><label class="tp-chk"><input type="checkbox" id="sh-seen"> Don&rsquo;t show this again</label><div class="r"><button class="lt-btn" type="button" onclick="closeSharedIntro()">Cancel</button><button class="lt-btn primary" id="sh-go" type="button" onclick="sharedIntroGo()">Turn on Shared map</button></div></div>
   </div>
 </div>
@@ -1932,6 +1930,7 @@ const COMMANDS=[
   {id:"file.newMap",fn:"newMap",cls:"dd-item danger",label:"New Map",tip:"Start a new empty map (your current map is backed up first)"},
   {id:"file.openWelcome",fn:"openWelcome",label:"Welcome screen",tip:"What MindLoom is, with quick ways to start: the tour, a blank map, a template, or a saved map"},
   {id:"file.startTour",fn:"startTour",label:"Take the 1-minute tour",tip:"A short guided walk through the basics on a practice map: adding nodes, moving around, the details panel, connectors and saving"},
+  {id:"file.startShareTour",fn:"startShareTour",label:"How to share a map",tip:"A guided walk through sharing a map with your team: save it in a shared folder, turn on Shared map, enter your name and see who is here"},
   {id:"file.openGuide",fn:"openGuide",label:"User Guide&hellip;",tip:"Open the full illustrated User Guide in your browser. It needs an internet connection; MindLoom itself never goes online on its own."},
   {id:"file.showAbout",fn:"showAbout",label:"About MindLoom",tip:"Version, features and information about MindLoom"},
   {id:"edit.undo",fn:"undo",label:"Undo",hint:"Ctrl+Z",tip:"Undo the last change to the map: nodes, links, bookmarks and hidden trees (not saved views or display settings)"},
@@ -2112,6 +2111,7 @@ const MENU_TOOLBAR=`
       <div class="dd-sep"></div>
       {{file.openWelcome}}
       {{file.startTour}}
+      {{file.startShareTour}}
       {{file.openGuide}}
       {{file.showAbout}}
     </div>
@@ -2935,7 +2935,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.69.2';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.70.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -9108,7 +9108,7 @@ function closeTemplates(){$('#tp-overlay').classList.remove('visible');}
 function lastSession(){return readBackups().find(b=>b.label==='last session')||null;}
 function tplDraw(){
   const ls=lastSession(),on=(k,i)=>tplSel&&tplSel.k===k&&tplSel.i===i,mine=tplMine();
-  $('#tp-side').innerHTML='<div class="tp-tour" data-tour="1" tabindex="0" role="button" title="A one-minute walk through the basics, on a practice map"><b>New here? Take the 1-minute tour</b><span>Learn the basics step by step</span></div>'+(ls?'<div class="tp-last" data-last="1" tabindex="0" role="button" title="Reopen the map that was open when you last closed MindLoom, including changes you had not saved"><b>Continue last session</b><span>'+ls.count+' nodes &middot; '+esc(new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t))+'</span></div>':'')+TPL_CAT.map(c=>'<div class="tp-cat'+(tplCat===c[0]?' sel':'')+'" data-cat="'+c[0]+'">'+c[1]+'</div>').join('')
+  $('#tp-side').innerHTML=(ls?'<div class="tp-last" data-last="1" tabindex="0" role="button" title="Reopen the map that was open when you last closed MindLoom, including changes you had not saved"><b>Continue last session</b><span>'+ls.count+' nodes &middot; '+esc(new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t))+'</span></div>':'')+TPL_CAT.map(c=>'<div class="tp-cat'+(tplCat===c[0]?' sel':'')+'" data-cat="'+c[0]+'">'+c[1]+'</div>').join('')
     +'<hr><h4>Your templates</h4>'+(mine.length?mine.map((t,i)=>'<div class="tp-mine'+(on('m',i)?' sel':'')+'" data-k="m" data-i="'+i+'" title="'+esc(t.n+' nodes, saved '+t.at)+'"><span>'+esc(t.name)+'</span><u class="tp-del" title="Delete this template" data-del="'+i+'">&times;</u></div>').join(''):'<div class="tp-none">None yet</div>')
     +'<div class="tp-save" onclick="saveAsTemplate()">+ Save current map as template</div>';
   $('#tp-grid').innerHTML=TPL.map((t,i)=>tplCat!=='all'&&t.cat!==tplCat?'':'<div class="tp-card'+(on('b',i)?' sel':'')+'" data-k="b" data-i="'+i+'" data-id="'+t.id+'" tabindex="0" role="button"><div class="tp-pic">'+tplPic(t.id)+'</div><b>'+esc(t.name)+(t.pop?'<em>Popular</em>':'')+'</b><span>'+esc(t.desc)+'</span><i>'+esc(t.uses)+'</i></div>').join('');
@@ -9144,7 +9144,6 @@ function saveAsTemplate(){
   if(tplStore(a)){tplDraw();toast('Saved as a template');}
 }
 const tplPick=e=>{
-  if(e.target.closest('[data-tour]')){startTour();return;}
   if(e.target.closest('[data-last]')){continueLast();return;}
   const del=e.target.closest('[data-del]');
   if(del){const a=tplMine(),i=+del.dataset.del;if(a[i]&&confirm('Delete the template "'+a[i].name+'"?')){a.splice(i,1);tplStore(a);tplSel=null;tplDraw();}return;}
@@ -9155,7 +9154,7 @@ const tplPick=e=>{
 $('#tp-grid').addEventListener('click',tplPick);$('#tp-side').addEventListener('click',tplPick);
 $('#tp-side').addEventListener('dblclick',e=>{if(e.target.closest('.tp-mine')&&tplSel)tplApply($('#tp-addto').checked);});
 $('#tp-grid').addEventListener('dblclick',e=>{if(e.target.closest('.tp-card')&&tplSel)tplApply($('#tp-addto').checked);});
-$('#tp-side').addEventListener('keydown',e=>{if(e.target.closest('.tp-tour')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();startTour();return;}if(e.target.closest('.tp-last')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();continueLast();}});
+$('#tp-side').addEventListener('keydown',e=>{if(e.target.closest('.tp-last')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();continueLast();}});
 $('#tp-grid').addEventListener('keydown',e=>{const c=e.target.closest('.tp-card');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click();}});
 $('#tp-start').addEventListener('change',e=>{prefs.nostart=!e.target.checked;savePrefs();});
 $('#tp-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeTemplates();}});
@@ -9731,14 +9730,14 @@ function cycleDoneMode(){
 // themselves when it is done, and Next always works. Esc is left alone, so it still closes menus and panels the way it normally does.
 // Each step: el (what to ring), side (where the card sits, a name or a function of the element), pre/post (set up and tidy up),
 // ok (true once the user has done what the card asked, compared with the state when the step began) and do (the "your turn" line).
-let tourOn=false,tourI=0,tourBase=null,tourKey='',tourTick=null,tourAdv=0;
+let tourSteps=null,tourOpt={},tourOn=false,tourI=0,tourBase=null,tourKey='',tourTick=null,tourAdv=0;
 const tourVis=e=>e&&e.offsetWidth>0&&e.offsetHeight>0?e:null;
 const tourBtn=cmd=>tourVis([...document.querySelectorAll('[data-cmd="'+cmd+'"]')].find(e=>e.offsetWidth>0));
 const tourRoot=()=>nodes.find(n=>n.parentId===null)||null;
 const tourKid=()=>{const r=tourRoot();return r&&nodes.find(n=>n.parentId===r.id)||null;};
 const tourNodeEl=n=>n?tourVis(elOf(n.id)):null;
 const tourPanel=()=>detailPanel.classList.contains('visible');
-function tourSnap(){return {n:nodes.length,z:zoom,x:panX,y:panY,pos:nodes.map(n=>n.id+':'+Math.round(n.x)+','+Math.round(n.y)).join(';'),col:nodes.map(n=>n.colorId).join(','),cs:connStyle};}
+function tourSnap(){return {n:nodes.length,z:zoom,x:panX,y:panY,pos:nodes.map(n=>n.id+':'+Math.round(n.x)+','+Math.round(n.y)).join(';'),col:nodes.map(n=>n.colorId).join(','),cs:connStyle,fh:!!currentFileHandle};}
 const tourSelect=pref=>{if(!selectedId||!gn(selectedId)){const n=pref||tourRoot();if(n)selectNode(n.id);}};
 const TOUR=[
  {title:'Welcome to MindLoom',body:'A map is a tree of ideas. This is the <b>root</b>, where you start. Double-click it to rename it.<br>This tour takes about a minute.',
@@ -9769,14 +9768,16 @@ const TOUR=[
 ];
 function tourMenu(){const b=tourVis($('#dd-settings > .tb-btn'));if(b&&!$('#dd-settings .dropdown-menu').classList.contains('open'))toggleDD('dd-settings');}
 function tourFresh(){return nodes.length===1&&nodes[0].text==='Central Idea'&&!nodes[0].notes&&!nodes[0].status&&!nodes[0].tags.length&&!crossLinks.length;}
-function startTour(){
+// startTour() runs the basics tour on a practice map; startTour(steps,{done}) runs another list on the map as it is
+function startTour(steps,opt){
   if(tourOn)return;
-  if(!tourFresh()){
+  const basic=!Array.isArray(steps);tourSteps=basic?TOUR:steps;tourOpt=basic?{done:'That is the tour. Replay it any time from File > Take the 1-minute tour'}:(opt||{});
+  if(basic&&!tourFresh()){
     if(!confirm('The tour uses a blank practice map.\nYour current map is backed up first (File > Restore backup), and any file it is saved to is left alone.\n\nStart the tour?'))return;
     dismissDetail();pushBackup('before tour',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();
   }
   closeTemplates();closeDD();hideCtx();
-  prefs.tourSeen=true;savePrefs();
+  if(basic){prefs.tourSeen=true;savePrefs();}
   tourOn=true;tourI=0;
   const ring=document.createElement('div');ring.id='tour-ring';
   const arr=document.createElement('div');arr.id='tour-arr';
@@ -9787,36 +9788,37 @@ function startTour(){
   tourTick=setInterval(tourStep,150);
 }
 function tourEnter(){
-  const s=TOUR[tourI];tourAdv=0;tourKey='';
+  const s=tourSteps[tourI];tourAdv=0;tourKey='';
   if(s.pre)s.pre();
   tourBase=tourSnap();
-  const c=$('#tour-card'),last=tourI===TOUR.length-1;
+  const c=$('#tour-card'),last=tourI===tourSteps.length-1;
   c.classList.remove('ok');
-  c.innerHTML='<div class="tr-dots">'+TOUR.map((_,i)=>'<i'+(i<=tourI?' class="on"':'')+'></i>').join('')+'</div>'
-    +'<h3 id="tour-t">'+s.title+'</h3><p>'+s.body+'</p>'+(s.do?'<div class="tr-do">'+s.do+'</div>':'')
-    +'<div class="tr-ft"><button type="button" class="tr-skip" data-a="skip">'+(last?'Close':'Skip tour')+'</button><span class="tr-n">'+(tourI+1)+' of '+TOUR.length+'</span>'
+  c.innerHTML='<div class="tr-dots">'+tourSteps.map((_,i)=>'<i'+(i<=tourI?' class="on"':'')+'></i>').join('')+'</div>'
+    +'<h3 id="tour-t">'+s.title+'</h3><p>'+(typeof s.body==='function'?s.body():s.body)+'</p>'+(s.do?'<div class="tr-do">'+s.do+'</div>':'')
+    +'<div class="tr-ft"><button type="button" class="tr-skip" data-a="skip">'+(last?'Close':'Skip tour')+'</button><span class="tr-n">'+(tourI+1)+' of '+tourSteps.length+'</span>'
     +(tourI?'<button type="button" data-a="back">Back</button>':'')+'<button type="button" class="pri" data-a="next">'+(last?'Done':'Next')+'</button></div>';
   tourPlace();
 }
 function tourGo(d){
   if(!tourOn)return;
-  const s=TOUR[tourI];if(s.post)s.post();
-  const n=tourI+d;
-  if(n>=TOUR.length){tourEnd(true);return;}
-  if(n<0)return;
+  const s=tourSteps[tourI];if(s.post)s.post();
+  let n=tourI+d;
+  while(n>=0&&n<tourSteps.length&&tourSteps[n].skip&&tourSteps[n].skip())n+=d;   // a step that does not apply right now
+  if(n>=tourSteps.length){tourEnd(true);return;}
+  if(n<0)n=tourI;
   tourI=n;tourEnter();
 }
 function tourEnd(done){
   if(!tourOn)return;
-  const s=TOUR[tourI];if(s&&s.post)s.post();
+  const s=tourSteps[tourI];if(s&&s.post)s.post();
   tourOn=false;clearInterval(tourTick);
   ['#tour-ring','#tour-arr','#tour-card'].forEach(q=>{const e=$(q);if(e)e.remove();});
   document.body.classList.remove('tour-on');
-  if(done)toast('That is the tour. Replay it any time from File > Take the 1-minute tour');
+  if(done&&tourOpt.done)toast(tourOpt.done);
 }
 function tourStep(){
   if(!tourOn)return;
-  const s=TOUR[tourI];let el=s.el();
+  const s=tourSteps[tourI];let el=s.el();
   if(!el&&s.ensure){s.ensure();el=s.el();}
   const r=el?el.getBoundingClientRect():null,key=r?[r.left,r.top,r.width,r.height,innerWidth,innerHeight].map(Math.round).join():'none';
   if(key!==tourKey){tourKey=key;tourPlace();}
@@ -9828,7 +9830,7 @@ function tourStep(){
 // Put the ring round the element and the card beside it, on the side that fits, with an arrow towards the element
 function tourPlace(){
   const c=$('#tour-card'),ring=$('#tour-ring'),arr=$('#tour-arr');if(!c)return;
-  const s=TOUR[tourI],vw=innerWidth,vh=innerHeight,phone=vw<=720,cw=Math.min(320,vw-24);
+  const s=tourSteps[tourI],vw=innerWidth,vh=innerHeight,phone=vw<=720,cw=Math.min(320,vw-24);
   c.style.width=cw+'px';const ch=c.offsetHeight;let el=s.el();
   if(el&&getComputedStyle(el).position!=='fixed'&&el.getBoundingClientRect().bottom<0)el=null;
   if(!el){ring.style.display='none';arr.style.display='none';
@@ -9854,10 +9856,8 @@ function tourPlace(){
 function tourNudge(){if(!prefs.tourSeen&&!prefs.tourOffered){prefs.tourOffered=true;savePrefs();setTimeout(()=>toast('New to MindLoom? Take a 1-minute tour.',{label:'Start tour',fn:startTour}),1400);}}
 // ── Welcome screen ──
 // Shown when MindLoom opens, until the user ticks "Don't show this again" (prefs.noWelcome); then the template gallery opens instead.
-// Always under File > Welcome screen. When there is a last session it is offered first, as the gallery does.
+// Always under File > Welcome screen.
 function openWelcome(){closeDD();hideCtx();closeTemplates();
-  const ls=lastSession(),lb=$('#wl-last');
-  if(ls){lb.querySelector('span').textContent=ls.count+' nodes \u00b7 '+new Date(ls.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(ls.t)+' \u00b7 carry on where you left off';lb.style.display='';}else lb.style.display='none';
   $('#wl-hide').checked=!!prefs.noWelcome;$('#wl-overlay').classList.add('visible');$('#wl-tour').focus();}
 function closeWelcome(){$('#wl-overlay').classList.remove('visible');}
 function welcomeGo(a){
@@ -9866,12 +9866,39 @@ function welcomeGo(a){
   else if(a==='tpl')openTemplates();
   else if(a==='open')loadFromFile();
   else if(a==='guide')openGuide();
-  else if(a==='last')continueLast();
+  else if(a==='share')startShareTour();
   else if(a==='blank'){if(!tourFresh()){if(!confirm('Start a new blank map?\nYour current map is backed up first (File > Restore backup).'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();}
     const r=tourRoot();if(r){selectNode(r.id);}toast('Double-click the central idea to rename it. Press Tab to add a child.');}
 }
 $('#wl-hide').addEventListener('change',e=>{prefs.noWelcome=e.target.checked;savePrefs();toast(e.target.checked?'MindLoom will open on the template gallery. The Welcome screen is under File':'The Welcome screen will show when MindLoom opens');});
 $('#wl-overlay').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeWelcome();}});
+
+// ── Tour: how to share a map ──
+// Runs on the map as it is (sharing the real map is the point). Saving and the Shared map dialog are real, so the user ends with Shared map on.
+let shareTourSimple=false;
+const shareCan=()=>!!window.showSaveFilePicker;
+const SHARE_TOUR=[
+ {title:'Share a map with your team',body:()=>'<b>Shared map</b> lets several people work on one map file at the same time. MindLoom merges everyone’s changes and shows who has the map open.<br>You need a folder that syncs to everyone, such as a <b>OneDrive</b>, <b>SharePoint</b> or <b>Teams</b> folder'+(shareCan()?', and Chrome or Edge.':'.<br><b>This browser cannot do it: use Chrome or Edge.</b>'),
+  el:()=>null},
+ {title:'Save the map in the shared folder',body:()=>currentFileHandle?'This map is saved as <b>'+esc(currentFileHandle.name)+'</b>. If that file is in a shared folder, click Next. If not, use <b>File › Save As</b> to save it there.'
+   :'Click <b>Save</b> and choose a folder everyone can reach, for example your team’s OneDrive or SharePoint folder. Give the file a clear name.',
+  do:'Your turn: save it to the shared folder',el:()=>tourVis($('#save-badge')),side:'below',ok:b=>!b.fh&&!!currentFileHandle},
+ {title:'Turn on Shared map',body:'Open <b>File</b> and choose <b>Shared map</b>. Each copy of MindLoom then checks the file about every 15 seconds and merges in the others’ changes.',do:'Your turn: click Shared map',
+  skip:()=>sharedMap,pre:()=>{shareTourSimple=document.body.classList.contains('simple-menus');document.body.classList.remove('simple-menus');tourOpenDD('dd-file');},
+  ensure:()=>{if(!$('#sh-overlay').classList.contains('visible'))tourOpenDD('dd-file');},post:()=>{closeDD();if(shareTourSimple)document.body.classList.add('simple-menus');},
+  el:()=>tourVis($('#shared-toggle')),side:'right',ok:()=>sharedMap||$('#sh-overlay').classList.contains('visible')},
+ {title:'Enter your name',body:'Your name is shown to the others who have the map open, and signs the changes and comments you make. Then click the button to switch Shared map on.',do:'Your turn: enter your name and switch it on',
+  skip:()=>sharedMap&&!$('#sh-overlay').classList.contains('visible'),
+  el:()=>tourVis($('#sh-box')),side:'right',ok:()=>sharedMap},
+ {title:'See who is here',body:'When someone else has the file open with Shared map on, their initials appear up here. A <b>green ring</b> means they are editing. Click it for the list. It updates every 15 to 60 seconds.',
+  el:()=>tourVis($('#who-chip'))||tourVis($('#save-badge')),side:'below'},
+ {title:'Invite the others',body:'Tell your team where the file is. Each person opens it with <b>File › Open</b> from their own synced copy of the folder, switches on <b>File › Shared map</b> and enters their name. That is all.',
+  el:()=>tourVis($('#dd-file > .tb-btn')),side:'below'},
+ {title:'Good habits',body:'Work in your own branch, mark things done rather than deleting them, and comment rather than overwrite. No shared folder? Send copies and use <b>File › Merge from file</b>. The <b>Shared team map</b> template sets all this out as a map.',
+  el:()=>null}
+];
+function tourOpenDD(id){const m=$('#'+id+' .dropdown-menu');if(m&&!m.classList.contains('open'))toggleDD(id);}
+function startShareTour(){closeSharedIntro();startTour(SHARE_TOUR,{done:'Replay this any time from File > How to share a map'});}
 // ── Self-test (hidden: About page, click the version number 5 times) ──
 function selfTest(){
   const res=[];const ok=(name,cond)=>res.push([name,!!cond]);

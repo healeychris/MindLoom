@@ -1,4 +1,4 @@
-# MINDLOOM FEATURES (v1.69.2)
+# MINDLOOM FEATURES (v1.70.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -13,7 +13,13 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.69.2
+WHAT'S NEW IN 1.70.0
+
+A guided tour for sharing a map with your team. File > How to share a map walks you through it on the map you have open: save it in a shared folder (OneDrive, SharePoint, Teams), turn on Shared map, enter your name, see who is here, and invite the others
+  Also on the Welcome screen ("How to share a map") and in the Shared map window ("New to this? Show me step by step")
+The Welcome screen no longer shows Continue last session (it is still in the template gallery), and the template gallery no longer shows the tour row
+
+EARLIER IN 1.69.2
 
 File > Load is now called File > Open
 
