@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.72.0)
+# MINDLOOM FEATURES (v1.73.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,10 +15,13 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.72.0
+WHAT'S NEW IN 1.73.0
+
+Another little hidden surprise. The Theme item in the Settings menu works as it used to (it cycles Dark, Light and Auto and closes the menu).
+
+EARLIER IN 1.72.0
 
 A little hidden surprise for keen clickers. No change to how maps work, save or export.
-The Theme item in the Settings menu now keeps the menu open, so you can click through the themes.
 
 EARLIER IN 1.71.0
 
