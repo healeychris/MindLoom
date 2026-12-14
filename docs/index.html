@@ -1430,6 +1430,55 @@
   body.st-synthwave .node *{color:#ffe6ff !important}
   body.st-synthwave #connectors path,body.st-synthwave #connectors line{stroke:#00eaff !important;filter:drop-shadow(0 0 3px #00eaff)}
   body.st-synthwave #toolbar .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-webkit-background-clip:text;background-clip:text;color:transparent !important}
+  /* ── What if it slips? (277-whatif.js) ── */
+  #dm-wi-btn { color:#ff9f43; border-color:rgba(255,159,67,0.7) !important; }
+  #dm-wi-btn.on { background:rgba(255,159,67,0.16); }
+  body.wi-open #canvas-wrap { right:300px; }
+  body.wi-open #dm-tools { top:104px; }
+  body.wi-open #stats { display:none; }
+  #wi-banner { position:absolute; top:52px; left:0; right:0; z-index:21; display:none; align-items:center; gap:12px; flex-wrap:wrap; padding:9px 14px; font-size:13px; background:var(--surface); border-bottom:1px solid var(--border); }
+  body.wi-open #wi-banner.show { display:flex; }
+  #wi-banner.hit { background:linear-gradient(90deg,rgba(224,82,82,0.22),rgba(255,159,67,0.12) 60%,transparent),var(--surface); }
+  #wi-banner.safe { background:linear-gradient(90deg,rgba(63,179,107,0.2),transparent 70%),var(--surface); }
+  #wi-banner .big { font-size:15px; }
+  .wi-o { color:#ff9f43; } .wi-y { color:#d4a800; } .wi-mut { color:var(--text-muted); }
+  body:not(.light-theme) .wi-y { color:#f5c518; }
+  #wi-panel { position:fixed; top:44px; right:0; bottom:0; width:300px; z-index:90; background:var(--surface); border-left:1px solid var(--border); padding:16px; display:none; flex-direction:column; gap:14px; overflow:auto; font-size:13px; }
+  body.wi-open #wi-panel { display:flex; }
+  #wi-panel h2 { margin:0; font-size:15px; display:flex; align-items:center; gap:8px; }
+  #wi-panel h2 em { font-style:normal; font-size:11px; color:#ff9f43; border:1px solid #ff9f43; border-radius:9px; padding:0 7px; }
+  .wi-lbl { font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted); margin-bottom:4px; }
+  .wi-task { font-size:14px; font-weight:600; padding:8px 10px; border-radius:6px; background:var(--bg); border:1px solid var(--border); }
+  .wi-task small { display:block; font-weight:400; color:var(--text-muted); font-size:12px; margin-top:2px; }
+  .wi-val { font-size:26px; font-weight:700; color:#ff9f43; }
+  .wi-val small { font-size:13px; color:var(--text-muted); font-weight:400; }
+  #wi-slider { width:100%; accent-color:#ff9f43; }
+  .wi-chips { display:flex; gap:6px; flex-wrap:wrap; }
+  .wi-chips button, .wi-btns button { font:inherit; font-size:12px; padding:3px 9px; border-radius:12px; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer; }
+  .wi-chips button:hover { border-color:#ff9f43; }
+  .wi-imp { list-style:none; margin:0; padding:0; font-size:12.5px; max-height:240px; overflow:auto; }
+  .wi-imp li { display:flex; justify-content:space-between; gap:8px; padding:5px 2px; border-bottom:1px solid var(--border); }
+  .wi-imp li b { color:#ff9f43; white-space:nowrap; } .wi-imp li b.ok { color:#3fb36b; }
+  .wi-imp li.c span::before { content:"\25b2  "; color:#f5c518; }
+  .wi-legend { display:flex; gap:14px; flex-wrap:wrap; font-size:11.5px; color:var(--text-muted); }
+  .wi-legend i { display:inline-block; width:18px; height:10px; border-radius:3px; vertical-align:-1px; margin-right:5px; }
+  .wi-legend i.g { border:1.5px dashed var(--text-muted); } .wi-legend i.p { background:repeating-linear-gradient(135deg,#3a7abf 0 4px,#ff9f43 4px 8px); } .wi-legend i.c { background:#f5c518; }
+  .wi-hint { font-size:12px; color:var(--text-muted); line-height:1.45; }
+  .wi-btns { display:flex; gap:8px; margin-top:auto; }
+  .wi-btns button { flex:1; padding:8px; border-radius:6px; font-size:13px; }
+  .wi-btns button.pri { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+  .wi-btns button:disabled { opacity:0.45; cursor:default; }
+  #canvas.wi-on .node.crit:not(.wi-crit) { box-shadow:none; filter:none; }
+  #canvas.wi-on .node.wi-crit { box-shadow:0 0 0 2px rgba(245,197,24,0.6), 0 0 18px 4px rgba(245,197,24,0.4); }
+  #canvas.wi-on .node.dm-ms.wi-crit .dm-marker { filter:drop-shadow(0 0 5px rgba(245,197,24,0.95)); }
+  #canvas.wi-on .node.dm-bar.wi-moved { background-image:repeating-linear-gradient(135deg,transparent 0 8px,rgba(255,159,67,0.32) 8px 16px); }
+  #canvas.wi-on .node.wi-src { outline:2px solid var(--accent); outline-offset:2px; cursor:ew-resize; }
+  .wi-chip { position:absolute; z-index:4; font-size:11px; font-weight:700; color:#ff9f43; background:rgba(255,159,67,0.14); border:1px solid rgba(255,159,67,0.5); padding:0 6px; border-radius:9px; line-height:17px; white-space:nowrap; pointer-events:none; }
+  .wi-chip.ok { color:#3fb36b; background:rgba(63,179,107,0.12); border-color:rgba(63,179,107,0.5); }
+  @media (max-width:700px) { #wi-panel { top:auto; left:0; width:auto; height:45vh; border-left:0; border-top:1px solid var(--border); } body.wi-open #canvas-wrap { right:0; bottom:45vh; } }
+  body.light-theme .wi-chip, body.light-theme #dm-wi-btn, body.light-theme .wi-o, body.light-theme .wi-val, body.light-theme .wi-imp li b { color:#b35400; }
+  body.light-theme .wi-chip { background:#fff1e3; border-color:#e8a060; } body.light-theme .wi-chip.ok { color:#1f7a45; background:#e7f6ec; border-color:#7cc69a; }
+  body.light-theme .wi-imp li b.ok { color:#1f7a45; }
 </style>
 </head>
 <body>
@@ -1459,6 +1508,7 @@
       <div class="dd-sep"></div>
       <button class="dd-item" onclick="toggleFocusPanel();closeDD()">Focus roots</button>
       <button class="dd-item" onclick="toggleDateMode();closeDD()">Date Axis</button>
+      <button class="dd-item adv" onclick="wiToggle();closeDD()">What if it slips&hellip;</button>
       <div class="dd-submenu">
         <button class="dd-item">Tidy layout</button>
         <div class="dd-submenu-items">
@@ -1609,7 +1659,8 @@
     </svg>
   </div>
   <div id="date-axis"></div>
-  <div id="dm-tools"><span id="dm-zoom"><button onclick="dmZoomQ(1)" title="Zoom to Q1">Q1</button><button onclick="dmZoomQ(2)" title="Zoom to Q2">Q2</button><button onclick="dmZoomQ(3)" title="Zoom to Q3">Q3</button><button onclick="dmZoomQ(4)" title="Zoom to Q4">Q4</button><button onclick="dmZoomQ(0)" title="Zoom to the whole year">Year</button><button onclick="dmJumpToday()" title="Centre the view on today">Today</button></span><button id="dm-undated-btn" onclick="toggleShowUndated()" style="display:none">Undated hidden: 0</button><button id="dm-lines-btn" onclick="cycleLinkVis()" title="Lines on the Date Axis: Off, Selected or All">Lines: Selected</button><button id="dm-bl-btn" onclick="toggleBaselines()" title="Baselines: save the planned dates, then see where each bar has slipped to">Baseline</button><button id="dm-slide-btn" onclick="toggleSlide()" title="Clean view for slides: no headings or clutter, workstreams labelled, Critical Path items stand out with their dependency chain. Export PNG then includes a title and legend.">Slide view</button><button id="dm-crit-btn" onclick="toggleCritOnly()" title="Show only Critical Path items, their workstreams and the dependencies between them. Export PNG then gives a clean picture for slides.">Critical path</button><button id="dm-fold-btn" onclick="dmFoldAll()" title="Fold or unfold every workstream lane">Fold lanes</button></div>
+  <div id="wi-banner" role="status" aria-live="polite"></div>
+  <div id="dm-tools"><span id="dm-zoom"><button onclick="dmZoomQ(1)" title="Zoom to Q1">Q1</button><button onclick="dmZoomQ(2)" title="Zoom to Q2">Q2</button><button onclick="dmZoomQ(3)" title="Zoom to Q3">Q3</button><button onclick="dmZoomQ(4)" title="Zoom to Q4">Q4</button><button onclick="dmZoomQ(0)" title="Zoom to the whole year">Year</button><button onclick="dmJumpToday()" title="Centre the view on today">Today</button></span><button id="dm-undated-btn" onclick="toggleShowUndated()" style="display:none">Undated hidden: 0</button><button id="dm-lines-btn" onclick="cycleLinkVis()" title="Lines on the Date Axis: Off, Selected or All">Lines: Selected</button><button id="dm-bl-btn" onclick="toggleBaselines()" title="Baselines: save the planned dates, then see where each bar has slipped to">Baseline</button><button id="dm-slide-btn" onclick="toggleSlide()" title="Clean view for slides: no headings or clutter, workstreams labelled, Critical Path items stand out with their dependency chain. Export PNG then includes a title and legend.">Slide view</button><button id="dm-crit-btn" onclick="toggleCritOnly()" title="Show only Critical Path items, their workstreams and the dependencies between them. Export PNG then gives a clean picture for slides.">Critical path</button><button id="dm-wi-btn" class="adv" onclick="wiToggle()" title="What if it slips? Pick an item, slip it, and see what else moves and whether the end date holds. Nothing changes until you press Apply.">What if&hellip;</button><button id="dm-fold-btn" onclick="dmFoldAll()" title="Fold or unfold every workstream lane">Fold lanes</button></div>
   <div id="date-lbls"></div>
 </div>
 <div id="slide-legend"><span><svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1.5 21,19.5 1,19.5" fill="#f5c518" stroke="rgba(0,0,0,.45)"/></svg>Critical path</span><span><svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1 14,8 21.5,8.5 15.8,13.4 17.6,20.8 11,16.8 4.4,20.8 6.2,13.4 0.5,8.5 8,8" fill="#9aa3b2"/></svg>Key milestone</span><span><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.5" fill="#9aa3b2"/></svg>Milestone</span><span><svg width="22" height="10"><rect x="0" y="1" width="22" height="8" rx="2" fill="#9aa3b2"/></svg>Activity</span><span><svg width="26" height="10"><path d="M1,5 L21,5" stroke="#f5c518" stroke-width="3"/><polygon points="26,5 19,1 19,9" fill="#f5c518"/></svg>Critical dependency</span></div>
@@ -1932,6 +1983,17 @@
   <div class="vw-hint">A baseline is a copy of every start and due date at one moment. The Date Axis then draws a dashed ghost where each bar was planned, with the slip in days. It is saved in your file.</div>
 </div>
 
+<aside id="wi-panel" role="dialog" aria-label="What if it slips?">
+  <h2>What if it slips? <em>preview</em></h2>
+  <div><div class="wi-lbl">Item</div><div class="wi-task" id="wi-task"></div></div>
+  <div><div class="wi-lbl">Slip by</div><div class="wi-val" id="wi-val"></div>
+    <input type="range" id="wi-slider" min="0" max="90" value="0" aria-label="Slip by, in days" oninput="wiSet(this.value,1)">
+    <div class="wi-chips"><button onclick="wiSet(7)">+1 week</button><button onclick="wiSet(14)">+2 weeks</button><button onclick="wiSet(30)">+1 month</button><button onclick="wiSet(0)">Reset</button></div></div>
+  <div><div class="wi-lbl">Knock-on effect</div><ul class="wi-imp" id="wi-imp"></ul></div>
+  <div class="wi-legend"><span><i class="g"></i>Current plan</span><span><i class="p"></i>Pushed out</span><span><i class="c"></i>Critical path</span></div>
+  <div class="wi-hint">Click any dated item to try it, or drag the chosen bar to the right. Nothing changes until you press Apply. The critical path here comes from the dates and dependencies.</div>
+  <div class="wi-btns"><button onclick="wiClose()">Cancel</button><button class="pri" id="wi-apply" onclick="wiApply()">Apply</button></div>
+</aside>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="drop-hint"><div><b>Drop to open</b><span>A .json map opens. A .csv or .md file is imported.</span></div></div>
 <div id="dm-empty">No dates on this map yet. Select a node, press I, and set a Start or Due date to place it on the axis.</div>
@@ -2663,6 +2725,7 @@ let ctrlDragging=false;
 let dragDescOffsets={};
 let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
+let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null; // What if it slips? preview (277-whatif.js)
 let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
@@ -2982,7 +3045,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.74.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.75.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3664,6 +3727,7 @@ function render(){
   if(dateMode){dmComputeLanes();dmShiftLabels();}
   applyFocus();
   if(dateMode){dmUpdateUndatedBtn();dmFixOverlaps();}
+  wiDecorate();
   requestAnimationFrame(drawConnectors);
   watchNodeSizes();
   if(!canvas.querySelector('.node[tabindex="0"]')){const _f=canvas.querySelector('.node');if(_f)_f.tabIndex=0;}
@@ -3693,7 +3757,7 @@ function dmSpan(start,due){
   if(ds!==null&&ss!==null&&ss<ds)return{bar:true,s:ss,e:ds,w:(ds-ss+1)*DM_PX};
   return{bar:false,d:ds!==null?ds:ss};
 }
-function dmInfo(n){return dmSpan(n.start,n.due);}
+function dmInfo(n){return (wiPrev&&wiPrev.get(n.id))||dmSpan(n.start,n.due);}
 const dmMarkX=days=>(days-dmOrigin())*DM_PX+DM_PX/2-DM_MARK/2;
 function dmShape(n){return n.marker||(n.status==='critical'?'triangle':'diamond');}
 function dmMarkerSvg(n){
@@ -3705,6 +3769,7 @@ function dmMarkerSvg(n){
 // Dated nodes take their x from their dates (their y stays free)
 function applyDateLayout(){
   if(!dateMode)return;
+  if(wiOn)wiCompute();
   const o=dmOrigin();
   for(const n of nodes){const i=dmInfo(n);if(!i)continue;n.x=i.bar?(i.s-o)*DM_PX:dmMarkX(i.d);}
 }
@@ -3751,7 +3816,7 @@ let dmPinnedShown=false,dmNoFix=false,dmFixing=false;
 // Changing a date moves a node sideways but not up or down, so it can land on top of a neighbour. When that happens
 // (other than during a drag, where you are placing things yourself) the swimlanes are re-tidied, keeping the view where it is.
 function dmFixOverlaps(){
-  if(!dateMode||dmNoFix||dmFixing)return;
+  if(!dateMode||dmNoFix||dmFixing||wiOn)return;
   const r=[];
   for(const n of nodes){if(isHidden(n))continue;const e=elOf(n.id);if(e)r.push({x:n.x,y:n.y,w:e.offsetWidth,h:e.offsetHeight});}
   r.sort((a,b)=>a.x-b.x);
@@ -3891,6 +3956,7 @@ function dmComputeLanes(){
 function toggleDateMode(){setDateMode(!dateMode);autoSave();}
 function setDateMode(on,quiet){
   on=!!on;
+  if(!on&&wiOn)wiClose();
   if(quiet){dateMode=on;}
   else if(on&&!dateMode){
     let min=null;for(const n of nodes){const i=dmInfo(n);if(!i)continue;const d=i.bar?i.s:i.d;if(min===null||d<min)min=d;}
@@ -3962,6 +4028,7 @@ function drawDateAxis(){
     if(panX+L.edge*zoom<135&&h>=18)lbls+='<div class="dm-lanelbl" style="top:'+top+'px;height:'+Math.max(h,28)+'px;border-left-color:'+L.color+'">'+esc(L.text)+'</div>';
   }
   const gh=dmGhostHtml(W,H);
+  if(wiOn){const w=wiGhostHtml(W,H);gh.g+=w.g;gh.l+=w.l;}
   gr.innerHTML=lanes+bands+lines+today+gh.g;
   lb.innerHTML=lbls+gh.l;dmPinnedShown=PM?false:!!lbls;
   ax.innerHTML=hq+hm+tag;
@@ -4224,7 +4291,7 @@ function drawConnectors(){
     for(const pid of depsOf(dn)){
       const pn=gn(pid);if(!pn||isHidden(pn))continue;
       if(critView&&(pn.status!=='critical'||dn.status!=='critical'))continue;
-      const ie=impEdge(dn.id,pn.id);const _fd=impactMap?(ie?1:0.1):(critView?1:fx(pn.id,dn.id));if(_fd===0)continue;
+      const ie=impEdge(dn.id,pn.id),_wi=wiOn?wiEdge(pn.id,dn.id):0;const _fd=_wi?1:impactMap?(ie?1:0.1):(critView?1:fx(pn.id,dn.id));if(_fd===0)continue;
       const pe=elOf(pn.id),de=elOf(dn.id);if(!pe||!de)continue;
       const pcx=pn.x+pe.offsetWidth/2,pcy=pn.y+pe.offsetHeight/2,dcx=dn.x+de.offsetWidth/2,dcy=dn.y+de.offsetHeight/2;
       const a=rectEdge(pcx,pcy,pe.offsetWidth+6,pe.offsetHeight+6,dcx,dcy),b=rectEdge(dcx,dcy,de.offsetWidth+10,de.offsetHeight+10,pcx,pcy);
@@ -4236,6 +4303,7 @@ function drawConnectors(){
       path.setAttribute('stroke-width',critView?'4':done?'2':'2.5');
       if(done)path.setAttribute('stroke-dasharray','2 5');
       if(ie){path.setAttribute('stroke',ie==='up'?'#ff8a3d':'#3ec9c0');path.setAttribute('stroke-width','4');path.removeAttribute('stroke-dasharray');}
+      if(_wi===2){path.setAttribute('stroke','#f5c518');path.setAttribute('stroke-width','3.5');path.removeAttribute('stroke-dasharray');}
       path.setAttribute('fill','none');path.setAttribute('stroke-linecap','round');
       path.setAttribute('marker-end','url(#'+(done?'arrowdone':'arrowdep')+')');if(_fd<1)path.setAttribute('opacity',_fd);
       const tt=document.createElementNS('http://www.w3.org/2000/svg','title');tt.textContent=pn.text+' \u2192 '+dn.text+' (must be finished first)';path.appendChild(tt);
@@ -7852,7 +7920,7 @@ function jumpRegion(){
   else{const b=tbar&&[...tbar.querySelectorAll('button')].find(x=>x.offsetWidth>0);if(b)b.focus();}
 }
 // Escape on the map: deselect and close whatever is open
-function escapeMap(){selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
+function escapeMap(){if(wiOn){wiClose();return;}selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
 function navigateArrow(key){if(!selectedId){selectNode(nodes[0]?.id);return;}const n=gn(selectedId);if(!n)return;if(key==='ArrowRight'){const ch=gch(selectedId).filter(c=>!isHidden(c));if(ch.length)selectNode(ch[0].id);}else if(key==='ArrowLeft'){if(n.parentId)selectNode(n.parentId);}else if(key==='ArrowDown'||key==='ArrowUp'){if(n.parentId===null){const roots=getRoots();const idx=roots.findIndex(r=>r.id===selectedId);if(key==='ArrowDown'&&idx<roots.length-1)selectNode(roots[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(roots[idx-1].id);return;}const sibs=gch(n.parentId).filter(c=>!isHidden(c));const idx=sibs.findIndex(s=>s.id===selectedId);if(key==='ArrowDown'&&idx<sibs.length-1)selectNode(sibs[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(sibs[idx-1].id);}}
 
 // toast(msg) shows a short message; toast(msg,{label,fn}) adds a button (such as Undo) and stays up longer
@@ -10103,6 +10171,148 @@ function gravityBack(){
   },true);
   document.addEventListener('keydown',e=>{if(gravityOn){e.preventDefault();e.stopPropagation();gravityBack();}},true);
 })();
+// ── What if it slips? (Date Axis) ──
+// A preview: one item runs late, and everything that depends on it is pushed out as far as the slack between
+// dated items allows. Nothing is saved until Apply. The critical path shown here is worked out from the dates and
+// dependencies (zero float), not from the Critical status. dmInfo() reads wiPrev, so the bars move in the preview.
+// An item can start the next working day after its prerequisite ends. Weekends are not slack: a bar ending on
+// Friday with the next one starting on Monday leaves no room
+const wiWkEnd=d=>{const w=((d+4)%7+7)%7;return w===0||w===6;};
+const wiFwd=d=>{while(wiWkEnd(d))d++;return d;},wiBack=d=>{while(wiWkEnd(d))d--;return d;};
+const wiReq=p=>wiFwd(p.e+1); // earliest start after prerequisite p
+function wiSpan(n){const i=n&&dmSpan(n.start,n.due);return !i?null:i.bar?{bar:true,s:i.s,e:i.e}:{bar:false,s:i.d,e:i.d};}
+const wiInfo=x=>x.bar?{bar:true,s:x.s,e:x.e,w:(x.e-x.s+1)*DM_PX}:{bar:false,d:x.s};
+const wiPl=(n,w)=>n+' '+w+(n===1?'':'s');
+const wiDay=d=>fmtDay(dmStr(d));
+// Late finish working back from the end of the group: float = how far an item can slip before the end moves
+function wiFloat(ord,S,suc){
+  const end=Math.max(...ord.map(i=>S.get(i).e)),ls=new Map(),fl=new Map();
+  for(let k=ord.length-1;k>=0;k--){
+    const i=ord[k],a=S.get(i),ss=suc.get(i)||[];
+    const L=ss.length?Math.min(...ss.map(j=>wiBack(ls.get(j)-1))):end;
+    ls.set(i,L-(a.e-a.s));fl.set(i,L-a.e);
+  }
+  return fl;
+}
+function wiCompute(){
+  wiPrev=null;wiData=null;
+  const t=gn(wiId);if(!t||!wiSpan(t))return;
+  // the dated items joined to the chosen one by dependencies, either way
+  const pre=new Map(),suc=new Map(),B=new Map();
+  for(const n of nodes){const s=wiSpan(n);if(!s)continue;B.set(n.id,s);}
+  for(const n of nodes){if(!B.has(n.id))continue;for(const p of depsOf(n))if(B.has(p)){(pre.get(n.id)||pre.set(n.id,[]).get(n.id)).push(p);(suc.get(p)||suc.set(p,[]).get(p)).push(n.id);}}
+  const grp=new Set([wiId]),st=[wiId];
+  while(st.length){const i=st.pop();for(const j of (pre.get(i)||[]).concat(suc.get(i)||[]))if(!grp.has(j)){grp.add(j);st.push(j);}}
+  const ord=[],seen=new Set(),visit=i=>{if(seen.has(i))return;seen.add(i);(pre.get(i)||[]).forEach(visit);ord.push(i);};
+  grp.forEach(visit);
+  // push each item out by the most any prerequisite's delay exceeds the gap it had
+  const S=new Map(),dl=new Map();
+  for(const i of ord){
+    const b=B.get(i);let d=0;
+    if(i===wiId)d=wiSlip;
+    else for(const p of pre.get(i)||[])if(dl.get(p))d=Math.max(d,wiReq(S.get(p))-Math.max(b.s,wiReq(B.get(p))));
+    dl.set(i,d);
+    S.set(i,i===wiId&&b.bar?{bar:true,s:b.s,e:b.e+d}:{bar:b.bar,s:b.s+d,e:b.e+d});
+  }
+  // the finish to report: the latest-ending item downstream that nothing else depends on
+  const down=new Set([wiId]),q=[wiId];
+  while(q.length){for(const j of suc.get(q.pop())||[])if(!down.has(j)){down.add(j);q.push(j);}}
+  let fin=wiId;for(const i of ord)if(down.has(i)&&!(suc.get(i)||[]).length&&B.get(i).e>=B.get(fin).e)fin=i;
+  wiPrev=new Map();for(const i of ord)if(dl.get(i))wiPrev.set(i,wiInfo(S.get(i)));
+  wiData={ord,B,S,dl,pre,fin,fB:wiFloat(ord,B,suc),fP:wiFloat(ord,S,suc)};
+}
+// Dependency lines inside the group stay visible; 2 = both ends on the critical path
+function wiEdge(p,n){const D=wiData;if(!D||!D.B.has(p)||!D.B.has(n))return 0;return D.fP.get(p)<=0&&D.fP.get(n)<=0?2:1;}
+function wiToggle(){if(wiOn)wiClose();else wiOpen();}
+function wiOpen(){
+  if(!dateMode){toast('What if it slips? works on the Date Axis: turn it on from View > Date Axis');return;}
+  const n=gn(selectedId);
+  hideDetail();wiOn=true;wiId=wiSpan(n)?n.id:null;wiSlip=0;
+  document.body.classList.add('wi-open');render();updateTransform();
+}
+function wiClose(){
+  if(!wiOn)return;
+  wiOn=false;wiId=null;wiSlip=0;wiPrev=null;wiData=null;
+  document.body.classList.remove('wi-open');render();updateTransform();
+}
+function wiSet(d,fast){wiSlip=Math.max(0,Math.min(365,Math.round(+d)||0));if(fast)motionSkip=true;render();}
+function wiApply(){
+  const D=wiData;if(!D||!wiSlip)return;
+  const t=gn(wiId),name=t.text,slip=wiSlip,moves=D.ord.filter(i=>D.dl.get(i));
+  wiClose();
+  change(()=>{
+    const now=new Date().toISOString();
+    for(const i of moves){
+      const n=gn(i),b=D.B.get(i),s=D.S.get(i);if(!n)continue;
+      if(b.bar){n.start=dmStr(s.s);n.due=dmStr(s.e);}
+      else{if(n.due){if(n.start&&dmDays(n.start)===b.s)n.start=dmStr(s.s);n.due=dmStr(s.s);}else n.start=dmStr(s.s);}
+      n.modifiedAt=now;
+    }
+  });
+  toast('Applied: '+name+' slips '+wiPl(slip,'day')+', '+wiPl(moves.length,'item')+' re-dated',{label:'Undo',fn:undo});
+}
+// While the preview is open, a click on a dated item picks it, and dragging the picked item sets the slip
+function wiDown(e){
+  if(!wiOn||(e.button&&e.button!==0))return;
+  const el=e.target.closest&&e.target.closest('.node');if(!el)return;
+  const id=+el.dataset.id;if(!wiSpan(gn(id)))return;
+  e.stopPropagation();e.preventDefault();
+  if(id!==wiId){wiId=id;wiSlip=0;selectNode(id);render();return;}
+  const p0=e.touches?e.touches[0]:e,x0=p0.clientX,s0=wiSlip;
+  const mv=ev=>{const p=ev.touches?ev.touches[0]:ev;const d=Math.max(0,s0+Math.round((p.clientX-x0)/(DM_PX*zoom)));if(d!==wiSlip)wiSet(d,1);};
+  const up=()=>{window.removeEventListener('mousemove',mv);window.removeEventListener('touchmove',mv);window.removeEventListener('mouseup',up);window.removeEventListener('touchend',up);};
+  window.addEventListener('mousemove',mv);window.addEventListener('touchmove',mv,{passive:true});window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+}
+canvas.addEventListener('mousedown',wiDown,true);canvas.addEventListener('touchstart',wiDown,{capture:true,passive:false});
+// Called at the end of render(): mark the bars, fill in the panel and the banner
+function wiDecorate(){
+  canvas.classList.toggle('wi-on',wiOn);
+  const b=$('#dm-wi-btn');if(b)b.classList.toggle('on',wiOn);
+  if(!wiOn)return;
+  const D=wiData;
+  if(D)for(const i of D.ord){const el=elOf(i);if(!el)continue;el.classList.toggle('wi-crit',D.fP.get(i)<=0&&D.ord.length>1);el.classList.toggle('wi-moved',D.dl.get(i)>0);el.classList.toggle('wi-src',i===wiId);el.classList.remove('fdim');}
+  wiPanel();
+}
+function wiGhostHtml(W,H){
+  const D=wiData;let g='',l='';if(!wiOn||!D)return{g,l};
+  const o=dmOrigin(),sx=x=>Math.round(panX+x*zoom);
+  for(const i of D.ord){
+    const n=gn(i),el=elOf(i);if(!n||!el)continue;
+    const d=D.dl.get(i),absorbed=!d&&i!==wiId&&(D.pre.get(i)||[]).some(p=>D.dl.get(p));
+    if(!d&&!absorbed)continue;
+    const y=Math.round(panY+n.y*zoom),h=Math.round(el.offsetHeight*zoom),mid=y+Math.round(h/2);
+    if(y>H||y+h<52)continue;
+    if(d){const b=D.B.get(i),gx=b.bar?(b.s-o)*DM_PX:dmMarkX(b.s),gw=b.bar?(b.e-b.s+1)*DM_PX:DM_MARK;
+      g+='<div class="dm-ghost wi-ghost" style="left:'+sx(gx)+'px;top:'+y+'px;width:'+Math.max(3,Math.round(gw*zoom))+'px;height:'+h+'px"></div>';}
+    l+='<div class="wi-chip'+(d?'':' ok')+'" style="left:'+(sx(n.x+el.offsetWidth)+6)+'px;top:'+(mid-9)+'px">'+(d?'+'+d+'d':'absorbed')+'</div>';
+  }
+  return{g,l};
+}
+function wiPanel(){
+  const D=wiData,bn=$('#wi-banner'),t=gn(wiId),F=wiDay;
+  $('#wi-slider').value=wiSlip;$('#wi-apply').disabled=!(D&&wiSlip);
+  bn.className='show';
+  if(!D){
+    $('#wi-task').innerHTML='<span class="wi-mut">Click a bar or milestone on the Date Axis</span>';
+    $('#wi-val').innerHTML='0 <small>days</small>';$('#wi-imp').innerHTML='';
+    bn.innerHTML='<b class="big">What if it slips?</b><span class="wi-mut">Click any dated item to see what moves if it runs late.</span>';return;
+  }
+  const b=D.B.get(wiId),f=D.fB.get(wiId),alone=D.ord.length<2;
+  $('#wi-task').innerHTML=esc(t.text)+'<small>'+(b.bar?F(b.s)+' → '+F(b.e):F(b.s))+' · '+(alone?'no dependencies':f>0?wiPl(f,'day')+' float':'<span class="wi-y">on the critical path</span>')+'</small>';
+  $('#wi-val').innerHTML=wiSlip?'+'+wiSlip+' <small>days · now ends '+F(b.e+wiSlip)+'</small>':'0 <small>days</small>';
+  const hit=D.ord.filter(i=>i!==wiId&&D.dl.get(i)).sort((x,y)=>D.S.get(x).e-D.S.get(y).e);
+  const abs=D.ord.filter(i=>wiSlip&&i!==wiId&&!D.dl.get(i)&&(D.pre.get(i)||[]).some(p=>D.dl.get(p)));
+  const li=hit.map(i=>'<li'+(D.fP.get(i)<=0?' class="c"':'')+'><span>'+esc(gn(i).text)+'</span><b>+'+D.dl.get(i)+'d · '+F(D.S.get(i).e)+'</b></li>')
+    .concat(abs.map(i=>'<li><span>'+esc(gn(i).text)+'</span><b class="ok">absorbed by float</b></li>'));
+  $('#wi-imp').innerHTML=wiSlip?(li.join('')||'<li><span>Nothing else moves</span></li>'):'<li><span class="wi-mut">'+(alone?'Nothing depends on this item':'Move the slider to see what else moves')+'</span></li>';
+  const fin=D.fin,fn=esc(gn(fin).text),e0=D.B.get(fin).e,e1=D.S.get(fin).e,mv=e1-e0;
+  const tk=hit.filter(i=>D.S.get(i).bar).length,ms=hit.length-tk;
+  const nc=D.ord.filter(i=>!alone&&D.fP.get(i)<=0&&D.fB.get(i)>0).length;
+  const ncT=nc?' · '+wiPl(nc,'item')+(nc===1?' joins':' join')+' the critical path':'';
+  if(!wiSlip)bn.innerHTML='<b class="big">What if <span class="wi-o">'+esc(t.text)+'</span> slips?</b><span class="wi-mut">Drag the slider or the bar.'+(fin!==wiId?' '+fn+' is due '+F(e0)+'.':'')+'</span>';
+  else if(mv>0){bn.className='show hit';bn.innerHTML='<b class="big">⚠ '+fn+' moves '+wiPl(mv,'day')+'</b><span>'+F(e0)+' → <b>'+F(e1)+'</b></span><span class="wi-mut">'+(hit.length?'· '+wiPl(tk,'task')+' and '+wiPl(ms,'milestone')+' pushed out':'')+ncT+'</span>';}
+  else{bn.className='show safe';bn.innerHTML='<b class="big">✓ '+fn+' holds at '+F(e0)+'</b><span class="wi-mut">'+(hit.length?wiPl(hit.length,'item')+' move, but the float absorbs it':'The slip is absorbed by float')+(f>0?' · '+Math.max(0,f-wiSlip)+' of '+wiPl(f,'day')+' float left on '+esc(t.text):'')+ncT+'</span>';}
+}
 // ── Self-test (hidden: About page, click the version number 5 times) ──
 function selfTest(){
   const res=[];const ok=(name,cond)=>res.push([name,!!cond]);

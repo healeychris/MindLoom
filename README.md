@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.74.0)
+# MINDLOOM FEATURES (v1.75.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.74.0
+WHAT'S NEW IN 1.75.0
+
+What if it slips? On the Date Axis, press What if… and click any bar or milestone, then slip it by a number of days with the slider, the +1 week / +2 weeks / +1 month buttons, or by dragging the bar. Everything that depends on it moves as far as it has to (float soaks up the slip first, and weekends are not spare time), dashed outlines show the current plan, and a banner says whether the finish date moves or holds. The critical path is worked out from the dates and dependencies and glows yellow, so you can see items join it. Nothing changes until you press Apply, which can be undone. Find it under View > What if it slips… too.
+
+EARLIER IN 1.74.0
 
 Smooth motion. When you tidy the map, change layout, unfold a branch, undo or switch the Date Axis on or off, nodes glide to their new place instead of jumping, and newly shown items grow out of their parent. Dragging is unchanged and exports always show the final layout. It is off when your computer is set to reduce motion, and you can switch it off with Settings > Smooth Motion.
 

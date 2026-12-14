@@ -400,6 +400,16 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <p><b>Slide view</b> produces a clean, labelled layout that drops straight into PowerPoint. Non-critical items are dimmed, a legend is added, and you can export a high-resolution PNG.</p>
   <h3>Baselines: planned versus actual</h3>
   <p>Open <b>Baseline</b> (or <b>Settings &rarr; Baselines</b>) and save the current start and due dates as a named plan. You can keep up to five. After dates change, a dashed ghost bar shows where each item was planned, with the slip in days (for example <code>+12d</code> or <code>-5d</code>). The ghosts appear in PNG exports and printouts, and the status report lists what slipped.</p>
+  <h3>What if it slips?</h3>
+  <figure><img src="img/whatif.png" alt="What if it slips?" loading="lazy"><figcaption>What if it slips? Build environments runs 10 days late: dashed outlines show the current plan, everything that depends on it moves, and the banner says Go-live moves 7 days.</figcaption></figure>
+  <p>Press <b>What if&hellip;</b> on the Date Axis (or <b>View &rarr; What if it slips&hellip;</b>), then click any bar or milestone. Drag the <b>Slip by</b> slider, use +1 week, +2 weeks or +1 month, or drag the chosen bar to the right.</p>
+  <ul>
+    <li>Everything that depends on the item moves as far as it has to. Gaps between items (float) soak up the slip first, and weekends are not counted as spare time.</li>
+    <li>Dashed outlines show the current plan, and each moved item is labelled with how far it moved (for example <code>+7d</code>). Items whose float absorbed the slip say <i>absorbed</i>.</li>
+    <li>The banner says whether the finish (the last item downstream, such as Go-live) moves, and by how much, or that it holds and how much float is left.</li>
+    <li>The critical path glows yellow. Here it is worked out from the dates and dependencies, so you can see an item join it as its float runs out.</li>
+    <li>Nothing changes until you press <b>Apply</b>, which re-dates the items in one step that <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes. <b>Cancel</b> or <kbd>Esc</kbd> closes it.</li>
+  </ul>
   <h3>Shifting dates in bulk</h3>
   <p>If a whole stream moves, use <b>Shift dates</b> (Edit menu or right-click) to move a node, or a branch together with its linked nodes, by a number of days.</p>
 </section>
@@ -903,7 +913,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.74.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.75.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>
