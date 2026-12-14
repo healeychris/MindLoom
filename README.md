@@ -16,7 +16,8 @@ MindLoom is free to use, at work or at home, under the PolyForm Internal Use Lic
 
 
 WHAT'S NEW IN 1.77.1
-- Slimmer Date Axis links: dependency and critical-path lines on the Date Axis, including What if it slips?, are thinner with smaller arrowheads in the line's own colour, so the bars stay the focus. The critical path is still thicker and yellow. Exports match.
+
+Slimmer Date Axis links: dependency and critical-path lines on the Date Axis, including What if it slips?, are thinner with smaller arrowheads in the line's own colour, so the bars stay the focus. The critical path is still thicker and yellow. Exports match.
 
 EARLIER IN 1.77.0
 
