@@ -2013,6 +2013,7 @@ const COMMANDS=[
   {id:"settings.toggleSnap",fn:"toggleSnap",adv:true,elId:"snap-toggle",label:"Snap to Grid: Off",tip:"Snap nodes to a grid when you drag them"},
   {id:"settings.cycleDetailLayout",fn:"cycleDetailLayout",adv:true,elId:"dpl-toggle",label:"Details Layout: Classic",tip:"How the details panel is laid out: Classic, Sections (a summary line and collapsible rows) or Property List (a quiet list that shows boxes only when you hover or edit)"},
   {id:"settings.toggleHoverPopup",fn:"toggleHoverPopup",adv:true,elId:"hover-toggle",label:"Hover Popups: Off",tip:"Show a details popup when you hover over a node"},
+  {id:"settings.toggleMotion",fn:"toggleMotion",adv:true,elId:"motion-toggle",label:"Smooth Motion: On",tip:"Nodes glide into place when you tidy, change layout, fold a branch, undo or switch views. Off when your system asks for reduced motion"},
   {id:"settings.toggleFocusSel",fn:"toggleFocusSel",adv:true,elId:"focussel-toggle",label:"Highlight Selection: On",tip:"When a node is selected, fade everything unrelated and show only its own links and dependencies"},
   {id:"settings.toggleHideCompleted",fn:"toggleHideCompleted",elId:"completed-toggle",label:"Hide Completed: Off",tip:"Hide nodes marked Completed, along with their branches"},
   {id:"settings.toggleBaselines",fn:"toggleBaselines",adv:true,elId:"baseline-open",label:"Baselines&hellip;",tip:"Save the planned dates as a baseline, and show where each Date Axis bar has slipped to"},
@@ -2257,6 +2258,7 @@ const MENU_TOOLBAR=`
       {{settings.toggleSnap}}
       {{settings.cycleDetailLayout}}
       {{settings.toggleHoverPopup}}
+      {{settings.toggleMotion}}
       {{settings.toggleFocusSel}}
       {{settings.toggleHideCompleted}}
       <div class="dd-sep"></div>
@@ -2661,6 +2663,7 @@ let ctrlDragging=false;
 let dragDescOffsets={};
 let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
+let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
 let lightTheme=false;
@@ -2795,7 +2798,7 @@ function change(edit){snap();if(edit()!==false){doneAfter();render();autoSave();
 function beginChange(){snap();}
 function endChange(){doneAfter();render();autoSave();}
 function panelChange(){if(!detailSnapped){snap();detailSnapped=true;}}
-function replaceMap(){snap(true);}
+function replaceMap(){snap(true);motionSkip=true;}
 // Forget the newest undo step; the map itself is unchanged
 function dropUndoStep(){stepPop(undoStack);}
 function undo(){if(!undoStack.length)return;dismissDetail();multiSelected.clear();updateBulkBar();const prev=stepPop(undoStack);stepPush(redoStack,snapState(hasExtras(prev)));restoreState(prev);render();autoSave();toast('Undo');}
@@ -2979,7 +2982,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.73.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.74.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3391,7 +3394,7 @@ function detachFile(){
   stopAutoFile(true);autoOptOut=false;currentFileHandle=null;lastFileSig=null;lastFileSavedAt=0;lastFileName='';dirtySince=null;lastNudge=0;
   initSig=sigOf();updateSaveBadge();
 }
-function applyLoadedData(text,name){
+function applyLoadedData(text,name){motionSkip=true;
   try{
     const d=JSON.parse(text);
     if(!d||typeof d!=='object'||!Array.isArray(d.nodes))throw new Error('Not a mind map file');
@@ -3535,6 +3538,7 @@ function render(){
   impactMap=(depMap&&impactId!==null&&gn(impactId))?computeImpact():null;if(!impactMap&&impactId!==null){impactId=null;}updateImpactUI();
   const _af=document.activeElement,_hadFocus=(_af&&_af.classList&&_af.classList.contains('node'))?parseInt(_af.dataset.id,10):null;
   applyDateLayout();wsLayout();renderZones();
+  const _mv=motionFrom();
   canvas.querySelectorAll('.node').forEach(el=>el.remove());
   const kids=buildKids(),fActive=filterActive();elMap=new Map();
   const descInfo=id=>{let c=0,u=false;const st=[id];while(st.length){const k=kids.get(st.pop())||[];c+=k.length;for(const x of k){st.push(x.id);if(!u){const ds=dueInfo(x).state;if(ds==='overdue'||ds==='today')u=true;}}}return{c,u};};
@@ -3665,6 +3669,7 @@ function render(){
   if(!canvas.querySelector('.node[tabindex="0"]')){const _f=canvas.querySelector('.node');if(_f)_f.tabIndex=0;}
   if(_hadFocus!==null){const _fe=elMap.get(_hadFocus);if(_fe)_fe.focus({preventScroll:true});}
   updateColorBarActive();updateStats();updateToolbarEnabled();
+  if(_mv)motionPlay(_mv);
 }
 let connRO=null,connRedraw=false;
 function watchNodeSizes(){
@@ -4174,6 +4179,7 @@ function arrowFor(col){
   return 'url(#'+id+')';
 }
 function drawConnectors(){
+  if(motionRaf&&!motionIn)return; // a glide is running: its next frame redraws the lines
   const defs=svgEl.querySelector('defs');svgEl.innerHTML='';svgEl.appendChild(defs);
   const sq=connStyle==='squared'&&(!connDragFast||nodes.length<=250),rects=sq?nodeRects():null; // squared stays squared while dragging, except on very large maps
   const critView=dateMode&&(critOnly||axSlide);
@@ -7281,6 +7287,60 @@ function setShape(s){
   change(()=>{for(const id of ids){const n=gn(id);if(!n)continue;if(s)n.shape=s;else delete n.shape;n.modifiedAt=now;}});
   toast((ids.length>1?ids.length+' nodes':'"'+first.text+'"')+': '+SHAPE_LABEL[s].toLowerCase()+(dateMode?' (shown when the Date Axis is off)':''));
 }
+// ── Smooth motion ──
+// When a render moves nodes (Tidy, layout, fold, undo, Date Axis on/off), they glide from where they were on screen
+// to their new place, and newly shown nodes grow out of their parent. The map data never holds an in-between
+// position: each frame borrows the positions only while it redraws the lines, so saves and exports are unaffected.
+// Skipped while dragging, for very large maps, when switched off and when the system asks for reduced motion.
+const MOTION_MS=280,MOTION_MAX=600;
+function motionOK(){
+  return !prefs.noMotion&&!motionDrag&&!document.hidden&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+// Called by render() before it clears the canvas: where each node is drawn right now (mid-glide included)
+function motionFrom(){
+  if(motionRaf){cancelAnimationFrame(motionRaf);motionRaf=0;connDragFast=false;}
+  const skip=motionSkip;motionSkip=false;
+  if(skip||!motionOK())return null;
+  const m=new Map();
+  canvas.querySelectorAll('.node').forEach(el=>m.set(+el.dataset.id,{x:parseFloat(el.style.left)||0,y:parseFloat(el.style.top)||0}));
+  return m.size&&m.size<=MOTION_MAX?m:null;
+}
+function motionPlay(from){
+  const items=[];
+  for(const n of nodes){
+    const el=elMap.get(n.id);if(!el||!el.isConnected)continue;
+    let f=from.get(n.id),fresh=false;
+    if(!f){let p=n.parentId!==null?gn(n.parentId):null;while(p&&!from.has(p.id))p=p.parentId!==null?gn(p.parentId):null;if(!p)continue;f=from.get(p.id);fresh=true;}
+    const tx=parseFloat(el.style.left)||0,ty=parseFloat(el.style.top)||0,dx=f.x-tx,dy=f.y-ty;
+    if(Math.abs(dx)<1&&Math.abs(dy)<1&&!fresh)continue;
+    items.push({n,el,tx,ty,dx,dy,fresh});
+  }
+  if(!items.length||items.length>MOTION_MAX)return;
+  const t0=performance.now();
+  const frame=r=>{
+    for(const it of items){
+      it.el.style.left=(it.tx+it.dx*r)+'px';it.el.style.top=(it.ty+it.dy*r)+'px';
+      if(it.fresh)it.el.style.opacity=r?String(1-r):'';
+    }
+  };
+  const step=now=>{
+    const k=Math.min(1,(now-t0)/MOTION_MS),r=Math.pow(1-k,3); // ease-out
+    frame(r);motionRaf=k<1?requestAnimationFrame(step):0;
+    connDragFast=!!motionRaf;motionIn=true;
+    for(const it of items){it.ox=it.n.x;it.oy=it.n.y;it.n.x+=it.dx*r;it.n.y+=it.dy*r;}
+    try{drawConnectors();}finally{for(const it of items){it.n.x=it.ox;it.n.y=it.oy;}motionIn=false;}
+  };
+  frame(1);motionRaf=requestAnimationFrame(step);
+}
+// No glide while the pointer drags something (nodes, bars, zones): those already follow the pointer
+{let px=0,py=0,down=false;
+  window.addEventListener('pointerdown',e=>{down=true;px=e.clientX;py=e.clientY;},true);
+  window.addEventListener('pointermove',e=>{if(down&&Math.abs(e.clientX-px)+Math.abs(e.clientY-py)>4)motionDrag=true;},true);
+  const up=()=>{down=false;setTimeout(()=>{motionDrag=false;},0);};
+  window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true);}
+function setMotionLabel(){const b=$('#motion-toggle');if(b)b.textContent='Smooth Motion: '+(prefs.noMotion?'Off':'On');}
+function toggleMotion(){prefs.noMotion=!prefs.noMotion;savePrefs();setMotionLabel();toast('Smooth motion '+(prefs.noMotion?'off':'on'));}
+setMotionLabel();
 // ── Export PNG ──
 // Text and strokes that sit directly on the page background switch to dark ink when the background is light
 let pngInk={main:'#e9ecf2',sub:'#c9ced8',text:'#d4d8e0',link:'rgba(255,200,60,0.6)',linkLab:'rgba(255,220,100,0.85)'};

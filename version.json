@@ -1,1 +1,1 @@
-{"version": "1.73.1", "date": "2026-12-07", "notes": "New About and Privacy pages on mindloom.fun, linked from the guide and from About in the app. No change to how maps work."}
+{"version": "1.74.0", "date": "2026-12-14", "notes": "Smooth motion: nodes glide into place when you tidy, change layout, unfold a branch, undo or switch to the Date Axis. Off when your system asks for reduced motion, and switchable in Settings. Exports unchanged."}

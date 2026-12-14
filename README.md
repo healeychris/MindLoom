@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.73.1)
+# MINDLOOM FEATURES (v1.74.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.73.1
+WHAT'S NEW IN 1.74.0
+
+Smooth motion. When you tidy the map, change layout, unfold a branch, undo or switch the Date Axis on or off, nodes glide to their new place instead of jumping, and newly shown items grow out of their parent. Dragging is unchanged and exports always show the final layout. It is off when your computer is set to reduce motion, and you can switch it off with Settings > Smooth Motion.
+
+EARLIER IN 1.73.1
 
 New About and Privacy pages at mindloom.fun/about.html and mindloom.fun/privacy.html: what MindLoom is, and confirmation that it has no accounts, no tracking and keeps your maps on your own device. Linked from the User Guide and from About in the app.
 
