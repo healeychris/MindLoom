@@ -1479,6 +1479,8 @@
   body.light-theme .wi-chip, body.light-theme #dm-wi-btn, body.light-theme .wi-o, body.light-theme .wi-val, body.light-theme .wi-imp li b { color:#b35400; }
   body.light-theme .wi-chip { background:#fff1e3; border-color:#e8a060; } body.light-theme .wi-chip.ok { color:#1f7a45; background:#e7f6ec; border-color:#7cc69a; }
   body.light-theme .wi-imp li b.ok { color:#1f7a45; }
+  .dm-ghost.wi-ghost.over { background:transparent; border-color:#fff; border-width:2px; z-index:3; }
+  body.light-theme .dm-ghost.wi-ghost.over { border-color:#1a1d23; }
 </style>
 </head>
 <body>
@@ -2725,7 +2727,7 @@ let ctrlDragging=false;
 let dragDescOffsets={};
 let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
-let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null; // What if it slips? preview (277-whatif.js)
+let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null,wiYs=null; // What if it slips? preview (277-whatif.js)
 let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
@@ -3045,7 +3047,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.75.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.75.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -10196,6 +10198,7 @@ function wiFloat(ord,S,suc){
 }
 function wiCompute(){
   wiPrev=null;wiData=null;
+  if(wiYs)for(const n of nodes){const y=wiYs.get(n.id);if(y!==undefined)n.y=y;} // undo the last preview's row moves
   const t=gn(wiId);if(!t||!wiSpan(t))return;
   // the dated items joined to the chosen one by dependencies, either way
   const pre=new Map(),suc=new Map(),B=new Map();
@@ -10227,13 +10230,14 @@ function wiToggle(){if(wiOn)wiClose();else wiOpen();}
 function wiOpen(){
   if(!dateMode){toast('What if it slips? works on the Date Axis: turn it on from View > Date Axis');return;}
   const n=gn(selectedId);
-  hideDetail();wiOn=true;wiId=wiSpan(n)?n.id:null;wiSlip=0;
+  hideDetail();wiOn=true;wiId=wiSpan(n)?n.id:null;wiSlip=0;wiYs=new Map(nodes.map(x=>[x.id,x.y]));
   document.body.classList.add('wi-open');render();updateTransform();
 }
 function wiClose(){
   if(!wiOn)return;
-  wiOn=false;wiId=null;wiSlip=0;wiPrev=null;wiData=null;
-  document.body.classList.remove('wi-open');render();updateTransform();
+  if(wiYs)for(const n of nodes){const y=wiYs.get(n.id);if(y!==undefined)n.y=y;}
+  wiOn=false;wiId=null;wiSlip=0;wiPrev=null;wiData=null;wiYs=null;
+  document.body.classList.remove('wi-open');render();updateTransform();autoSave();
 }
 function wiSet(d,fast){wiSlip=Math.max(0,Math.min(365,Math.round(+d)||0));if(fast)motionSkip=true;render();}
 function wiApply(){
@@ -10271,7 +10275,20 @@ function wiDecorate(){
   if(!wiOn)return;
   const D=wiData;
   if(D)for(const i of D.ord){const el=elOf(i);if(!el)continue;el.classList.toggle('wi-crit',D.fP.get(i)<=0&&D.ord.length>1);el.classList.toggle('wi-moved',D.dl.get(i)>0);el.classList.toggle('wi-src',i===wiId);el.classList.remove('fdim');}
+  if(D)wiUnstack(D);
   wiPanel();
+}
+// A moved bar can land on a neighbour. For the preview only, drop it a row at a time until it is clear;
+// its dashed outline stays in the row it came from. The rows go back when the preview closes.
+function wiUnstack(D){
+  const box=n=>{const e=elOf(n.id);return e?{n,e,x:n.x,w:e.offsetWidth,h:e.offsetHeight}:null;};
+  const all=nodes.filter(n=>!isHidden(n)).map(box).filter(Boolean),hit=(a,b)=>a!==b&&a.x<b.x+b.w-2&&b.x<a.x+a.w-2&&a.n.y<b.n.y+b.h-2&&b.n.y<a.n.y+a.h-2;
+  let any=false;
+  for(const a of all.filter(r=>D.dl.get(r.n.id)).sort((p,q)=>p.x-q.x)){
+    let k=0;while(k<30&&all.some(b=>hit(a,b))){a.n.y+=34;k++;}
+    if(k){a.e.style.top=a.n.y+'px';any=true;}
+  }
+  if(any){drawDateAxis();requestAnimationFrame(drawConnectors);}
 }
 function wiGhostHtml(W,H){
   const D=wiData;let g='',l='';if(!wiOn||!D)return{g,l};
@@ -10280,10 +10297,11 @@ function wiGhostHtml(W,H){
     const n=gn(i),el=elOf(i);if(!n||!el)continue;
     const d=D.dl.get(i),absorbed=!d&&i!==wiId&&(D.pre.get(i)||[]).some(p=>D.dl.get(p));
     if(!d&&!absorbed)continue;
-    const y=Math.round(panY+n.y*zoom),h=Math.round(el.offsetHeight*zoom),mid=y+Math.round(h/2);
-    if(y>H||y+h<52)continue;
+    const oy=wiYs&&wiYs.has(i)?wiYs.get(i):n.y,y=Math.round(panY+oy*zoom),h=Math.round(el.offsetHeight*zoom),cy=Math.round(panY+n.y*zoom),mid=cy+Math.round(h/2);
+    if(Math.max(y,cy)>H||Math.min(y,cy)+h<52)continue;
     if(d){const b=D.B.get(i),gx=b.bar?(b.s-o)*DM_PX:dmMarkX(b.s),gw=b.bar?(b.e-b.s+1)*DM_PX:DM_MARK;
-      g+='<div class="dm-ghost wi-ghost" style="left:'+sx(gx)+'px;top:'+y+'px;width:'+Math.max(3,Math.round(gw*zoom))+'px;height:'+h+'px"></div>';}
+      const gh='<div class="dm-ghost wi-ghost'+(i===wiId&&oy===n.y?' over':'')+'" style="left:'+sx(gx)+'px;top:'+y+'px;width:'+Math.max(3,Math.round(gw*zoom))+'px;height:'+h+'px"></div>';
+      if(i===wiId&&oy===n.y)l+=gh;else g+=gh;}
     l+='<div class="wi-chip'+(d?'':' ok')+'" style="left:'+(sx(n.x+el.offsetWidth)+6)+'px;top:'+(mid-9)+'px">'+(d?'+'+d+'d':'absorbed')+'</div>';
   }
   return{g,l};
@@ -10304,12 +10322,14 @@ function wiPanel(){
   const abs=D.ord.filter(i=>wiSlip&&i!==wiId&&!D.dl.get(i)&&(D.pre.get(i)||[]).some(p=>D.dl.get(p)));
   const li=hit.map(i=>'<li'+(D.fP.get(i)<=0?' class="c"':'')+'><span>'+esc(gn(i).text)+'</span><b>+'+D.dl.get(i)+'d · '+F(D.S.get(i).e)+'</b></li>')
     .concat(abs.map(i=>'<li><span>'+esc(gn(i).text)+'</span><b class="ok">absorbed by float</b></li>'));
-  $('#wi-imp').innerHTML=wiSlip?(li.join('')||'<li><span>Nothing else moves</span></li>'):'<li><span class="wi-mut">'+(alone?'Nothing depends on this item':'Move the slider to see what else moves')+'</span></li>';
+  const lone='<li><span class="wi-mut">Nothing depends on '+esc(t.text)+', so nothing else moves. To see knock-on effects, link items with Link &gt; Depends on'+(gch(wiId).length?' (its sub-items keep their own dates)':'')+'.</span></li>';
+  $('#wi-imp').innerHTML=alone?lone:wiSlip?(li.join('')||'<li><span>Nothing else moves</span></li>'):'<li><span class="wi-mut">Move the slider to see what else moves</span></li>';
   const fin=D.fin,fn=esc(gn(fin).text),e0=D.B.get(fin).e,e1=D.S.get(fin).e,mv=e1-e0;
   const tk=hit.filter(i=>D.S.get(i).bar).length,ms=hit.length-tk;
   const nc=D.ord.filter(i=>!alone&&D.fP.get(i)<=0&&D.fB.get(i)>0).length;
   const ncT=nc?' · '+wiPl(nc,'item')+(nc===1?' joins':' join')+' the critical path':'';
-  if(!wiSlip)bn.innerHTML='<b class="big">What if <span class="wi-o">'+esc(t.text)+'</span> slips?</b><span class="wi-mut">Drag the slider or the bar.'+(fin!==wiId?' '+fn+' is due '+F(e0)+'.':'')+'</span>';
+  if(alone){bn.className='show';bn.innerHTML='<b class="big">'+esc(t.text)+(wiSlip?' now ends '+F(b.e+wiSlip)+', '+wiPl(wiSlip,'day')+' later':' has no dependencies')+'</b><span class="wi-mut">Nothing depends on it, so nothing else moves.</span>';}
+  else if(!wiSlip)bn.innerHTML='<b class="big">What if <span class="wi-o">'+esc(t.text)+'</span> slips?</b><span class="wi-mut">Drag the slider or the bar.'+(fin!==wiId?' '+fn+' is due '+F(e0)+'.':'')+'</span>';
   else if(mv>0){bn.className='show hit';bn.innerHTML='<b class="big">⚠ '+fn+' moves '+wiPl(mv,'day')+'</b><span>'+F(e0)+' → <b>'+F(e1)+'</b></span><span class="wi-mut">'+(hit.length?'· '+wiPl(tk,'task')+' and '+wiPl(ms,'milestone')+' pushed out':'')+ncT+'</span>';}
   else{bn.className='show safe';bn.innerHTML='<b class="big">✓ '+fn+' holds at '+F(e0)+'</b><span class="wi-mut">'+(hit.length?wiPl(hit.length,'item')+' move, but the float absorbs it':'The slip is absorbed by float')+(f>0?' · '+Math.max(0,f-wiSlip)+' of '+wiPl(f,'day')+' float left on '+esc(t.text):'')+ncT+'</span>';}
 }
