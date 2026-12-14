@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.75.1)
+# MINDLOOM FEATURES (v1.76.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.75.1
+WHAT'S NEW IN 1.76.0
+
+Refreshed demo maps (About, click the version number five times). The Product Launch, Customer Portal and To-Do demos are now grouped into Zones, with squared lines so every cross-link's arrow and label is easy to see. Team Away Day opens as a balanced mind map. The Annual Roadmap is roomier: four quarters from the current one, fewer items per lane, dependencies across lanes, a baseline and a critical path. A new Website Relaunch demo is made for What if it slips?: open What if… on the Date Axis, click Visual design and drag the slider to watch the build, testing and go-live move. The guide's example maps are refreshed to match, with a new Website relaunch example.
+
+EARLIER IN 1.75.1
 
 What if it slips? fixes: a slipped bar no longer lands on top of its neighbours (it drops a row while you preview), the item's current plan always shows as a dashed outline, and an item that nothing depends on now says so, with a pointer to Link > Depends on.
 

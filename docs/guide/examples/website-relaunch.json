@@ -1,0 +1,634 @@
+{
+  "format": "MindLoom",
+  "version": 6,
+  "nodes": [
+    {
+      "id": 1,
+      "text": "Website Relaunch",
+      "x": -291,
+      "y": 0,
+      "parentId": null,
+      "collapsed": false,
+      "colorId": "blue",
+      "notes": "A four-month project on the Date Axis, made to show What if it slips?\nOpen What if… in the Date Axis tools (or View > What if it slips…), click the Visual design bar, then drag the slider: the build, user testing and Go live move with it, and the banner gives the new go-live date. Items with float (content, SEO redirects, hosting) take up the slip until their float runs out. Nothing changes until you press Apply, and one Undo takes it back.\nThe yellow lines are the critical path. The dashed outlines are the baseline: wireframes ran four days late.",
+      "project": "Website",
+      "owner": "Priya",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [],
+      "due": "",
+      "start": "",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 2,
+      "text": "Design",
+      "x": 108,
+      "y": 0,
+      "parentId": 1,
+      "collapsed": false,
+      "colorId": "purple",
+      "notes": "",
+      "project": "Website",
+      "owner": "Lena",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [],
+      "due": "2026-12-25",
+      "start": "2026-10-19",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 3,
+      "text": "Interviews",
+      "x": 108,
+      "y": 46,
+      "parentId": 2,
+      "collapsed": false,
+      "colorId": "green",
+      "notes": "",
+      "project": "Website",
+      "owner": "Aisha",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "completed",
+      "marker": "",
+      "tags": [
+        "research"
+      ],
+      "due": "2026-11-05",
+      "start": "2026-10-19",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": "2026-12-14T13:39:31.677Z"
+    },
+    {
+      "id": 4,
+      "text": "Wireframes",
+      "x": 216,
+      "y": 92,
+      "parentId": 2,
+      "collapsed": false,
+      "colorId": "green",
+      "notes": "",
+      "project": "Website",
+      "owner": "Lena",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "completed",
+      "marker": "",
+      "tags": [
+        "design"
+      ],
+      "due": "2026-11-27",
+      "start": "2026-11-06",
+      "deps": [
+        3
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": "2026-12-14T13:39:31.677Z"
+    },
+    {
+      "id": 5,
+      "text": "Visual design",
+      "x": 360,
+      "y": 46,
+      "parentId": 2,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Lena",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "critical",
+      "marker": "",
+      "tags": [
+        "design"
+      ],
+      "due": "2026-12-25",
+      "start": "2026-11-30",
+      "deps": [
+        4
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 6,
+      "text": "Build",
+      "x": 360,
+      "y": 173,
+      "parentId": 1,
+      "collapsed": false,
+      "colorId": "teal",
+      "notes": "",
+      "project": "Website",
+      "owner": "Dev",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [],
+      "due": "2027-02-01",
+      "start": "2026-11-30",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 7,
+      "text": "Hosting",
+      "x": 360,
+      "y": 219,
+      "parentId": 6,
+      "collapsed": false,
+      "colorId": "amber",
+      "notes": "",
+      "project": "Website",
+      "owner": "Dev",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [
+        "infra"
+      ],
+      "due": "2026-12-18",
+      "start": "2026-11-30",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 8,
+      "text": "Build the site",
+      "x": 528,
+      "y": 219,
+      "parentId": 6,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Dev",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "critical",
+      "marker": "",
+      "tags": [
+        "build"
+      ],
+      "due": "2027-02-01",
+      "start": "2026-12-28",
+      "deps": [
+        5,
+        7
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 9,
+      "text": "Content",
+      "x": 120,
+      "y": 300,
+      "parentId": 1,
+      "collapsed": false,
+      "colorId": "amber",
+      "notes": "",
+      "project": "Website",
+      "owner": "Jo",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [],
+      "due": "2027-02-12",
+      "start": "2026-10-21",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 10,
+      "text": "Content audit",
+      "x": 120,
+      "y": 346,
+      "parentId": 9,
+      "collapsed": false,
+      "colorId": "green",
+      "notes": "",
+      "project": "Website",
+      "owner": "Jo",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "completed",
+      "marker": "",
+      "tags": [
+        "content"
+      ],
+      "due": "2026-11-13",
+      "start": "2026-10-21",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": "2026-12-14T13:39:31.677Z"
+    },
+    {
+      "id": 11,
+      "text": "SEO redirects",
+      "x": 384,
+      "y": 346,
+      "parentId": 9,
+      "collapsed": false,
+      "colorId": "amber",
+      "notes": "",
+      "project": "Website",
+      "owner": "Sam",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "ongoing",
+      "marker": "",
+      "tags": [
+        "seo"
+      ],
+      "due": "2026-12-25",
+      "start": "2026-12-04",
+      "deps": [
+        10
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 12,
+      "text": "Content in the CMS",
+      "x": 468,
+      "y": 392,
+      "parentId": 9,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Jo",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "",
+      "marker": "",
+      "tags": [
+        "content"
+      ],
+      "due": "2027-01-12",
+      "start": "2026-12-18",
+      "deps": [
+        10
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 13,
+      "text": "Train editors",
+      "x": 654,
+      "y": 346,
+      "parentId": 9,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Jo",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "",
+      "marker": "",
+      "tags": [
+        "training"
+      ],
+      "due": "2027-02-12",
+      "start": "2027-01-18",
+      "deps": [
+        12
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 14,
+      "text": "Launch",
+      "x": 744,
+      "y": 473,
+      "parentId": 1,
+      "collapsed": false,
+      "colorId": "green",
+      "notes": "",
+      "project": "Website",
+      "owner": "Priya",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "",
+      "marker": "",
+      "tags": [],
+      "due": "2027-03-01",
+      "start": "2027-02-02",
+      "deps": [],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 15,
+      "text": "User testing",
+      "x": 744,
+      "y": 518,
+      "parentId": 14,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Aisha",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "critical",
+      "marker": "",
+      "tags": [
+        "research"
+      ],
+      "due": "2027-02-26",
+      "start": "2027-02-02",
+      "deps": [
+        8,
+        12
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 16,
+      "text": "Accessibility",
+      "x": 744,
+      "y": 564,
+      "parentId": 14,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Aisha",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "",
+      "marker": "",
+      "tags": [
+        "accessibility"
+      ],
+      "due": "2027-02-25",
+      "start": "2027-02-02",
+      "deps": [
+        8
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    },
+    {
+      "id": 17,
+      "text": "Go live",
+      "x": 898,
+      "y": 610,
+      "parentId": 14,
+      "collapsed": false,
+      "colorId": "default",
+      "notes": "",
+      "project": "Website",
+      "owner": "Priya",
+      "checks": [],
+      "progress": 0,
+      "repeat": null,
+      "lastDone": "",
+      "status": "",
+      "marker": "",
+      "tags": [
+        "milestone"
+      ],
+      "due": "2027-03-01",
+      "start": "",
+      "deps": [
+        15,
+        16,
+        11
+      ],
+      "createdAt": "2026-12-14T13:39:31.677Z",
+      "modifiedAt": "2026-12-14T13:39:31.677Z",
+      "doneAt": ""
+    }
+  ],
+  "crossLinks": [],
+  "nextId": 18,
+  "colorLabels": [
+    {
+      "id": "default",
+      "label": "Default"
+    },
+    {
+      "id": "blue",
+      "label": "Primary"
+    },
+    {
+      "id": "green",
+      "label": "Approved"
+    },
+    {
+      "id": "amber",
+      "label": "In Progress"
+    },
+    {
+      "id": "red",
+      "label": "Blocker"
+    },
+    {
+      "id": "purple",
+      "label": "Idea"
+    },
+    {
+      "id": "teal",
+      "label": "Reference"
+    },
+    {
+      "id": "pink",
+      "label": "Question"
+    }
+  ],
+  "bgColorId": "dark",
+  "bgPatternId": "grid",
+  "bookmarks": [],
+  "hiddenRoots": [],
+  "lightTheme": false,
+  "connStyle": "curved",
+  "dateMode": true,
+  "dateOrigin": "2026-10-01",
+  "laneBands": true,
+  "focusSel": true,
+  "linkVis": "all",
+  "barColors": "lane",
+  "showUndated": false,
+  "critOnly": false,
+  "axSlide": false,
+  "snapToGrid": false,
+  "hoverPopup": false,
+  "hideCompleted": false,
+  "savedViews": [],
+  "reportState": {
+    "note": "",
+    "snap": null
+  },
+  "baselines": [
+    {
+      "id": 1,
+      "name": "Signed-off plan",
+      "at": "2026-11-09T00:00:00.000Z",
+      "items": {
+        "2": [
+          "2026-10-19",
+          "2026-12-25",
+          "Design"
+        ],
+        "3": [
+          "2026-10-19",
+          "2026-11-05",
+          "Interviews"
+        ],
+        "4": [
+          "2026-11-06",
+          "2026-11-23",
+          "Wireframes"
+        ],
+        "5": [
+          "2026-11-26",
+          "2026-12-21",
+          "Visual design"
+        ],
+        "6": [
+          "2026-11-30",
+          "2027-02-01",
+          "Build"
+        ],
+        "7": [
+          "2026-11-30",
+          "2026-12-18",
+          "Hosting"
+        ],
+        "8": [
+          "2026-12-24",
+          "2027-01-28",
+          "Build the site"
+        ],
+        "9": [
+          "2026-10-21",
+          "2027-02-12",
+          "Content"
+        ],
+        "10": [
+          "2026-10-21",
+          "2026-11-13",
+          "Content audit"
+        ],
+        "11": [
+          "2026-12-04",
+          "2026-12-25",
+          "SEO redirects"
+        ],
+        "12": [
+          "2026-12-18",
+          "2027-01-12",
+          "Content in the CMS"
+        ],
+        "13": [
+          "2027-01-18",
+          "2027-02-12",
+          "Train editors"
+        ],
+        "14": [
+          "2027-02-02",
+          "2027-03-01",
+          "Launch"
+        ],
+        "15": [
+          "2027-01-29",
+          "2027-02-22",
+          "User testing"
+        ],
+        "16": [
+          "2027-01-29",
+          "2027-02-21",
+          "Accessibility"
+        ],
+        "17": [
+          "",
+          "2027-02-25",
+          "Go live"
+        ]
+      }
+    }
+  ],
+  "activeBaseline": 1,
+  "trackActivity": false,
+  "depMap": false,
+  "coverage": [],
+  "mapType": "",
+  "exportPresets": [],
+  "workshop": null,
+  "detailLayout": "classic",
+  "deleted": []
+}

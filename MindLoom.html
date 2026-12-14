@@ -1915,11 +1915,12 @@
       <div class="about-section" style="margin-top:0">Demo data</div>
       <p>Loads a made-up map for demonstrations. Dates are set relative to today, so overdue and due-today flags always show. Your current map is backed up first (File &gt; Restore backup) and Undo brings it back.</p>
       <button class="demo-btn" type="button" id="selftest-btn"><b>Run self-test</b><span>Checks date parsing, data cleaning, CSV parsing, pasted outlines, links and the save format. Shows the result in a message and in the browser console</span></button>
-      <button class="demo-btn" type="button" data-demo="simple"><b>1. Team Away Day</b><span>Simple &middot; about 15 nodes &middot; one tree, a few statuses, due dates and one cross-link</span></button>
-      <button class="demo-btn" type="button" data-demo="medium"><b>2. Product Launch Plan</b><span>Medium &middot; about 45 nodes &middot; six workstreams with owners, tags, a blocker and cross-links</span></button>
-      <button class="demo-btn" type="button" data-demo="complex"><b>3. Customer Portal Programme</b><span>Complex &middot; about 110 nodes &middot; three linked trees (delivery, risks, governance), collapsed branch, bookmarks, many cross-links</span></button>
-      <button class="demo-btn" type="button" data-demo="todo"><b>4. Personal To-Do List</b><span>Different use &middot; about 50 nodes &middot; a day-to-day task list: today, this week, work, home, errands, waiting for, someday. Try the Agenda (A) and the Due filter</span></button>
-      <button class="demo-btn" type="button" data-demo="roadmap"><b>5. Annual Roadmap</b><span>Date Axis &middot; about 35 nodes &middot; a full year in four quarters: months and quarters along the top, swimlanes per workstream, dependencies, milestones and quarterly reviews. Opens on the Date Axis</span></button>
+      <button class="demo-btn" type="button" data-demo="simple"><b>1. Team Away Day</b><span>Simple &middot; about 15 nodes &middot; one tree as a balanced mind map, a few statuses, due dates and a labelled cross-link</span></button>
+      <button class="demo-btn" type="button" data-demo="medium"><b>2. Product Launch Plan</b><span>Medium &middot; about 40 nodes &middot; six workstreams in three Zones, squared lines, owners, tags, a blocker and labelled cross-links between the zones</span></button>
+      <button class="demo-btn" type="button" data-demo="complex"><b>3. Customer Portal Programme</b><span>Complex &middot; about 100 nodes &middot; nine trees in five Zones (delivery, risks, governance), a collapsed branch, bookmarks and many labelled cross-links</span></button>
+      <button class="demo-btn" type="button" data-demo="todo"><b>4. Personal To-Do List</b><span>Different use &middot; about 55 nodes &middot; lists sorted into Now, This week and Later zones. Try the Agenda (A) and the Due filter</span></button>
+      <button class="demo-btn" type="button" data-demo="roadmap"><b>5. Annual Roadmap</b><span>Date Axis &middot; about 25 nodes &middot; four quarters from this one, a swimlane per workstream, dependencies across lanes, a baseline and a critical path. Try What if&hellip; on the API v2 bar</span></button>
+      <button class="demo-btn" type="button" data-demo="slip"><b>6. Website Relaunch</b><span>What if it slips? &middot; about 17 nodes &middot; a four-month project on the Date Axis with a critical path, items with float and a baseline. Open What if&hellip;, click Visual design and drag the slider</span></button>
     </div>
 
     <div class="ab-tabs" role="tablist">
@@ -3047,7 +3048,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.75.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.76.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -8916,6 +8917,8 @@ function buildDemo(spec){
     kids.forEach(k=>walk(k,n.id,owner,proj));
   };
   spec.roots.forEach(r=>walk(r,null,'',''));
+  if(spec.zones){const byI=new Map(out.map(n=>[n.id,n])),flat0=[];(function w0(items){items.forEach(it=>{flat0.push(it);w0(it[2]);});})(spec.roots);
+    out.forEach((n,i)=>{const o=flat0[i][1],p=n.parentId!==null?byI.get(n.parentId):null;if(p&&o.x===undefined){n.x=p.x+40;n.y=p.y;}});} // zoned demos: a node starts in its parent's zone, so Tidy arranges it there
   pendingDeps.forEach(([n,ks])=>{n.deps=ks.map(k=>{if(!(k in keys))throw new Error('demo key '+k);return keys[k];});}); // prerequisites, by key
   // Start dates: bars on the Timeline. Leaves run for a few days to a few weeks before they are due; parents begin when their first child does.
   // Milestones, meetings and risks stay single dates. Anything can be overridden with {b: days from today}.
@@ -8937,7 +8940,34 @@ function buildDemo(spec){
     if(so!==null)n.start=isoFromToday(so);
   }
   const need=k=>{if(!(k in keys))throw new Error('demo key '+k);return keys[k];};
-  return {nodes:out,crossLinks:(spec.links||[]).map(l=>({from:need(l[0]),to:need(l[1]),label:l[2]||'',type:l[3]||''})),depMap:!!spec.depMap,coverage:spec.coverage||[],mapType:spec.type||'',workshop:spec.workshop?{agenda:WS_AGENDA}:null,colorLabels:spec.labels?Object.keys(spec.labels).map(id=>({id,label:spec.labels[id]})):undefined,nextId:id,bookmarks:(spec.bookmarks||[]).map(need),hiddenRoots:[],zones:(spec.zones||[]).map((z,i)=>({id:i+1,title:z[0],colorId:z[1],x:z[2],y:z[3],w:z[4],h:z[5]})),dateMode:!!spec.dateMode,dateOrigin:spec.dateOrigin||''};
+  // spec.baseline {name, ago, slip:{key:days}}: a baseline taken `ago` days back, from which the keyed items have since slipped
+  let bls=[];if(spec.baseline){const B=spec.baseline,sl={},items={};Object.keys(B.slip||{}).forEach(k=>{sl[need(k)]=B.slip[k];});
+    out.forEach(n=>{if(!n.start&&!n.due)return;const v=[].concat(sl[n.id]||0),ms=v[0],me=v.length>1?v[1]:v[0],mv=(d,m)=>d?isoFromToday(Math.round((Date.parse(d)-todayMs())/864e5)-m):'';items[n.id]=[mv(n.start,ms),mv(n.due,me),n.text.slice(0,80)];});
+    bls=[{id:1,name:B.name||'Agreed plan',at:new Date(todayMs()-(B.ago||30)*864e5).toISOString(),items}];}
+  return {baselines:bls.length?bls:undefined,activeBaseline:bls.length?1:undefined,nodes:out,crossLinks:(spec.links||[]).map(l=>({from:need(l[0]),to:need(l[1]),label:l[2]||'',type:l[3]||''})),depMap:!!spec.depMap,coverage:spec.coverage||[],mapType:spec.type||'',workshop:spec.workshop?{agenda:WS_AGENDA}:null,colorLabels:spec.labels?Object.keys(spec.labels).map(id=>({id,label:spec.labels[id]})):undefined,nextId:id,bookmarks:(spec.bookmarks||[]).map(need),hiddenRoots:[],zones:(spec.zones||[]).map((z,i)=>({id:i+1,title:z[0],colorId:z[1],x:z[2],y:z[3],w:z[4],h:z[5]})),dateMode:!!spec.dateMode,dateOrigin:spec.dateOrigin||'',linkVis:spec.linkVis||undefined,connStyle:spec.conn||undefined,selId:spec.sel?need(spec.sel):undefined};
+}
+// Dated items for the Date Axis demos, in days from today. A bar either has its own start (s) and end (e) or dur days, or
+// starts the next working day after the items in `after` (plus `gap` days), which become its prerequisites; `also` adds
+// prerequisites it does not wait for, so they keep some float. Ends land on working days.
+function demoPlan(){
+  const t0=todayMs()/864e5,wk=o=>{const w=((t0+o+4)%7+7)%7;return w===0||w===6;},fwd=o=>{while(wk(o))o++;return o;},back=o=>{while(wk(o))o--;return o;};
+  const it={};
+  const place=(k,text,x,mark)=>{
+    const s=x.after?fwd(Math.max(...x.after.map(a=>it[a].e))+1+(x.gap||0)):fwd(x.s);
+    const e=mark?s:x.e!==undefined?back(x.e):back(s+(x.dur||10)-1);
+    it[k]={text,s,e,mark,x};
+  };
+  return {
+    lane:(text,c,o,kids)=>{const ss=[],ee=[];kids.forEach(k=>{if(k&&k[1]&&k[1].d!==undefined&&k[1].d!==null){ee.push(k[1].d);ss.push(k[1].b===null||k[1].b===undefined?k[1].d:k[1].b);}});
+      const e=ee.length?Math.max(...ee):null,b=ss.length?Math.min(...ss):null;return T(text,e!==null&&e<0?'completed':b!==null&&b<=0?'ongoing':'',e,o,[],{c,b},kids);}, // a lane heading spans its items, so it reads as a summary bar
+    bar:(k,text,x)=>place(k,text,x,false),mark:(k,text,x)=>place(k,text,x,true),
+    T:(k,x)=>{
+      if(x){return T(k,x.d<0?'completed':'',x.d,x.o,x.t,{b:null});} // a one-off dated marker, such as a review
+      const i=it[k],x2=i.x,deps=(x2.after||[]).concat(x2.also||[]);
+      const st=i.e<0?'completed':(x2.crit?'critical':(x2.st||(i.s<=0?'ongoing':'')));
+      return T(i.text,st,i.e,x2.o,(i.mark?['milestone']:[]).concat(x2.t||[]),Object.assign({key:k,b:i.mark?null:i.s},deps.length?{dep:deps}:{},x2.n?{n:x2.n}:{}));
+    }
+  };
 }
 const DEMOS={
 simple:()=>({roots:[
@@ -8949,62 +8979,63 @@ simple:()=>({roots:[
   T('Agenda','ongoing',10,'Priya',[],{},[
    T('Icebreaker idea','',null,'',[],{c:'purple'}),
    T('Workshop: Q4 priorities','ongoing',10,'Priya',['workshop']),
-   T('Lunch and dietary needs','awaiting',-2,'Jo',[],{c:'pink',n:'Survey sent, 6 replies still missing.'})]),
+   T('Lunch and dietary needs','awaiting',-2,'Jo',[],{c:'pink',key:'lunch',n:'Survey sent, 6 replies still missing.'})]),
   T('Travel and logistics','ongoing',7,'Sam',[],{},[
    T('Collect headcount','ongoing',1,'Sam',[],{key:'head'}),
    T('Book coach','blocked',-1,'Sam',[],{key:'coach',n:'Cannot book until headcount is final.'})]),
   T('Budget','',null,'Priya',[],{},[
    T('2,500 pound cap, agreed with finance','',null,'',['budget'],{c:'teal'})])
  ])],
- links:[['head','coach','needed for']],bookmarks:['root']}),
+ lay:'b',links:[['head','lunch','numbers for']],bookmarks:['root']}),
 
-medium:()=>({roots:[
- T('Smart Thermostat Launch','ongoing',60,'Aisha',[],{c:'blue',p:'Thermostat',key:'root',n:'Q4 launch of the second-generation smart thermostat.'},[
-  T('Product','ongoing',20,'Tom',[],{c:'blue'},[
-   T('Hardware final QA','ongoing',7,'Tom',['critical-path'],{key:'qa'}),
-   T('Firmware 2.1','ongoing',12,'Tom',[],{},[
-    T('Battery drain fix','blocked',-2,'Tom',['issue'],{key:'bat',n:'Drain is 12% above target in cold conditions. Waiting on a supplier sample.\nTicket: https://example.com/tickets/BAT-142\nSupplier contact: supplier@example.com'}),
-    T('Over-the-air update test','ongoing',10,'Dev',[])]),
-   T('Companion app','ongoing',20,'Dev',[],{},[
-    T('iOS release','ongoing',16),
-    T('Android release','awaiting',18,'',[],{n:'Store review slot not yet confirmed.'})]),
-   T('Packaging design','completed',-10,'Jo')]),
-  T('Marketing','ongoing',14,'Sam',[],{c:'blue'},[
-   T('Campaign concept','completed',-14),
-   T('Launch video','ongoing',9),
-   T('Landing page','ongoing',0,'Sam',['web'],{key:'landing'}),
-   T('Press kit','ongoing',13,'Jo',['pr']),
-   T('Influencer seeding','',25,'',[],{c:'purple'}),
-   T('Social calendar','ongoing',2)]),
-  T('Sales and channels','ongoing',30,'Marcus',[],{c:'blue'},[
-   T('Retail partner agreements','ongoing',15,'Marcus',[],{},[
-    T('Retailer A','completed',-7),
-    T('Retailer B','awaiting',6),
-    T('Retailer C','',null,'',[],{c:'pink',n:'Do they want an exclusive window?'})]),
-   T('Pricing decision','awaiting',-1,'Aisha',['budget'],{key:'price',n:'Needed before the landing page can show a price.\nPricing paper: https://example.com/pricing-paper (draft 3)'}),
-   T('Trade show stand','',30,'Sam')]),
-  T('Operations','ongoing',40,'Priya',[],{c:'blue'},[
-   T('Manufacturing run 1','ongoing',21,'Priya',['critical-path'],{key:'mfg'}),
-   T('Logistics and warehousing','ongoing',28),
-   T('Support readiness','ongoing',35,'Elena',[],{},[
-    T('FAQ articles','ongoing',22),
-    T('Agent training','',35),
-    T('Returns process','blocked',40,'',[],{n:'Needs the warranty terms signed off first.'})])]),
-  T('Legal and compliance','ongoing',14,'Elena',[],{c:'blue'},[
-   T('UKCA marking','ongoing',10,'Elena',['compliance','critical-path'],{key:'ukca'}),
-   T('Privacy policy update','ongoing',8),
-   T('Warranty terms','awaiting',14,'',[],{key:'warranty'})]),
-  T('Budget and risks','',null,'Aisha',[],{c:'teal'},[
-   T('Launch budget 180k pounds','',null,'',['budget'],{c:'teal'}),
-   T('Component shortage','ongoing',20,'Priya',['risk']),
-   T('Battery issue slips the date','ongoing',7,'Tom',['risk'],{key:'risk'})])
- ])],
+medium:()=>({conn:'squared',roots:[
+ T('Smart Thermostat Launch','ongoing',60,'Aisha',[],{c:'blue',p:'Thermostat',key:'root',x:0,y:-200,n:'Q4 launch of the second-generation smart thermostat. Each workstream is its own tree.\nThe coloured boxes are Zones: drag a zone by its title to move everything in it, or right-click it to rename, recolour or tidy it. Dashed lines with arrows are cross-links, labelled with how one item affects another.'}),
+ T('Product','ongoing',20,'Tom',[],{c:'blue',p:'Thermostat',x:40,y:40},[
+  T('Hardware final QA','ongoing',7,'Tom',['critical-path'],{key:'qa'}),
+  T('Firmware 2.1','ongoing',12,'Tom',[],{},[
+   T('Battery drain fix','blocked',-2,'Tom',['issue'],{key:'bat',n:'Drain is 12% above target in cold conditions. Waiting on a supplier sample.\nTicket: https://example.com/tickets/BAT-142\nSupplier contact: supplier@example.com'}),
+   T('Over-the-air update test','ongoing',10,'Dev',[])]),
+  T('Companion app','ongoing',20,'Dev',[],{},[
+   T('iOS release','ongoing',16),
+   T('Android release','awaiting',18,'',[],{n:'Store review slot not yet confirmed.'})]),
+  T('Packaging design','completed',-10,'Jo')]),
+ T('Legal and compliance','ongoing',14,'Elena',[],{c:'blue',p:'Thermostat',x:40,y:600},[
+  T('UKCA marking','ongoing',10,'Elena',['compliance','critical-path'],{key:'ukca'}),
+  T('Privacy policy update','ongoing',8),
+  T('Warranty terms','awaiting',14,'',[],{key:'warranty'})]),
+ T('Operations','ongoing',40,'Priya',[],{c:'green',p:'Thermostat',x:1040,y:40},[
+  T('Logistics and warehousing','ongoing',28),
+  T('Support readiness','ongoing',35,'Elena',[],{},[
+   T('FAQ articles','ongoing',22),
+   T('Agent training','',35),
+   T('Returns process','blocked',40,'',[],{key:'returns',n:'Needs the warranty terms signed off first.'})]),
+  T('Manufacturing run 1','ongoing',38,'Priya',['critical-path'],{key:'mfg',b:30})]),
+ T('Budget and risks','',null,'Aisha',[],{c:'teal',p:'Thermostat',x:1040,y:600},[
+  T('Launch budget 180k pounds','',null,'',['budget'],{c:'teal'}),
+  T('Component shortage','ongoing',20,'Priya',['risk']),
+  T('Battery issue slips the date','ongoing',7,'Tom',['risk'],{key:'risk'})]),
+ T('Marketing','ongoing',30,'Sam',[],{c:'amber',p:'Thermostat',x:2040,y:40},[
+  T('Campaign concept','completed',-14),
+  T('Launch video','ongoing',9),
+  T('Press kit','ongoing',13,'Jo',['pr']),
+  T('Influencer seeding','',25,'',[],{c:'purple'}),
+  T('Social calendar','ongoing',2),
+  T('Landing page goes live','',26,'Sam',['web'],{key:'landing',b:22})]),
+ T('Sales and channels','ongoing',30,'Marcus',[],{c:'amber',p:'Thermostat',x:2040,y:600},[
+  T('Pricing decision','awaiting',-1,'Aisha',['budget'],{key:'price',b:-20,n:'Needed before the landing page can show a price.\nPricing paper: https://example.com/pricing-paper (draft 3)'}),
+  T('Retail partner agreements','ongoing',15,'Marcus',[],{},[
+   T('Retailer A','completed',-7),
+   T('Retailer B','awaiting',6),
+   T('Retailer C','',null,'',[],{c:'pink',n:'Do they want an exclusive window?'})]),
+  T('Trade show stand','',30,'Sam')])
+ ],
  links:[['bat','qa','blocks'],['ukca','mfg','gate for'],['price','landing','needed for'],['risk','bat','caused by']],
+ zones:[['Build the product','blue',0,0,900,1100],['Make and support','green',1000,0,900,1100],['Go to market','amber',2000,0,900,1100]],
  bookmarks:['root','qa','mfg']}),
 
-complex:()=>({roots:[
- T('Customer Portal Modernisation','ongoing',120,'Elena',[],{c:'blue',p:'Portal',key:'prog',n:'Replace the legacy customer portal. Phased rollout, with hypercare after launch.'},[
-  T('Discovery and design','ongoing',12,'Aisha',[],{c:'blue'},[
+complex:()=>({conn:'squared',roots:[
+ T('Customer Portal Modernisation','ongoing',120,'Elena',[],{c:'blue',p:'Portal',key:'prog',x:0,y:-200,n:'Replace the legacy customer portal. Phased rollout, with hypercare after launch.\nEach workstream is a tree of its own, grouped into Zones. Cross-links are coloured by type: switch Application Mapping Structures off in Settings to see plain labels.'}),
+  T('Discovery and design','ongoing',12,'Aisha',[],{c:'blue',p:'Portal',x:40,y:40},[
    T('User research','completed',-40,'',[],{},[T('Interview 24 customers','completed',-50),T('Analytics review','completed',-45)]),
    T('Service blueprint','completed',-25),
    T('Design system v1','ongoing',6,'Tom',['design'],{},[
@@ -9013,7 +9044,7 @@ complex:()=>({roots:[
     T('Brand sign-off','awaiting',12,'Sam')]),
    T('Prototype usability test','ongoing',0,'Aisha',[],{key:'proto'}),
    T('Content strategy','',null,'',[],{c:'purple'})]),
-  T('Platform and build','ongoing',60,'Marcus',[],{c:'blue'},[
+  T('Platform and build','ongoing',60,'Marcus',[],{c:'blue',p:'Portal',x:40,y:700},[
    T('Architecture decision records','completed',-30),
    T('Core API','ongoing',30,'',['critical-path'],{},[
     T('Auth service','completed',-8),
@@ -9027,17 +9058,17 @@ complex:()=>({roots:[
     T('Mobile responsive pass','',40)]),
    T('CI/CD pipeline','completed',-15),
    T('Performance testing','',60,'',['quick-win'],{key:'perf'})]),
-  T('Integration','ongoing',35,'Sam',[],{c:'blue'},[
+  T('Integration','ongoing',35,'Sam',[],{c:'blue',p:'Portal',x:2040,y:40},[
    T('CRM sync','ongoing',20,'',['vendor'],{},[
     T('Field mapping workshop','completed',-6),
     T('Sandbox access','blocked',-3,'',[],{key:'crmsb'}),
     T('Data quality rules','ongoing',11)]),
    T('Payment provider','awaiting',7,'',['vendor','critical-path'],{key:'pay'},[
     T('Contract amendment','awaiting',7),
-    T('Sandbox credentials','blocked',-1,'',[],{key:'paysb',n:'Requested three weeks ago. Escalated to the account manager.\nVendor portal: https://example.com/vendor-portal\nAccount manager: accounts@example.com'})]),
+    T('Sandbox credentials','blocked',9,'',[],{key:'paysb',n:'Requested three weeks ago. Escalated to the account manager.\nVendor portal: https://example.com/vendor-portal\nAccount manager: accounts@example.com'})]),
    T('Email service','ongoing',28),
    T('Legacy API adaptor','ongoing',35,'',[],{},[T('Contract tests','ongoing',30),T('Retire plan','',50)])]),
-  T('Security and compliance','ongoing',58,'Priya',[],{c:'blue'},[
+  T('Security and compliance','ongoing',58,'Priya',[],{c:'blue',p:'Portal',x:2040,y:700},[
    T('Threat model','completed',-20),
    T('Penetration test','awaiting',55,'',['security','critical-path'],{key:'pentest'},[
     T('Scope agreed','completed',-5),
@@ -9046,7 +9077,7 @@ complex:()=>({roots:[
    T('Data protection impact assessment','ongoing',2,'',['compliance']),
    T('Accessibility statement','',50),
    T('Security review gate','',58,'',['milestone'],{key:'secgate'})]),
-  T('Data migration','ongoing',95,'Jo',[],{c:'blue'},[
+  T('Data migration','ongoing',95,'Jo',[],{c:'blue',p:'Portal',x:3040,y:40},[
    T('Migration strategy','completed',-18),
    T('Data cleansing','ongoing',22,'',[],{},[
     T('Duplicate accounts','ongoing',-4,'',[],{key:'dup'}),
@@ -9056,21 +9087,20 @@ complex:()=>({roots:[
    T('Dry run 2','',70),
    T('Cut-over rehearsal','',95,'',['critical-path'],{key:'rehearsal'}),
    T('Rollback plan','ongoing',30)]),
-  T('Training and change','ongoing',90,'Jo',[],{c:'blue',k:true,key:'train',n:'Collapsed on purpose: the count badge turns red when something hidden inside is overdue.'},[
+  T('Training and change','ongoing',90,'Jo',[],{c:'blue',p:'Portal',x:3040,y:500,k:true,key:'train',n:'Collapsed on purpose: the count badge turns red when something hidden inside is overdue.'},[
    T('Comms plan','ongoing',-2),
    T('Champions network','ongoing',0),
    T('Support scripts','',40),
    T('FAQ and help centre','',50),
    T('Training materials','',60),
    T('Staff briefing sessions','',75)]),
-  T('Launch and hypercare','',135,'Elena',[],{c:'blue'},[
+  T('Launch and hypercare','',135,'Elena',[],{c:'blue',p:'Portal',x:3040,y:700},[
    T('Go / no-go board','',110,'',['milestone'],{key:'gonogo',n:'Criteria pack (click to copy the path):\n\\\\fileserver\\portal\\gonogo-criteria.docx\nSee also www.example.com/gonogo'}),
    T('Phased rollout','',120,'',[],{},[T('Pilot at 5 percent','',112),T('Roll to 25 percent','',116),T('Roll to 100 percent','',120)]),
    T('Hypercare rota','',112,'Priya'),
-   T('Post-launch review','',135)])
- ]),
- T('Risks and issues','ongoing',null,'Elena',[],{c:'teal',p:'Portal',key:'riskroot'},[
-  T('Payment sandbox delayed','blocked',-1,'Sam',['risk','vendor'],{key:'r1',n:'Impact: billing endpoints slip. Mitigation: build against a mock and escalate through the account manager.'}),
+   T('Post-launch review','',135)]),
+ T('Risks and issues','ongoing',null,'Elena',[],{c:'teal',p:'Portal',key:'riskroot',x:1040,y:40},[
+  T('Payment sandbox delayed','blocked',30,'Sam',['risk','vendor'],{key:'r1',n:'Impact: billing endpoints slip. Mitigation: build against a mock and escalate through the account manager.'}),
   T('Pen test slot slips past go-live','awaiting',10,'Priya',['risk','security'],{key:'r2'}),
   T('Legacy data worse than expected','ongoing',5,'Jo',['risk'],{key:'r3'}),
   T('Key developer leaves','ongoing',30,'Marcus',['risk']),
@@ -9079,13 +9109,13 @@ complex:()=>({roots:[
   T('Cut-over clashes with year end','awaiting',25,'Elena',['risk'],{key:'r6'}),
   T('Training not complete before launch','ongoing',45,'Jo',['risk'],{key:'r7'}),
   T('Issue: test environment unstable','blocked',-6,'Tom',['issue'],{key:'i1',n:'Failing nightly. Blocks performance testing.'})]),
- T('Governance and stakeholders','ongoing',null,'Elena',[],{c:'teal',p:'Portal'},[
+ T('Governance and stakeholders','ongoing',null,'Elena',[],{c:'teal',p:'Portal',x:1040,y:1300},[
   T('Steering group','ongoing',8,'Elena',[],{},[
    T('Next steering group','ongoing',8,'',['meeting']),
    T('Decision: payment provider fallback','awaiting',8,'',[],{c:'pink',key:'dec1'}),
    T('Decision: freeze the launch date','awaiting',14,'',[],{c:'pink'})]),
   T('Weekly programme board','ongoing',2,'Priya',['meeting']),
-  T('Stakeholders','',null,'',[],{c:'teal'},[
+  T('Stakeholders','',null,'',[],{c:'teal',k:true},[
    T('Executive sponsor','',null,'',[],{c:'teal'}),T('Customer services','',null,'',[],{c:'teal'}),T('Finance','',null,'',[],{c:'teal'}),T('Legal','',null,'',[],{c:'teal'}),T('IT operations','',null,'',[],{c:'teal'})]),
   T('Reporting','ongoing',2,'Priya',[],{},[
    T('RAG status report','ongoing',2),
@@ -9093,73 +9123,86 @@ complex:()=>({roots:[
   T('Programme charter','',null,'',[],{c:'teal'})])
  ],
  links:[['r1','billing','threatens'],['r1','paysb','caused by'],['billing','paysb','blocked by'],['r2','pentest','threatens'],['pentest','secgate','feeds'],
-  ['secgate','gonogo','gates'],['rehearsal','gonogo','feeds'],['r3','dup','shown by'],['r7','train','threatens'],['dec1','pay','decides'],['login','proto','needs'],['i1','perf','blocks'],['r5','prog','threatens']],
+  ['secgate','gonogo','gates'],['rehearsal','gonogo','feeds'],['r3','dup','shown by'],['r7','train','threatens'],['dec1','pay','decides'],['login','proto','needs'],['i1','perf','blocks']],
+ zones:[['Design and build','blue',0,0,900,1200],['Risks and issues','red',1000,0,900,1200],['Governance','default',1000,1260,900,800],['Integrate and secure','teal',2000,0,900,1200],['Migrate and launch','purple',3000,0,900,1200]],
  bookmarks:['prog','riskroot','gonogo','r1','pay']}),
 
 roadmap:()=>{
- // A calendar-year plan for the Date Axis. Dates are fixed to the current year (so Q1 to Q4 line up with the axis);
- // status follows today's date: finished work is Completed, work in progress is Ongoing, later work has no status yet.
- const now=new Date(),Y=now.getFullYear(),t0=todayMs();
- const off=(m,d)=>Math.round((Date.UTC(Y,m-1,d)-t0)/864e5); // month 13 = January of next year
- const R=(text,sm,sd,dm,dd,o,t,x,k,st)=>{const b=off(sm,sd),d=off(dm,dd);return T(text,d<0?'completed':(st||(b<=0?'ongoing':'')),d,o,t,Object.assign({b},x),k);};
- const M=(text,m,d,o,t,x,st)=>{const dd=off(m,d);return T(text,dd<0?'completed':(st||''),dd,o,t,Object.assign({b:null},x));};
- return {dateMode:true,dateOrigin:Y+'-01-01',roots:[
- T('Company Roadmap '+Y,'ongoing',null,'Priya',[],{c:'blue',p:'Roadmap '+Y,key:'root',b:null,n:'A full-year plan on the Date Axis: months and quarters run along the top and each workstream is a swimlane. Press T for the Timeline to drag bars and re-plan, or switch the Date Axis off in the toolbar to see the same plan as an ordinary map. Orange arrows are dependencies.'},[
-  R('Platform and Infrastructure',1,12,12,11,'Tom',[],{c:'blue'},[
-   R('Cloud migration: phase 1',1,12,3,27,'Tom',['infra'],{key:'mig1'}),
-   R('Data warehouse rebuild',2,2,5,29,'Maya',['data'],{key:'dw'}),
-   R('API v2 beta',4,6,6,19,'Dev',['api'],{key:'api'}),
-   M('Beta launch',6,30,'Aisha',['milestone'],{key:'beta',dep:['api']}),
-   R('Observability stack',7,6,9,11,'Dev',['infra']),
-   R('Cloud migration: phase 2',10,5,12,11,'Tom',['infra','critical-path'],{key:'mig2',dep:['mig1']},[],'critical'),
-   M('Platform freeze',12,4,'Tom',['milestone'],{dep:['mig2']})]),
-  R('Product',1,19,12,18,'Aisha',[],{c:'teal'},[
-   R('Mobile app redesign',1,19,4,30,'Lena',['design']),
-   R('Self-serve onboarding',3,2,6,26,'Lena',['growth']),
-   R('AI assistant pilot',5,4,8,28,'Maya',['ai'],{key:'ai',dep:['dw']}),
-   R('Analytics dashboards v2',7,13,10,23,'Maya',['data'],{key:'dash',dep:['api','dw']}),
-   R('Offline mode',9,14,12,18,'Dev',['mobile'],{n:'Waiting for the sync engine design review before the build can start.'},[],'blocked'),
-   M('General availability',10,30,'Aisha',['milestone'],{key:'ga',dep:['dash','mig2']})]),
-  R('Go-to-market',1,5,12,18,'Sofia',[],{c:'amber'},[
-   R('Brand refresh',1,5,3,13,'Sofia',['brand'],{key:'brand'}),
-   R('Spring campaign',3,23,5,22,'Sofia',['campaign'],{dep:['brand']}),
-   R('Partner programme',4,13,8,14,'Noah',['partners'],{dep:['api'],n:'Legal sign-off on the partner agreement is still outstanding.'},[],'awaiting'),
-   R('Conference season',9,8,11,13,'Sofia',['events']),
-   R('Holiday campaign',11,2,12,18,'Sofia',['campaign'])]),
-  R('People and Operations',1,5,12,11,'Jo',[],{c:'purple'},[
-   R('Hiring plan: first half',1,5,6,30,'Jo',['hiring']),
-   R('Hiring plan: second half',7,6,12,11,'Jo',['hiring']),
-   R('SOC 2 security audit',2,16,5,15,'Ravi',['compliance']),
-   R('Office move',8,3,9,25,'Jo',['facilities']),
-   T('Vendor contract renewal','ongoing',-12,'Ravi',['admin'],{b:-40,n:'Left overdue on purpose, so you can see how overdue items are flagged on the axis.'}),
-   R('Annual planning for next year',10,12,12,4,'Priya',['planning'])]),
-  R('Finance and Governance',3,31,13,11,'Priya',[],{c:'default'},[
-   M('Q1 review',3,31,'Priya',['meeting']),
-   M('Q2 review',6,30,'Priya',['meeting']),
-   M('Q3 review',9,30,'Priya',['meeting']),
-   M('Q4 review and board meeting',12,15,'Priya',['meeting']),
-   M('Next year kick-off',13,11,'Priya',['milestone'])])
- ])],
- links:[['dash','ai','shares data with']],bookmarks:['root','mig2','ga']};
+ // Four quarters from the start of the current one, so there is always work done, under way and still to come.
+ // Status follows today's date. The spine (migration, API, beta, dashboards, GA, launch campaign) runs end to end with
+ // no slack, so What if it slips? shows it as the critical path; the other linked items have float.
+ const now=new Date(),M0=Math.floor(now.getMonth()/3)*3,Y0=now.getFullYear(),t0=todayMs();
+ const off=(m,d)=>Math.round((Date.UTC(Y0,M0+m-1,d)-t0)/864e5); // m = month 1 to 12 of the plan
+ const P=demoPlan(),q=k=>'Q'+(Math.floor(((M0+k)%12)/3)+1)+' '+(Y0+Math.floor((M0+k)/12));
+ const name='Company Roadmap '+q(0)+' to '+q(9);
+ P.bar('mig1','Cloud migration: phase 1',{s:off(1,6),e:off(3,20),o:'Tom',t:['infra']});
+ P.bar('api','API v2',{after:['mig1'],dur:75,o:'Dev',t:['api'],crit:1});
+ P.mark('beta','Beta launch',{after:['api'],o:'Aisha'});
+ P.bar('mob','Mobile app redesign',{s:off(1,13),e:off(4,10),o:'Lena',t:['design']});
+ P.bar('dash','Analytics dashboards v2',{after:['beta'],also:['mob'],dur:95,o:'Maya',t:['data'],crit:1});
+ P.bar('mig2','Cloud migration: phase 2',{after:['api'],gap:28,dur:55,o:'Tom',t:['infra']});
+ P.bar('soc','SOC 2 security audit',{s:off(6,1),e:off(8,14),o:'Ravi',t:['compliance']});
+ P.mark('ga','General availability',{after:['dash'],also:['soc','mig2'],o:'Aisha'});
+ P.bar('brand','Brand refresh',{s:off(1,20),e:off(3,6),o:'Sofia',t:['brand']});
+ P.bar('partner','Partner programme',{after:['brand'],gap:30,dur:80,o:'Noah',t:['partners'],st:'awaiting',n:'Legal sign-off on the partner agreement is still outstanding.'});
+ P.bar('camp','Launch campaign',{after:['ga'],also:['partner'],dur:56,o:'Sofia',t:['campaign'],crit:1});
+ P.bar('hire','Hiring plan',{s:off(1,6),e:off(5,29),o:'Jo',t:['hiring']});
+ P.bar('office','Office move',{s:off(7,6),e:off(8,28),o:'Jo',t:['facilities']});
+ const rev=i=>P.T('Q'+(((M0/3+i)%4)+1)+' review',{d:off(3*(i+1)+1,1)-1,o:'Priya',t:['meeting']});
+ return {dateMode:true,dateOrigin:Y0+'-'+pad2(M0+1)+'-01',linkVis:'all',spread:1.6,
+  baseline:{name:'Plan agreed at kick-off',ago:60,slip:{api:[0,14],beta:14,dash:14,ga:14,camp:14}},roots:[
+ T(name,'ongoing',null,'Priya',[],{c:'blue',p:'Roadmap',key:'root',b:null,n:'Four quarters on the Date Axis, one swimlane per workstream. Orange arrows are dependencies (Link > Depends on).\nTry it: open What if… in the Date Axis tools, click the API v2 bar, then drag the slider and watch the beta, the dashboards, GA and the launch campaign move, with the new finish date and the float on the other items. Nothing changes until you press Apply.\nThe dashed outlines are the baseline "Plan agreed at kick-off": the API took two weeks longer than planned.'},[
+  P.lane('Platform','blue','Tom',[P.T('mig1'),P.T('api'),P.T('mig2')]),
+  P.lane('Product','teal','Aisha',[P.T('mob'),P.T('beta'),P.T('dash'),P.T('ga')]),
+  P.lane('Go-to-market','amber','Sofia',[P.T('brand'),P.T('partner'),P.T('camp')]),
+  P.lane('People and Operations','purple','Jo',[P.T('hire'),P.T('soc'),P.T('office'),
+   T('Vendor contract renewal','ongoing',-12,'Ravi',['admin'],{b:-40,n:'Left overdue on purpose, so you can see how overdue items are flagged on the axis.'})]),
+  P.lane('Governance','default','Priya',[rev(0),rev(1),rev(2),rev(3)])
+ ])]};
 },
-todo:()=>({noStarts:true,roots:[
- T('My To-Do List','',null,'',[],{c:'blue',key:'root',n:'Tick things off by setting the status to Completed. Press A for the Agenda, T for the Timeline, or use Filter > Due to see what needs attention.'},[
-  T('Today','ongoing',0,'',[],{c:'amber',key:'today'},[
+slip:()=>{
+ // A short project built to show What if it slips?: a chain with no slack (the critical path), side work with float,
+ // and a baseline the plan has already drifted from. Dates are relative to today.
+ const P=demoPlan();
+ P.bar('int','Interviews',{s:-58,dur:18,o:'Aisha',t:['research']});
+ P.bar('audit','Content audit',{s:-54,dur:24,o:'Jo',t:['content']});
+ P.bar('wire','Wireframes',{after:['int'],dur:24,o:'Lena',t:['design'],crit:1});
+ P.bar('visual','Visual design',{after:['wire'],dur:28,o:'Lena',t:['design'],crit:1});
+ P.bar('host','Hosting',{s:-14,dur:20,o:'Dev',t:['infra']});
+ P.bar('build','Build the site',{after:['visual'],also:['host'],dur:36,o:'Dev',t:['build'],crit:1});
+ P.bar('cms','Content in the CMS',{after:['audit'],gap:34,dur:26,o:'Jo',t:['content']});
+ P.bar('seo','SEO redirects',{after:['audit'],gap:20,dur:24,o:'Sam',t:['seo']});
+ P.bar('test','User testing',{after:['build'],also:['cms'],dur:26,o:'Aisha',t:['research'],crit:1});
+ P.bar('a11y','Accessibility',{after:['build'],dur:24,o:'Aisha',t:['accessibility']});
+ P.mark('live','Go live',{after:['test'],also:['a11y','seo'],o:'Priya'});
+ P.bar('train','Train editors',{after:['cms'],gap:4,dur:26,o:'Jo',t:['training']});
+ const o0=new Date(todayMs()-62*864e5);
+ return {dateMode:true,dateOrigin:o0.getUTCFullYear()+'-'+pad2(o0.getUTCMonth()+1)+'-01',linkVis:'all',spread:1.35,
+  baseline:{name:'Signed-off plan',ago:35,slip:{wire:[0,4],visual:4,build:4,test:4,live:4,a11y:4}},roots:[
+ T('Website Relaunch','ongoing',null,'Priya',[],{c:'blue',p:'Website',key:'root',b:null,n:'A four-month project on the Date Axis, made to show What if it slips?\nOpen What if… in the Date Axis tools (or View > What if it slips…), click the Visual design bar, then drag the slider: the build, user testing and Go live move with it, and the banner gives the new go-live date. Items with float (content, SEO redirects, hosting) take up the slip until their float runs out. Nothing changes until you press Apply, and one Undo takes it back.\nThe yellow lines are the critical path. The dashed outlines are the baseline: wireframes ran four days late.'},[
+  P.lane('Design','purple','Lena',[P.T('int'),P.T('wire'),P.T('visual')]),
+  P.lane('Build','teal','Dev',[P.T('host'),P.T('build')]),
+  P.lane('Content','amber','Jo',[P.T('audit'),P.T('seo'),P.T('cms'),P.T('train')]),
+  P.lane('Launch','green','Priya',[P.T('test'),P.T('a11y'),P.T('live')])
+ ])]};
+},
+todo:()=>({noStarts:true,conn:'squared',roots:[
+ T('My To-Do List','',null,'',[],{c:'blue',key:'root',x:0,y:-200,n:'Tick things off by setting the status to Completed. Press A for the Agenda, T for the Timeline, or use Filter > Due to see what needs attention.\nThe three Zones sort the lists into now, this week and later: drag a list from one zone to another as things change.'}),
+  T('Today','ongoing',0,'',[],{c:'amber',key:'today',x:40,y:40},[
    T('Reply to Sam about Thursday','ongoing',0,'',['quick-win']),
    T('Book dentist appointment','ongoing',0,'',['call']),
    T('Pay electricity bill','ongoing',0,'',['errand'],{n:'Account page: https://example.com/energy/account\nAccount number is on the last statement.'}),
    T('Send invoice to client','completed',0),
    T('Stand-up notes','completed',0)]),
-  T('This week','ongoing',6,'',[],{c:'blue'},[
+  T('This week','ongoing',6,'',[],{c:'blue',x:1040,y:40},[
    T('Plan Saturday dinner','ongoing',3,'Alex',[],{},[
     T('Choose the menu','completed',-1),
     T('Check dietary needs','awaiting',1,'',['waiting']),
     T('Order from the butcher','ongoing',2,'',['errand'])]),
    T('Renew car insurance','ongoing',4,'',['admin'],{key:'ins',n:'Renewal quote: https://example.com/insurance/quote\nCall them if the price is more than last year.'}),
-   T('Book MOT','',6,'',['call'],{key:'mot',n:'Cannot book until the insurance is renewed.'}),
    T('Return the parcel','ongoing',-1,'',['errand'],{n:'Drop-off point is open until 6pm.'}),
    T('Prepare slides for Friday review','ongoing',4,'',['work'],{b:-1})]),
-  T('Work','ongoing',21,'',[],{c:'blue'},[
+  T('Work','ongoing',21,'',[],{c:'blue',x:1040,y:600},[
    T('Q4 planning document','ongoing',9,'',['work'],{b:-3},[
     T('Draft the outline','completed',-2),
     T('Collect input from the team','awaiting',5,'Jo',['waiting']),
@@ -9170,7 +9213,7 @@ todo:()=>({noStarts:true,roots:[
     T('Data protection','ongoing',7),
     T('Fire safety','',12)]),
    T('Learn the new reporting tool','',21,'',[],{c:'purple',n:'Tutorial videos: www.example.com/reporting-tool'})]),
-  T('Home and family','ongoing',30,'',[],{c:'blue'},[
+  T('Home and family','ongoing',30,'',[],{c:'blue',x:2040,y:40},[
    T('Fix the leaking tap','blocked',-2,'',['home'],{n:'Waiting for the replacement washer to arrive.'}),
    T('Decorate the spare room','ongoing',12,'Alex',['home'],{b:-2},[
     T('Choose a paint colour','awaiting',3,'',[],{c:'pink'}),
@@ -9180,34 +9223,66 @@ todo:()=>({noStarts:true,roots:[
     T('Buy a card','',10,'',['errand']),
     T('Order flowers','',14,'',['quick-win'])]),
    T('Book the summer holiday','',30,'',[],{c:'pink',n:'Dates still to agree with everyone.'})]),
-  T('Errands and shopping','ongoing',3,'',[],{c:'blue'},[
+  T('Errands and shopping','ongoing',3,'',[],{c:'blue',x:40,y:500},[
    T('Groceries','ongoing',1,'',['errand'],{},[
     T('Milk','completed'),T('Eggs','completed'),T('Bread'),T('Coffee'),T('Bin bags')]),
    T('Post office','',2,'',['errand']),
-   T('Pick up the dry cleaning','',3,'',['errand'])]),
-  T('Waiting for','',null,'',[],{c:'teal'},[
+   T('Pick up the dry cleaning','',3,'',['errand']),
+   T('Book MOT','',6,'',['call'],{key:'mot',n:'Cannot book until the insurance is renewed.'})]),
+  T('Waiting for','',null,'',[],{c:'teal',x:2040,y:600},[
    T('Parcel from the online order','awaiting',2,'',['waiting']),
    T('Reply from the landlord','awaiting',5,'',['waiting']),
    T('Quote from the builder','awaiting',-1,'',['waiting'],{n:'Chase on Monday if nothing arrives.'})]),
-  T('Someday / maybe','',null,'',[],{c:'purple'},[
+  T('Someday / maybe','',null,'',[],{c:'purple',x:2040,y:900},[
    T('Learn to bake sourdough'),T('Run a 10k'),T('Reorganise the garage'),T('Take a photography course')])
- ])],
- links:[['ins','mot','before']],bookmarks:['root','today']})
+ ],
+ links:[['mot','ins','waits for']],
+ zones:[['Now','amber',0,0,900,1000],['This week','blue',1000,0,900,1000],['Later','teal',2000,0,900,1000]],
+ bookmarks:['root','today']})
 };
+// Zoned demos: after Tidy, close up the zones from the top with an even gap, shrink each to its contents, and centre the roots outside them
+function demoStackZones(){
+  render();
+  const ord=zones.slice().sort((a,b)=>a.y-b.y||a.x-b.x),x0=Math.min(...ord.map(z=>z.x)),y0=Math.min(...ord.map(z=>z.y)),G=60;
+  ord.forEach(z=>{ // more air between the trees inside a zone, so a link from one to the next has room for its arrow and label
+    const rs=getRoots().filter(r=>inZone(z,nodeCentre(r))).sort((a,b)=>a.y-b.y),sub=r=>{const o=[r];for(let i=0;i<o.length;i++)o.push(...gch(o[i].id));return o;};
+    rs.forEach((r,i)=>{if(i)sub(r).forEach(n=>{n.y+=i*50;});});z.h+=Math.max(0,rs.length-1)*50;});
+  ord.forEach(z=>{z.x0=z.x0===undefined?z.x:z.x0;const b=boundsOf(zoneMovers(z));if(isFinite(b.x2))z.w=Math.round(Math.max(b.x2-z.x+ZONE_PAD,ZONE_MIN_W));});
+  const xs=[...new Set(ord.map(z=>z.x0))].sort((a,b)=>a-b),byCol=xs.map(v=>ord.filter(z=>z.x0===v));
+  let x=x0;
+  byCol.forEach(col=>{col.sort((a,b)=>a.y-b.y);let y=y0;col.forEach(z=>{const dx=x-z.x,dy=y-z.y;zoneMovers(z).forEach(n=>{n.x+=dx;n.y+=dy;});z.x=x;z.y=y;y+=z.h+G;});
+    const w=Math.max(...col.map(z=>z.w));col.forEach(z=>{z.w=w;});x+=w+G;});
+  const out=getRoots().filter(r=>!zones.some(z=>inZone(z,nodeCentre(r))));let ty=y0-30;
+  out.reverse().forEach(r=>{const e=elOf(r.id);ty-=(e?e.offsetHeight:40)+20;r.x=x0;r.y=ty;});
+  zones.forEach(z=>{delete z.x0;});render();autoSave();
+}
+// Date Axis demos: fit the bars and the root's title to the window without the space fitAll keeps for lane names, so the bars are wide enough to read
+function demoFitDated(){
+  const ds=nodes.filter(n=>!isHidden(n)&&(dmInfo(n)||n.parentId===null));if(!ds.length)return;
+  const b=boundsOf(ds),r=viewRect(),W=r.width,H=r.height-52;
+  zoom=Math.min(1.4,(W-200)/(b.x2-b.x1),(H-190)/(b.y2-b.y1));panX=30-b.x1*zoom;panY=52+84-b.y1*zoom;updateTransform();autoSave(); // clear of the Date Axis tools (and the What if banner) at the top, the toolbars at the foot, room for slip chips on the right
+}
 function loadDemo(key){
   const f=DEMOS[key];if(!f)return false;
   if(!confirm('Replace the current map with the demo data?\nYour current map is backed up first (File > Restore backup), and Undo brings it back.'))return false;
-  const ok=applyLoadedData(JSON.stringify(buildDemo(f())),'demo data');
+  const spec=f(),built=buildDemo(spec),selId=built.selId;delete built.selId;
+  const ok=applyLoadedData(JSON.stringify(built),'demo data');
   if(!ok)return false;
   closeAbout();
-  tidyLayout('h','all');
-  if(dateMode){fitAll();}
+  tidyLayout(spec.lay||'h','all');
+  if(zones.length)demoStackZones();
+  if(dateMode&&spec.spread){const y0=Math.min(...nodes.map(n=>n.y));nodes.forEach(n=>{n.y=Math.round(y0+(n.y-y0)*spec.spread);});render();}
+  if(dateMode){fitAll();if(spec.spread)demoFitDated();}
+  else if(zones.length){ // the whole map, clear of the toolbars at the foot
+    const b=boundsOf(nodes.filter(n=>!isHidden(n))),x1=Math.min(b.x1,...zones.map(z=>z.x)),y1=Math.min(b.y1,...zones.map(z=>z.y)),x2=Math.max(b.x2,...zones.map(z=>z.x+z.w)),y2=Math.max(b.y2,...zones.map(z=>z.y+z.h)),r=viewRect();
+    zoom=Math.max(0.3,Math.min(1.2,(r.width-60)/(x2-x1),(r.height-130)/(y2-y1)));panX=(r.width-(x2-x1)*zoom)/2-x1*zoom;panY=24-y1*zoom;updateTransform();autoSave();}
   else if(zoom<0.4){ // tall demo: fitting everything is unreadable, so start readable and centred on the root
     const r0=getRoots()[0],cv=document.getElementById('canvas')||document.body;
     if(r0){zoom=0.5;panX=60-r0.x*zoom;panY=(cv.clientHeight||innerHeight)/2-r0.y*zoom;updateTransform();autoSave();}
   }
   dropUndoStep(); // loading + arranging counts as one step, so one Undo returns the previous map
-  const mark=nodes.find(n=>n.parentId===null);if(mark)selectNode(mark.id);
+  const mark=(selId&&gn(selId))||nodes.find(n=>n.parentId===null);if(mark)selectNode(mark.id);
+  if(dateMode&&spec.spread)demoFitDated(); // selecting can scroll the view; fit the bars again
   return true;
 }
 document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',()=>loadDemo(b.dataset.demo)));
