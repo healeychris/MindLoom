@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.77.1)
+# MINDLOOM FEATURES (v1.77.2)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.77.1
+WHAT'S NEW IN 1.77.2
+
+Contact email: the About screen now shows mindloom.fun@gmail.com as a clickable email link, next to Privacy. The About and Privacy pages at mindloom.fun and the User Guide footer mention it too.
+
+EARLIER IN 1.77.1
 
 Slimmer Date Axis links: dependency and critical-path lines on the Date Axis, including What if it slips?, are thinner with smaller arrowheads in the line's own colour, so the bars stay the focus. The critical path is still thicker and yellow. Exports match.
 

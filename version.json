@@ -1,1 +1,1 @@
-{"version": "1.77.1", "date": "2026-12-14", "notes": "Slimmer Date Axis links: dependency and critical-path lines on the Date Axis (including What if it slips?) are thinner, with smaller arrowheads in the line's own colour, so the bars stay the focus. The critical path stays thicker and yellow. Exports match."}
+{"version": "1.77.2", "date": "2026-12-14", "notes": "Contact email: the About screen now shows mindloom.fun@gmail.com as a clickable email link, next to Privacy. The mindloom.fun About and Privacy pages and the User Guide footer mention it too."}
