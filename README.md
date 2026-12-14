@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.76.0)
+# MINDLOOM FEATURES (v1.77.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.76.0
+WHAT'S NEW IN 1.77.0
+
+Tidy Links for busy maps (Settings > Tidy Links, off by default, saved with each map). Cross-links and dependencies take right-angled routes round the boxes, and links heading the same way share one track instead of each cutting across the map. They stay thin and faint until you select or hover over one of their nodes (or the line itself), and their labels show only then. Where several links arrive at the same point they share one arrowhead with a small number, instead of a pile of arrowheads. Highlight Selection still works on top. The Date Axis is unchanged, and PNG and SVG exports use the same tidy routes with every label shown.
+
+EARLIER IN 1.76.0
 
 Refreshed demo maps (About, click the version number five times). The Product Launch, Customer Portal and To-Do demos are now grouped into Zones, with squared lines so every cross-link's arrow and label is easy to see. Team Away Day opens as a balanced mind map. The Annual Roadmap is roomier: four quarters from the current one, fewer items per lane, dependencies across lanes, a baseline and a critical path. A new Website Relaunch demo is made for What if it slips?: open What if… on the Date Axis, click Visual design and drag the slider to watch the build, testing and go-live move. The guide's example maps are refreshed to match, with a new Website relaunch example.
 

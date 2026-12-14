@@ -328,6 +328,14 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <div class="callout note"><b class="t">Which should I use?</b>Use a <b>dependency</b> when order and timing matter (planning). Use a <b>cross-link</b> for a relationship between things. For application diagrams, turn on <a href="#mapping">Application Mapping Structures</a> to give cross-links types and colours.</div>
   <h3>Connector style</h3>
   <p>Under <b>Settings</b>, <b>Connectors</b> switches between curved lines and squared (right-angled) lines, which suit technical diagrams.</p>
+  <h3>Tidy Links for busy maps</h3>
+  <p>When a map has many cross-links and dependencies, the lines can hide the map. Turn on <b>Settings &rarr; Tidy Links</b> (off by default, saved with the map). Cross-links and dependencies then:</p>
+  <ul>
+    <li>take right-angled routes round the boxes, and links heading the same way share one track instead of each cutting across the map;</li>
+    <li>stay thin and faint until you select or hover over one of their nodes, or hover over the line itself; then they brighten and show their labels;</li>
+    <li>share one arrowhead where several arrive at the same point, with a small number showing how many (a node's <b>Waiting on</b> badge still lists its dependencies).</li>
+  </ul>
+  <p>Highlight Selection still works with it: select a node and only its own links stay. Parent-to-child lines follow the Connectors setting as before. Tidy Links does not change the Date Axis, which has its own <b>Lines</b> button. PNG and SVG exports use the same routes, with every label shown, since a picture cannot be hovered.</p>
 </section>
 
 <section class="sec" id="layouts">
@@ -796,6 +804,8 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <p>Items with no dates are hidden there. Use the button that shows how many are hidden to bring them back, or give them dates.</p>
   <h3>My links look curved when I wanted square lines.</h3>
   <p>Choose <b>Settings &rarr; Connectors</b> and switch to Squared.</p>
+  <h3>There are so many links I cannot read the map.</h3>
+  <p>Turn on <b>Settings &rarr; Tidy Links</b>. Links share tracks and stay faint until you select or hover over a node. See <a href="#links">Tidy Links for busy maps</a>.</p>
   <h3>The map has become slow.</h3>
   <p>Very large maps (several hundred nodes) can slow down. Collapse branches you are not using, use Focus to hide whole root trees, or use <b>Hide Completed</b>.</p>
   <h3>Dates like 03/04/2026 came in the wrong way round.</h3>
@@ -915,7 +925,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.76.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.77.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>

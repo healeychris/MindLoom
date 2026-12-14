@@ -144,6 +144,14 @@
   #canvas { position:absolute; top:0; left:0; width:0; height:0; transform-origin:0 0; }
 
   #connectors { position:absolute; top:0; left:0; width:1px; height:1px; pointer-events:none; overflow:visible; }
+  /* Tidy Links: faint until their node is selected or hovered; labels only then */
+  #connectors .tl { opacity:.55; transition:opacity .12s; }
+  #connectors .tl.on, #connectors .tl.hov, #connectors .tl:hover { opacity:1; }
+  #connectors .tl.on .tl-ln, #connectors .tl.hov .tl-ln, #connectors .tl:hover .tl-ln { stroke-width:2.5; }
+  #connectors .tl-lab { display:none; }
+  #connectors .tl.on .tl-lab, #connectors .tl.hov .tl-lab, #connectors .tl:hover .tl-lab { display:inline; }
+  #connectors .tl-hit { fill:none; stroke:transparent; stroke-width:12; pointer-events:stroke; cursor:help; }
+  body.light-theme #connectors .tl { opacity:.6; }
 
   /* ── Zones: tinted boxes behind the nodes. Only the title bar and the corner take the mouse; the rest lets clicks through ── */
   #zones { position:absolute; top:0; left:0; width:1px; height:1px; pointer-events:none; overflow:visible; }
@@ -2070,6 +2078,7 @@ const COMMANDS=[
   {id:"view.openControlCheck",fn:"openControlCheck",label:"Control and risk gap check&hellip;",tip:"List risks with no control, and controls with no evidence, risk or owner (red = risk, green = control, teal = evidence)"},
   {id:"settings.toggleTheme",fn:"toggleTheme",elId:"theme-toggle",label:"Theme: Dark",tip:"Switch between the dark and light theme"},
   {id:"settings.toggleConnStyle",fn:"toggleConnStyle",elId:"conn-toggle",label:"Connectors: Curved",tip:"Switch the lines between curved and squared (right-angle) routing that goes around nodes"},
+  {id:"settings.toggleTidyLinks",fn:"toggleTidyLinks",elId:"tidylinks-toggle",label:"Tidy Links: Off",tip:"For busy maps: cross-links and dependencies take right-angle routes that share tracks, stay thin and faint, and show their labels only when you select or hover over one of their nodes. Off by default; saved with this map"},
   {id:"settings.toggleSimpleMenus",fn:"toggleSimpleMenus",elId:"simple-toggle",label:"Simple Menus: Off",tip:"Hide the specialist items (saved views, bookmarks, baselines, link types, activity history and so on) so only the everyday ones show. Ctrl+K still finds every command. Off by default; remembered in this browser"},
   {id:"settings.toggleActivity",fn:"toggleActivity",adv:true,elId:"act-toggle",label:"Advanced Activity &amp; Comments: Off",tip:"Keep comments and a history of changes (status, dates, owner) for each item. Off by default; saved with this map"},
   {id:"settings.setAuthorName",fn:"setAuthorName",adv:true,elId:"author-btn",style:"display:none",label:"Your name: not set",tip:"Your name is added to the comments and changes you make, so a shared history shows who did what"},
@@ -2309,6 +2318,7 @@ const MENU_TOOLBAR=`
       <div class="dd-label">Appearance</div>
       {{settings.toggleTheme}}
       {{settings.toggleConnStyle}}
+      {{settings.toggleTidyLinks}}
       {{settings.toggleSimpleMenus}}
       <div class="dd-label">Background</div>
       <div class="bg-row" id="bg-colors"></div>
@@ -2730,6 +2740,7 @@ let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
 let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null,wiYs=null; // What if it slips? preview (277-whatif.js)
 let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
+let tidyLinks=false,tidyHov=null; // Tidy Links (090-connectors.js): bundled right-angle links, quiet until selected or hovered
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
 let lightTheme=false;
@@ -3048,7 +3059,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.76.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.77.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3081,6 +3092,7 @@ const DOC_FIELDS=[
   {k:'hiddenRoots',get:()=>[...hiddenRoots],undo:1,map:1,load:d=>{hiddenRoots=new Set((Array.isArray(d.hiddenRoots)?d.hiddenRoots:[]).filter(Number.isInteger));}},
   {k:'lightTheme',get:()=>lightTheme,load:d=>{if(d.lightTheme!==undefined&&!prefs.themeAuto){lightTheme=!!d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent=themeLabel();}}},
   {k:'connStyle',get:()=>connStyle,load:d=>{if(d.connStyle!==undefined)setConnStyle(d.connStyle,true);}},
+  {k:'tidyLinks',get:()=>tidyLinks||undefined,load:d=>setTidyLinks(d.tidyLinks===true,true)},
   {k:'dateMode',get:()=>dateMode,load:d=>setDateMode(!!d.dateMode,true)},
   {k:'dateOrigin',get:()=>dateOrigin,map:1,load:d=>{dateOrigin=(typeof d.dateOrigin==='string')?d.dateOrigin:'';}},
   {k:'laneBands',get:()=>laneBands,load:d=>setLaneBands(d.laneBands!==false,true)},
@@ -3202,6 +3214,7 @@ function init(){
       hiddenRoots=new Set((Array.isArray(d.hiddenRoots)?d.hiddenRoots:[]).filter(Number.isInteger));
       if(d.snapToGrid!==undefined){snapToGrid=d.snapToGrid;$('#snap-toggle').textContent='Snap to Grid: '+(snapToGrid?'On':'Off');}
       if(d.connStyle!==undefined)setConnStyle(d.connStyle,true);
+      setTidyLinks(d.tidyLinks===true,true);
       if(typeof d.dateOrigin==='string')dateOrigin=d.dateOrigin;
       if(d.laneBands!==undefined)setLaneBands(d.laneBands!==false,true);
       if(d.focusSel!==undefined)setFocusSel(d.focusSel!==false,true);
@@ -4137,10 +4150,13 @@ function dateTidy(scope,quiet){
 let connStyle='curved';
 function setConnStyle(v,quiet){connStyle=(v==='squared')?'squared':'curved';const b=$('#conn-toggle');if(b)b.textContent='Connectors: '+(connStyle==='squared'?'Squared':'Curved');if(!quiet&&typeof drawConnectors==='function')drawConnectors();}
 function toggleConnStyle(){setConnStyle(connStyle==='squared'?'curved':'squared');autoSave();toast('Connectors: '+(connStyle==='squared'?'squared':'curved'));}
+function setTidyLinks(on,quiet){tidyLinks=!!on;const b=$('#tidylinks-toggle');if(b)b.textContent='Tidy Links: '+(tidyLinks?'On':'Off');if(!quiet&&typeof drawConnectors==='function')drawConnectors();}
+function toggleTidyLinks(){setTidyLinks(!tidyLinks);autoSave();toast('Tidy links '+(tidyLinks?'on: links share tracks and stay faint until you select or hover a node'+(dateMode?' (applies when the Date Axis is off)':''):'off'));}
 function nodeRects(){const r=[];for(const n of nodes){if(isHidden(n))continue;const el=elOf(n.id);if(!el)continue;r.push({id:n.id,x:n.x,y:n.y,w:el.offsetWidth,h:el.offsetHeight});}return r;}
 // Right-angle route between two points that leave/enter nodes along sd/td (unit vectors pointing away from the node).
 // Searches a sparse grid built from the edges of nearby nodes, avoiding them, with a penalty for each bend.
-function orthoRoute(S,sd,T,td,rects){
+// sh (Tidy Links): tracks earlier links used; running along one is cheaper, so links heading the same way bundle.
+function orthoRoute(S,sd,T,td,rects,sh){
   const G=16,M=10,BEND=40,DIRS=[[1,0],[-1,0],[0,1],[0,-1]];
   const S2={x:S.x+sd[0]*G,y:S.y+sd[1]*G},T2={x:T.x+td[0]*G,y:T.y+td[1]*G};
   const simple=()=>{const mx=(S.x+T.x)/2;return sd[0]!==0?[S,{x:mx,y:S.y},{x:mx,y:T.y},T]:[S,{x:S.x,y:(S.y+T.y)/2},{x:T.x,y:(S.y+T.y)/2},T];};
@@ -4174,6 +4190,7 @@ function orthoRoute(S,sd,T,td,rects){
       if(inside((x1+x2)/2,(y1+y2)/2))continue;
       const len=Math.abs(x2-x1)+Math.abs(y2-y1);
       let w=len;if(nd>1)w*=1+0.002*Math.abs(x1-midX); // prefer vertical runs near the middle channel
+      if(sh&&onTrack(sh,nd<2,x1,y1,x2,y2))w*=0.55;
       if(nd!==d)w+=BEND;
       const nk=key(ni,nj,nd),nc=c+w;
       if(nc<dist[nk]){dist[nk]=nc;prev[nk]=k;push(nc,nk);}
@@ -4190,8 +4207,11 @@ function orthoRoute(S,sd,T,td,rects){
   for(let i=1;i<pts.length;i++){const a=out[out.length-1],b=pts[i];if(Math.abs(a.x-b.x)<0.01&&Math.abs(a.y-b.y)<0.01)continue;
     if(out.length>1){const o=out[out.length-2];if((Math.abs(o.x-a.x)<0.01&&Math.abs(a.x-b.x)<0.01)||(Math.abs(o.y-a.y)<0.01&&Math.abs(a.y-b.y)<0.01)){out[out.length-1]=b;continue;}}
     out.push(b);}
+  if(sh)addTracks(sh,out);
   return out;
 }
+function onTrack(sh,hz,x1,y1,x2,y2){const L=(hz?sh.h:sh.v).get(Math.round(hz?y1:x1));if(!L)return false;const m=hz?(x1+x2)/2:(y1+y2)/2;for(const r of L)if(m>=r[0]-1&&m<=r[1]+1)return true;return false;}
+function addTracks(sh,pts){for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],hz=Math.abs(a.y-b.y)<0.5;if(!hz&&Math.abs(a.x-b.x)>=0.5)continue;const M=hz?sh.h:sh.v,k=Math.round(hz?a.y:a.x),r=hz?[Math.min(a.x,b.x),Math.max(a.x,b.x)]:[Math.min(a.y,b.y),Math.max(a.y,b.y)];if(!M.has(k))M.set(k,[]);M.get(k).push(r);}}
 // Path commands for a polyline with softly rounded corners
 function polyCmds(pts,R){
   const c=[['M',pts[0].x,pts[0].y]];
@@ -4210,14 +4230,67 @@ function treeWirePts(parent,node,rects){
   const pr=rects.find(r=>r.id===parent.id),cr=rects.find(r=>r.id===node.id);if(!pr||!cr)return null;
   return orthoRoute({x:pr.x+pr.w,y:pr.y+pr.h/2},[1,0],{x:cr.x,y:cr.y+cr.h/2},[-1,0],rects);
 }
-function linkPts(nA,nB,rects){
+function linkPts(nA,nB,rects,sh){
   const a=rects.find(r=>r.id===nA.id),b=rects.find(r=>r.id===nB.id);if(!a||!b)return null;
   let sa,sd,ta,td;const mx=(p,q)=>({x:p,y:q});
   if(b.x>=a.x+a.w+30){sa=mx(a.x+a.w,a.y+a.h/2);sd=[1,0];ta=mx(b.x,b.y+b.h/2);td=[-1,0];}
   else if(b.x+b.w<=a.x-30){sa=mx(a.x,a.y+a.h/2);sd=[-1,0];ta=mx(b.x+b.w,b.y+b.h/2);td=[1,0];}
   else if(b.y>=a.y){sa=mx(a.x+a.w/2,a.y+a.h);sd=[0,1];ta=mx(b.x+b.w/2,b.y);td=[0,-1];}
   else{sa=mx(a.x+a.w/2,a.y);sd=[0,-1];ta=mx(b.x+b.w/2,b.y+b.h);td=[0,1];}
-  return orthoRoute(sa,sd,ta,td,rects);
+  return orthoRoute(sa,sd,ta,td,rects,sh);
+}
+
+// ── Tidy Links: one routing plan for the screen and the exports ──
+function tidyActive(){return tidyLinks&&!dateMode&&!impactMap&&!wiOn;}
+// Every visible dependency and cross-link as a right-angle route. Shorter links are routed first so they lay down
+// the tracks that longer ones then join. Routes ignore the selection, so selecting a node never reshuffles them.
+// Several links arriving at one point share one arrowhead; n counts them, so a small number can stand in for the pile.
+function tidyPlan(rects){
+  const sh={h:new Map(),v:new Map()},items=[],cen=n=>{const r=rects.find(q=>q.id===n.id);return r?{x:r.x+r.w/2,y:r.y+r.h/2}:null;};
+  for(const dn of nodes){if(isHidden(dn))continue;for(const pid of depsOf(dn)){const pn=gn(pid);if(!pn||isHidden(pn))continue;items.push({dep:1,a:pn,b:dn});}}
+  crossLinks.forEach(l=>{const a=gn(l.from),b=gn(l.to);if(!a||!b||isHidden(a)||isHidden(b))return;if(depMap&&mapType==='people'&&raciOf(l))return;items.push({a,b,link:l});});
+  for(const it of items){const p=cen(it.a),q=cen(it.b);it.len=p&&q?Math.abs(p.x-q.x)+Math.abs(p.y-q.y):1e9;}
+  items.sort((p,q)=>p.len-q.len);
+  const out=[];for(const it of items){it.pts=linkPts(it.a,it.b,rects,sh);if(it.pts&&it.pts.length>1)out.push(it);}
+  const ends=new Map();for(const it of out){const e=it.pts[it.pts.length-1],k=Math.round(e.x)+','+Math.round(e.y);it.end=k;ends.set(k,(ends.get(k)||0)+1);}
+  const seen=new Set();for(const it of out){it.n=ends.get(it.end);it.head=!seen.has(it.end);seen.add(it.end);}
+  return out;
+}
+function tidyOn(it){return selectedId!==null&&(it.a.id===selectedId||it.b.id===selectedId);}
+// Hovering a node lights up its links (the lines themselves light up under the pointer through CSS)
+function tidyHover(id){if(tidyHov===id)return;tidyHov=id;svgEl.querySelectorAll('.tl').forEach(g=>{const on=id!==null&&(+g.dataset.a===id||+g.dataset.b===id);g.classList.toggle('hov',on);if(on)svgEl.appendChild(g);});}
+canvas.addEventListener('mouseover',e=>{if(!tidyLinks)return;const el=e.target.closest&&e.target.closest('[data-id]');tidyHover(el?Number(el.dataset.id):null);});
+canvas.addEventListener('mouseleave',()=>{if(tidyHov!==null)tidyHover(null);});
+const SVGNS='http://www.w3.org/2000/svg';
+function svgMk(tag,at,par){const e=document.createElementNS(SVGNS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
+function drawTidy(rects,fx){
+  const plan=tidyPlan(rects),top=[];
+  for(const it of plan){
+    const f=fx(it.a.id,it.b.id);if(f===0)continue;
+    const g=svgMk('g',{class:'tl'+(it.dep?' tl-dep':'')});g.dataset.a=it.a.id;g.dataset.b=it.b.id;if(f<1)g.setAttribute('opacity',f);
+    const d=cmdsToSvg(polyCmds(it.pts,10));let col,dash='';
+    if(it.dep){const done=it.a.status==='completed'||it.b.status==='completed';col=done?'rgba(110,190,140,0.75)':'#ff8a3d';if(done)dash='2 5';}
+    else{const tcol=(depMap&&it.link.type)?typeColor(it.link.type):null;col=tcol||'rgba(255,200,60,0.85)';if(!tcol||(TYPE_STYLE[String(it.link.type||'').toLowerCase()]||[])[1])dash='8 5';}
+    const ln=svgMk('path',{class:'tl-ln',d,stroke:col,'stroke-width':'1.5',fill:'none','stroke-linecap':'round'},g);if(dash)ln.setAttribute('stroke-dasharray',dash);
+    if(it.head)ln.setAttribute('marker-end',arrowFor(col));
+    if(it.link&&it.link.both)ln.setAttribute('marker-start',arrowFor(col));
+    svgMk('circle',{cx:it.pts[0].x,cy:it.pts[0].y,r:2.5,fill:col},g);
+    const hit=svgMk('path',{class:'tl-hit',d},g);
+    svgMk('title',{},hit).textContent=it.dep?it.a.text+' → '+it.b.text+' (must be finished first)':it.a.text+(it.link.both?' ↔ ':' → ')+it.b.text+(linkText(it.link)?' ('+linkText(it.link)+')':'');
+    const lt=it.link&&linkText(it.link);
+    if(lt){const m=polyMid(it.pts),w=lt.length*6+8,lb=svgMk('g',{class:'tl-lab'},g);
+      svgMk('rect',{x:m.x-w/2,y:m.y-16,width:w,height:16,rx:4,fill:'rgba(30,30,30,0.85)'},lb);
+      svgMk('text',{x:m.x,y:m.y-4,'text-anchor':'middle',fill:'rgba(255,220,100,0.95)','font-size':'11','font-family':'system-ui,sans-serif'},lb).textContent=lt;}
+    if(it.n>1&&it.head){const P=it.pts,e=P[P.length-1],q=P[P.length-2],L=Math.hypot(e.x-q.x,e.y-q.y)||1,bx=e.x-(e.x-q.x)/L*20,by=e.y-(e.y-q.y)/L*20,bg=svgMk('g',{class:'tl-n'},null);
+      svgMk('circle',{cx:bx,cy:by,r:7,style:'fill:var(--bg)',stroke:col,'stroke-width':'1.2'},bg);
+      svgMk('text',{x:bx,y:by+3.5,'text-anchor':'middle','font-size':'9.5','font-weight':'600',fill:col,'font-family':'system-ui,sans-serif'},bg).textContent=it.n;
+      top.push(bg);}
+    if(tidyOn(it))g.classList.add('on');
+    if(tidyHov!==null&&(it.a.id===tidyHov||it.b.id===tidyHov))g.classList.add('hov');
+    svgEl.appendChild(g);
+  }
+  svgEl.querySelectorAll('.tl.on,.tl.hov').forEach(g=>svgEl.appendChild(g)); // lit links on top
+  top.forEach(b=>svgEl.appendChild(b));
 }
 
 let connDragFast=false,connRaf=0;
@@ -4288,8 +4361,11 @@ function drawConnectors(){
     });
   }
 
+  const tidy=tidyActive()&&!critView&&(!connDragFast||nodes.length<=250);
+  svgEl.classList.toggle('tidy',tidy);
+  if(tidy)drawTidy(rects||nodeRects(),fx);
   // Dependencies: prerequisite -> dependent. Orange while the prerequisite is open, muted green once it is completed
-  for(const dn of nodes){
+  if(!tidy)for(const dn of nodes){
     if(isHidden(dn))continue;
     for(const pid of depsOf(dn)){
       const pn=gn(pid);if(!pn||isHidden(pn))continue;
@@ -4318,6 +4394,7 @@ function drawConnectors(){
   for(const link of crossLinks){
     const nA=gn(link.from),nB=gn(link.to);
     if(!nA||!nB||isHidden(nA)||isHidden(nB))continue;
+    if(tidy&&!(depMap&&mapType==='people'&&raciOf(link)))continue; // drawn by drawTidy
     if(critView&&(nA.status!=='critical'||nB.status!=='critical'))continue;
     const ie=impEdge(nA.id,nB.id)||(link.both?impEdge(nB.id,nA.id):null);const _fl=impactMap?(ie?1:0.1):(critView?1:fx(nA.id,nB.id));if(_fl===0)continue;
     const _g0=svgEl.childNodes.length;
@@ -7546,8 +7623,23 @@ function exportDraw(ctx,b){
   const sqx=connStyle==='squared',rcs=sqx?nodeRects():null;
   const critX=dateMode&&(critOnly||axSlide);
   for(const node of nodes){if(critX||isHidden(node)||node.parentId===null)continue;const parent=gn(node.parentId);if(!parent||isHidden(parent))continue;const pEl=elOf(parent.id);const cEl=elOf(node.id);if(!pEl||!cEl)continue;const fwv=fwf(node);if(fwv===0)continue;const px=parent.x+pEl.offsetWidth-x1+pad,py=parent.y+pEl.offsetHeight/2-y1+pad;const cx=node.x-x1+pad,cy=node.y+cEl.offsetHeight/2-y1+pad;const c=gc(node.colorId);ctx.globalAlpha=fwv;ctx.beginPath();const tp=sqx?treeWirePts(parent,node,rcs):null;if(tp){tp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(tp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(px,py);const mx=(px+cx)/2;ctx.bezierCurveTo(mx,py,mx,cy,cx,cy);}ctx.strokeStyle=c.wire;ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;}
+  // Tidy Links: the same bundled routes as the screen, faint unless they touch the selected node. Labels always show,
+  // since a picture cannot be hovered, and step down when two would sit on top of each other.
+  const tidyX=!critX&&tidyActive();
+  if(tidyX){const placed=[],labs=[];
+    for(const it of tidyPlan(rcs||nodeRects())){const f=fxf(it.a.id,it.b.id);if(f===0)continue;const on=tidyOn(it),P=it.pts.map(q=>({x:q.x-x1+pad,y:q.y-y1+pad}));
+      let col,dash=[];if(it.dep){const done=it.a.status==='completed'||it.b.status==='completed';col=done?'rgba(110,190,140,0.75)':'#ff8a3d';if(done)dash=[2,5];}
+      else{const tcol=(depMap&&it.link.type)?typeColor(it.link.type):null;col=tcol||pngInk.link;if(!tcol||(TYPE_STYLE[String(it.link.type||'').toLowerCase()]||[])[1])dash=[8,5];}
+      ctx.save();ctx.globalAlpha=f*(on?1:0.6);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=on?2.5:1.5;ctx.lineCap='round';ctx.setLineDash(dash);ctx.beginPath();
+      polyCmds(P,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});ctx.stroke();ctx.setLineDash([]);
+      const n=P.length;if(it.head||on)pngArrowHead(ctx,P[n-2].x,P[n-2].y,P[n-1].x,P[n-1].y,on?10:8);if(it.link&&it.link.both)pngArrowHead(ctx,P[1].x,P[1].y,P[0].x,P[0].y,on?10:8);
+      ctx.restore();
+      const lt=it.link&&linkText(it.link);if(lt){const m=polyMid(P),w=lt.length*6+8;let y=m.y;for(let k=0;k<6&&placed.some(r=>Math.abs(r.x-m.x)<(r.w+w)/2&&Math.abs(r.y-y)<14);k++)y+=14;placed.push({x:m.x,y,w});labs.push([lt,m.x,y,f]);}
+    }
+    ctx.font='11px system-ui,sans-serif';ctx.textAlign='center';labs.forEach(([t,x,y,f])=>{ctx.globalAlpha=f;ctx.fillStyle=pngInk.linkLab;ctx.fillText(t,x,y-4);});ctx.textAlign='start';ctx.globalAlpha=1;
+  }
   // Dependencies: prerequisite -> dependent (orange while open, dotted green once done), as on screen
-  if(!critX)for(const dn of nodes){
+  if(!critX&&!tidyX)for(const dn of nodes){
     if(isHidden(dn))continue;
     for(const pid of depsOf(dn)){
       const pn=gn(pid);if(!pn||isHidden(pn))continue;
@@ -7564,7 +7656,7 @@ function exportDraw(ctx,b){
   }
   // Cross-links
   if(critX)dmExportChain(ctx,x1,y1,pad);
-  for(const lk of (critX?[]:crossLinks)){const nA=gn(lk.from),nB=gn(lk.to);if(!nA||!nB||isHidden(nA)||isHidden(nB))continue;const fxv=fxf(lk.from,lk.to);if(fxv===0)continue;const eA=elOf(nA.id);const eB=elOf(nB.id);if(!eA||!eB)continue;const ax=nA.x+eA.offsetWidth/2-x1+pad,ay=nA.y+eA.offsetHeight/2-y1+pad;const bx=nB.x+eB.offsetWidth/2-x1+pad,by=nB.y+eB.offsetHeight/2-y1+pad;const tcol=(depMap&&lk.type)?typeColor(lk.type):null;ctx.globalAlpha=fxv;ctx.beginPath();ctx.setLineDash(tcol?[]:[10,5]);const dx=bx-ax,dy=by-ay;const cpx=(ax+bx)/2-dy*0.3,cpy=(ay+by)/2+dx*0.3;const lp=sqx?linkPts(nA,nB,rcs):null;if(lp){lp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(lp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(ax,ay);ctx.quadraticCurveTo(cpx,cpy,bx,by);}ctx.strokeStyle=tcol||pngInk.link;ctx.lineWidth=tcol?3:2.5;ctx.stroke();ctx.setLineDash([]);
+  for(const lk of (critX?[]:tidyX?crossLinks.filter(l=>depMap&&mapType==='people'&&raciOf(l)):crossLinks)){const nA=gn(lk.from),nB=gn(lk.to);if(!nA||!nB||isHidden(nA)||isHidden(nB))continue;const fxv=fxf(lk.from,lk.to);if(fxv===0)continue;const eA=elOf(nA.id);const eB=elOf(nB.id);if(!eA||!eB)continue;const ax=nA.x+eA.offsetWidth/2-x1+pad,ay=nA.y+eA.offsetHeight/2-y1+pad;const bx=nB.x+eB.offsetWidth/2-x1+pad,by=nB.y+eB.offsetHeight/2-y1+pad;const tcol=(depMap&&lk.type)?typeColor(lk.type):null;ctx.globalAlpha=fxv;ctx.beginPath();ctx.setLineDash(tcol?[]:[10,5]);const dx=bx-ax,dy=by-ay;const cpx=(ax+bx)/2-dy*0.3,cpy=(ay+by)/2+dx*0.3;const lp=sqx?linkPts(nA,nB,rcs):null;if(lp){lp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(lp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(ax,ay);ctx.quadraticCurveTo(cpx,cpy,bx,by);}ctx.strokeStyle=tcol||pngInk.link;ctx.lineWidth=tcol?3:2.5;ctx.stroke();ctx.setLineDash([]);
     if(lk.label){let tx=(ax+2*cpx+bx)/4,ty=(ay+2*cpy+by)/4;if(lp){const m=polyMid(lp);tx=m.x;ty=m.y;}ctx.font='11px system-ui,sans-serif';ctx.fillStyle=pngInk.linkLab;ctx.textAlign='center';ctx.fillText(lk.label,tx,ty-4);ctx.textAlign='start';}ctx.globalAlpha=1;}
   // Nodes
   for(const node of nodes){if(isHidden(node)||(slideX&&slideHides(node)))continue;const el=elOf(node.id);if(!el)continue;if(dateMode){ctx.globalAlpha=(slideX&&node.status!=='critical')?0.5:1;const done=dmExportNode(ctx,node,el,x1,y1,pad);ctx.globalAlpha=1;if(done)continue;}ctx.globalAlpha=doneFaded(node)?0.45:1;const c=gc(node.colorId);const x=node.x-x1+pad,y=node.y-y1+pad;const w=el.offsetWidth,h=el.offsetHeight;const crit=node.status==='critical';ctx.fillStyle=c.bg;ctx.strokeStyle=crit?'#f5c518':c.border;ctx.lineWidth=crit?3:(isRoot(node)?3:2);if(crit){ctx.shadowColor='rgba(245,197,24,0.8)';ctx.shadowBlur=18;}ctx.beginPath();shapePath(ctx,x,y,w,h,dateMode?'':node.shape);ctx.fill();ctx.stroke();shapeCap(ctx,x,y,w,dateMode?'':node.shape);ctx.shadowColor='transparent';ctx.shadowBlur=0;const _lab=el.querySelector('.label'),_bw=isRoot(node)?3:2;ctx.fillStyle='#d4d8e0';ctx.font=(gdepth(node)===0?'600 16':'14')+'px system-ui,sans-serif';ctx.textBaseline='middle';ctx.textAlign='start';ctx.fillText(node.text,x+_bw+(_lab?_lab.offsetLeft:12),y+_bw+(_lab?_lab.offsetTop+_lab.offsetHeight/2:(h-2*_bw)/2),w-28);pngChips(ctx,el,x,y,_bw);if(node.status==='critical'){ctx.fillStyle='#f5c518';ctx.beginPath();ctx.moveTo(x+w-2,y-18);ctx.lineTo(x+w+14,y+8);ctx.lineTo(x+w-18,y+8);ctx.closePath();ctx.fill();}else if(node.status==='blocked'){ctx.fillStyle='#bf3a3a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u26A0',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='completed'){ctx.fillStyle='#3a9f55';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u2713',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='awaiting'){ctx.fillStyle='#bf8f2a';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u23F3',x+w-4,y+1);ctx.textAlign='start';}else if(node.status==='ongoing'){ctx.fillStyle='#3a7abf';ctx.beginPath();ctx.arc(x+w-4,y-2,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='10px system-ui';ctx.textAlign='center';ctx.fillText('\u25B6',x+w-4,y+1);ctx.textAlign='start';}}
@@ -7691,7 +7783,7 @@ function mmGoto(e){
 
 // ── Pan & Zoom ──
 function updateTransform(){canvas.style.transform='translate('+panX+'px,'+panY+'px) scale('+zoom+')';canvas.classList.toggle('dm-full',zoom>=1.15);if(dateMode){drawDateAxis();dmShiftLabels();}}
-function onWrapDown(e){if(e.target===wrap||e.target===canvas||e.target===svgEl||(e.target.closest&&e.target.closest('#date-axis'))){if(linkMode){cancelLinkMode();return;}isPanning=true;panStartX=e.clientX-panX;panStartY=e.clientY-panY;wrap.classList.add('grabbing');selectNode(null);hideCtx();if(multiSelected.size)clearMultiSelect();if(!detailPinned)hideDetail();}}
+function onWrapDown(e){if(e.target===wrap||e.target===canvas||e.target===svgEl||(e.target.closest&&e.target.closest('#connectors'))||(e.target.closest&&e.target.closest('#date-axis'))){if(linkMode){cancelLinkMode();return;}isPanning=true;panStartX=e.clientX-panX;panStartY=e.clientY-panY;wrap.classList.add('grabbing');selectNode(null);hideCtx();if(multiSelected.size)clearMultiSelect();if(!detailPinned)hideDetail();}}
 wrap.addEventListener('mousedown',onWrapDown);
 function onPointerMove(e){
   if(isPanning){panX=e.clientX-panStartX;panY=e.clientY-panStartY;updateTransform();}
