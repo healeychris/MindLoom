@@ -1,1 +1,1 @@
-{"version": "1.77.2", "date": "2026-12-14", "notes": "Contact email: the About screen now shows mindloom.fun@gmail.com as a clickable email link, next to Privacy. The mindloom.fun About and Privacy pages and the User Guide footer mention it too."}
+{"version": "1.78.0", "date": "2026-12-16", "notes": "Search by tag value: tags with numbers, such as Value:\u00a3200k, can be compared in Search. Type Value >= 200k, Value < 50k or Value: 100k-500k to show the matching nodes, largest first, with a count and total. Currency symbols, commas and k, m and bn are understood."}

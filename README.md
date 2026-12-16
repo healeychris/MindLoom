@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.77.2)
+# MINDLOOM FEATURES (v1.78.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,10 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.77.2
+WHAT'S NEW IN 1.78.0
+- Search by tag value. If your tags carry numbers, such as Value:£200k, Risk:4 or Wave 3, Search (/) can compare them: type Value >= 200k to show every node whose Value is 200k or more, largest first, with a count and total. Also Value < 50k, Value = 250k and ranges such as Value: 100k-500k. Currency symbols, commas and k, m and bn are understood. Other nodes are dimmed.
+
+EARLIER IN 1.77.2
 
 Contact email: the About screen now shows mindloom.fun@gmail.com as a clickable email link, next to Privacy. The About and Privacy pages at mindloom.fun and the User Guide footer mention it too.
 
