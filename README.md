@@ -16,7 +16,7 @@ MindLoom is free to use, at work or at home, under the PolyForm Internal Use Lic
 
 
 WHAT'S NEW IN 1.78.0
-- Search by tag value. If your tags carry numbers, such as Value:£200k, Risk:4 or Wave 3, Search (/) can compare them: type Value >= 200k to show every node whose Value is 200k or more, largest first, with a count and total. Also Value < 50k, Value = 250k and ranges such as Value: 100k-500k. Currency symbols, commas and k, m and bn are understood. Other nodes are dimmed.
+Search by tag value. If your tags carry numbers, such as Value:£200k, Risk:4 or Wave 3, Search (/) can compare them: type Value >= 200k to show every node whose Value is 200k or more, largest first, with a count and total. Also Value < 50k, Value = 250k and ranges such as Value: 100k-500k. Currency symbols, commas and k, m and bn are understood. Other nodes are dimmed.
 
 EARLIER IN 1.77.2
 
