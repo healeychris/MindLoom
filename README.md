@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.78.0)
+# MINDLOOM FEATURES (v1.81.1)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,19 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.78.0
+WHAT'S NEW IN 1.81.1
+Flow by branch, a new Tidy layout for maps with many dependencies or cross-links. Each branch keeps its own rows, columns run left to right so whatever leads to a node sits to its left, and links go round the nodes instead of behind them. Use it on the whole map, a selected branch or a zone: Design tab > By branch, or right-click a node > Tidy branch. Tidy also keeps nodes in their own zone when a neighbouring zone grows. This release includes the ribbon and Date Axis changes below, which are new to the public version.
+
+EARLIER IN 1.80.1
+
+Date Axis and views. Agenda, Timeline, Board and Date Axis have their own buttons in the top row, on every tab. Date Axis tools open with the Date Axis button and stay open until you close it, even when the ribbon shows tabs only. Lines has a new Connections choice that shows every cross-link, Depends on and Needed by at once.
+
+EARLIER IN 1.79.0
+
+Ribbon menus, now the default. Commands sit on tabs across the top (Home, Insert, Design, View, Plan, Share, Settings and Help), with a full File page for opening, saving and exporting. Show the full ribbon, a single line, or tabs only. Prefer the old menus? Settings > Menus switches back to the classic menu bar. Phones keep the classic bar.
+
+EARLIER IN 1.78.0
+
 Search by tag value. If your tags carry numbers, such as Value:£200k, Risk:4 or Wave 3, Search (/) can compare them: type Value >= 200k to show every node whose Value is 200k or more, largest first, with a count and total. Also Value < 50k, Value = 250k and ranges such as Value: 100k-500k. Currency symbols, commas and k, m and bn are understood. Other nodes are dimmed.
 
 EARLIER IN 1.77.2

@@ -78,7 +78,7 @@
   /* Dropdown menus */
   .dropdown { position:relative; }
   .dropdown-menu {
-    position:fixed; top:48px; left:0; margin-top:0;
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); left:0; margin-top:0;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:4px; min-width:200px; max-width:calc(100vw - 16px); box-shadow:0 8px 28px rgba(0,0,0,0.45);
     display:none; z-index:110;
@@ -108,7 +108,7 @@
 
   /* ── Search ── */
   #search-box {
-    position:fixed; top:52px; right:12px; z-index:130;
+    position:fixed; top:calc(var(--bar-h,44px) + 8px); right:12px; z-index:130;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:8px; width:260px; display:none; box-shadow:0 8px 24px rgba(0,0,0,0.4);
   }
@@ -128,7 +128,7 @@
 
   /* ── Canvas ── */
   #canvas-wrap {
-    position:fixed; top:44px; left:0; right:0; bottom:0;
+    position:fixed; top:var(--bar-h,44px); left:0; right:0; bottom:0;
     overflow:hidden; cursor:grab;
   }
   #canvas-wrap.grabbing { cursor:grabbing; }
@@ -155,6 +155,11 @@
   #connectors .tl.on .tl-lab, #connectors .tl.hov .tl-lab, #connectors .tl:hover .tl-lab { display:inline; }
   #connectors .tl-hit { fill:none; stroke:transparent; stroke-width:12; pointer-events:stroke; cursor:help; }
   body.light-theme #connectors .tl { opacity:.6; }
+  /* Flow by branch without Tidy Links: links at full strength with their labels; pointing at a node or link quietens the rest */
+  #connectors.flow .tl { opacity:1; }
+  #connectors.flow .tl-ln { stroke-width:2; }
+  #connectors.flow .tl-lab { display:inline; }
+  #connectors.flow:has(.tl.hov) .tl:not(.hov), #connectors.flow:has(.tl.on) .tl:not(.on):not(.hov) { opacity:.2; }
 
   /* ── Zones: tinted boxes behind the nodes. Only the title bar and the corner take the mouse; the rest lets clicks through ── */
   #zones { position:absolute; top:0; left:0; width:1px; height:1px; pointer-events:none; overflow:visible; }
@@ -205,7 +210,7 @@
   .dm-ghostln { position:absolute; height:0; border-top:1.5px dashed var(--text-muted); opacity:0.85; }
   .dm-slip { position:absolute; font-size:11px; font-weight:700; line-height:16px; padding:0 6px; border-radius:8px; color:#fff; white-space:nowrap; }
   .dm-slip.late { background:#c0392b; } .dm-slip.early { background:#2e8b57; } .dm-slip.chg { background:#6b7280; }
-  #bl-panel { position:fixed; top:90px; right:12px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:310px; max-height:70vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
+  #bl-panel { position:fixed; top:calc(var(--bar-h,44px) + 46px); right:12px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:310px; max-height:70vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
   #bl-panel.visible { display:block; }
   #bl-panel .vw-row .vw-go { white-space:normal; }
   #bl-sum { color:var(--text); font-size:12px; margin-top:10px; line-height:1.45; padding-top:8px; border-top:1px solid var(--border); }
@@ -373,7 +378,7 @@
 
   /* ── Filter bar ── */
   #filter-bar {
-    position:fixed; top:44px; left:0; right:0; height:36px;
+    position:fixed; top:var(--bar-h,44px); left:0; right:0; height:36px;
     background:var(--surface); border-bottom:1px solid var(--border);
     display:none; align-items:center; padding:0 12px; gap:8px; z-index:99;
     font-size:12px;
@@ -530,11 +535,11 @@
   #minimap .mm-vp { position:absolute; border:1px solid var(--accent); background:rgba(107,158,255,0.06); pointer-events:none; }
 
   /* ── Stats ── */
-  #stats { position:fixed; top:48px; left:10px; font-size:10px; color:var(--text-muted); z-index:105; display:flex; gap:10px; }
+  #stats { position:fixed; top:calc(var(--bar-h,44px) + 4px); left:10px; font-size:10px; color:var(--text-muted); z-index:105; display:flex; gap:10px; }
 
   /* ── Link banner ── */
   #link-banner {
-    position:fixed; top:48px; left:50%; transform:translateX(-50%);
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); left:50%; transform:translateX(-50%);
     background:rgba(255,200,60,0.12); border:1px solid rgba(255,200,60,0.35);
     color:rgb(255,210,100); font-size:12px; padding:5px 14px; border-radius:6px;
     z-index:130; display:none;
@@ -543,7 +548,7 @@
 
   /* ── Focus panel ── */
   #focus-panel {
-    position:fixed; top:48px; right:16px; z-index:130;
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); right:16px; z-index:130;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:12px; width:240px; max-height:400px; overflow-y:auto;
     box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none;
@@ -648,7 +653,7 @@
   #act-panel .dp-log-add { display:flex; gap:6px; align-items:flex-start; margin:4px 0 8px; }
   #act-in { flex:1; box-sizing:border-box; min-height:42px; resize:vertical; background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:6px 8px; font-family:var(--font); font-size:12.5px; line-height:1.4; outline:none; }
   #act-in:focus { border-color:var(--accent); }
-  #act-panel { position:fixed; top:90px; right:12px; z-index:135; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:330px; max-width:calc(100vw - 24px); max-height:75vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
+  #act-panel { position:fixed; top:calc(var(--bar-h,44px) + 46px); right:12px; z-index:135; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:330px; max-width:calc(100vw - 24px); max-height:75vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
   #act-panel.visible { display:block; }
   #act-panel .act-hd { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
   #act-panel .act-hd b { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:13px; }
@@ -744,7 +749,7 @@
   .ck-row .ck-del:hover { opacity:1; color:#e05252; }
   .ck-bar { height:4px; border-radius:2px; background:rgba(128,128,128,0.25); overflow:hidden; margin:2px 0 6px; } .ck-bar > i { display:block; height:100%; background:#3fb36b; }
   #dp-ck-add { width:100%; box-sizing:border-box; }
-  #agenda-panel { position:fixed; top:48px; right:16px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 14px 10px; width:380px; max-width:calc(100vw - 32px); max-height:82vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
+  #agenda-panel { position:fixed; top:calc(var(--bar-h,44px) + 4px); right:16px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 14px 10px; width:380px; max-width:calc(100vw - 32px); max-height:82vh; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
   #agenda-panel.visible { display:block; }
   .md-date { font-size:11px; color:var(--text-muted); margin:-4px 0 6px; }
   .md-bar { display:flex; gap:8px; align-items:center; margin-bottom:8px; font-size:11px; color:var(--text-muted); }
@@ -790,7 +795,7 @@
   #about-box .about-ver { cursor:default; user-select:none; }
 
   /* ── Timeline, links in notes ── */
-  #timeline-overlay { position:fixed; top:48px; left:16px; right:16px; bottom:16px; z-index:140; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.55); display:none; flex-direction:column; }
+  #timeline-overlay { position:fixed; top:calc(var(--bar-h,44px) + 4px); left:16px; right:16px; bottom:16px; z-index:140; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.55); display:none; flex-direction:column; }
   #timeline-overlay.visible { display:flex; }
   .tl-head-bar { display:flex; align-items:center; gap:10px; padding:10px 14px; border-bottom:1px solid var(--border); flex-wrap:wrap; }
   .tl-head-bar .stats-title { margin:0; }
@@ -824,7 +829,7 @@
   .tl-h.l { left:-1px; } .tl-h.r { right:-1px; }
   .tl-h:hover { background:rgba(255,255,255,0.28); }
   .tl-ms { cursor:grab; }
-  #board-overlay, #report-overlay { position:fixed; top:48px; left:16px; right:16px; bottom:16px; z-index:140; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.55); display:none; flex-direction:column; }
+  #board-overlay, #report-overlay { position:fixed; top:calc(var(--bar-h,44px) + 4px); left:16px; right:16px; bottom:16px; z-index:140; background:var(--surface); border:1px solid var(--border); border-radius:10px; box-shadow:0 12px 40px rgba(0,0,0,0.55); display:none; flex-direction:column; }
   #board-overlay.visible, #report-overlay.visible { display:flex; }
   #report-overlay { left:50%; right:auto; width:min(960px,calc(100vw - 32px)); transform:translateX(-50%); }
   #report-overlay .tl-head-bar { flex-wrap:wrap; row-gap:6px; }
@@ -941,20 +946,20 @@
 
   /* ── Bookmarks panel ── */
   #bookmarks-panel {
-    position:fixed; top:48px; left:16px; z-index:130;
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); left:16px; z-index:130;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:12px; width:240px; max-height:400px; overflow-y:auto;
     box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none;
   }
   #bookmarks-panel.visible { display:block; }
   #views-panel {
-    position:fixed; top:48px; left:16px; z-index:130;
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); left:16px; z-index:130;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:12px; width:280px; max-height:420px; overflow-y:auto;
     box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none;
   }
   #views-panel.visible { display:block; }
-  #xp-panel { position:fixed; top:48px; left:16px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:300px; max-height:440px; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
+  #xp-panel { position:fixed; top:calc(var(--bar-h,44px) + 4px); left:16px; z-index:130; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px; width:300px; max-height:440px; overflow-y:auto; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; }
   #xp-panel.visible { display:block; }
   #xp-panel select { background:var(--bg); color:var(--text); border:1px solid var(--border); border-radius:6px; padding:5px 6px; font-size:12px; }
   .vw-new { display:flex; gap:6px; margin-bottom:8px; }
@@ -983,11 +988,11 @@
   .imp-badge { position:absolute; top:-9px; right:-8px; font-size:10px; font-weight:700; line-height:1; border-radius:9px; padding:2px 6px; color:#0f1117; background:#ff8a3d; pointer-events:none; }
   .node.imp-far .imp-badge { background:#e8cf7a; }
   .node.imp-dn .imp-badge { background:#3ec9c0; }
-  #impact-bar { position:fixed; top:70px; left:12px; z-index:140; display:none; background:var(--surface); border:1px solid #6ea8ff; border-radius:8px; padding:6px 10px; font-size:12px; box-shadow:0 6px 20px rgba(0,0,0,0.4); align-items:center; gap:10px; max-width:calc(100vw - 380px); }
+  #impact-bar { position:fixed; top:calc(var(--bar-h,44px) + 26px); left:12px; z-index:140; display:none; background:var(--surface); border:1px solid #6ea8ff; border-radius:8px; padding:6px 10px; font-size:12px; box-shadow:0 6px 20px rgba(0,0,0,0.4); align-items:center; gap:10px; max-width:calc(100vw - 380px); }
   #impact-bar.visible { display:flex; }
   #impact-bar b { color:var(--accent); }
   #impact-bar button { background:none; border:1px solid var(--border); color:var(--text); border-radius:5px; font-family:var(--font); font-size:11px; padding:2px 8px; cursor:pointer; }
-  #impact-panel { position:fixed; top:54px; right:12px; z-index:140; width:310px; max-width:calc(100vw - 24px); max-height:calc(100vh - 80px); overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; font-size:12px; }
+  #impact-panel { position:fixed; top:calc(var(--bar-h,44px) + 10px); right:12px; z-index:140; width:310px; max-width:calc(100vw - 24px); max-height:calc(100vh - 80px); overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 14px; box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none; font-size:12px; }
   #impact-panel.visible { display:block; }
   #impact-panel h3 { font-size:14px; color:var(--accent); margin:0; word-break:break-word; }
   #impact-panel .ip-sub { color:var(--text-muted); margin:2px 0 10px; }
@@ -1008,7 +1013,7 @@
   #impact-panel .ip-warn { background:rgba(255,107,87,0.1); border:1px solid rgba(255,107,87,0.4); border-radius:6px; padding:5px 8px; margin-bottom:5px; line-height:1.4; }
   #impact-panel .ip-ok { color:var(--text-muted); }
   #impact-panel .ip-link { background:none; border:none; color:var(--accent); cursor:pointer; font-family:var(--font); font-size:11.5px; padding:0; text-decoration:underline; }
-  #ws-panel { position:fixed; right:12px; top:56px; bottom:12px; width:220px; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; z-index:300; display:none; flex-direction:column; font-size:12px; box-shadow:0 8px 28px rgba(0,0,0,0.4); }
+  #ws-panel { position:fixed; right:12px; top:calc(var(--bar-h,44px) + 12px); bottom:12px; width:220px; overflow-y:auto; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; z-index:300; display:none; flex-direction:column; font-size:12px; box-shadow:0 8px 28px rgba(0,0,0,0.4); }
   #ws-panel.visible { display:flex; } #ws-panel .dc-close { position:absolute; top:8px; right:10px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:16px; }
   #ws-panel hr { border:none; border-top:1px solid var(--border); margin:14px 0 2px; width:100%; }
   #ws-panel .ws-lbl { margin:8px 0 6px; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-muted); } #ws-panel .ws-time { font-size:30px; font-weight:600; font-variant-numeric:tabular-nums; margin:2px 0 4px; } #ws-panel .ws-sub { color:var(--text-muted); line-height:1.6; } #ws-panel .ws-sub a { color:var(--accent); }
@@ -1064,7 +1069,7 @@
   body.mt-mind #tb-views, body.mt-work #tb-views, body.mt-apps #tb-views, body.mt-people #tb-timeline, body.mt-people #date-btn, body.mt-people #tb-board, body.mt-people #tb-report { display:none !important; }
   .tb-btn.tb-type { border:1px solid var(--border); border-radius:12px; padding:3px 10px; font-size:11.5px; color:var(--accent); }
   .dd-item.on { color:var(--accent); }
-  #cv-panel { position:fixed; right:16px; top:56px; bottom:16px; width:408px; max-width:calc(100vw - 32px); z-index:480; display:none; flex-direction:column; box-sizing:border-box; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6); padding:18px; font-size:13px; }
+  #cv-panel { position:fixed; right:16px; top:calc(var(--bar-h,44px) + 12px); bottom:16px; width:408px; max-width:calc(100vw - 32px); z-index:480; display:none; flex-direction:column; box-sizing:border-box; background:var(--surface); border:1px solid var(--border); border-radius:12px; box-shadow:0 20px 60px rgba(0,0,0,0.6); padding:18px; font-size:13px; }
   #cv-panel.visible { display:flex; }
   #cv-panel .cv-title { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; } #cv-panel .cv-title b { font-size:15px; font-weight:600; color:var(--text); }
   #cv-panel .cv-x { background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:20px; line-height:1; }
@@ -1099,12 +1104,12 @@
     #tp-box .lt-actions .r, .tp-left { flex-wrap:wrap; gap:8px 12px; }
   }
   .tp-chk { display:flex; align-items:center; gap:6px; color:var(--text-muted); cursor:pointer; }
-  #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #sh-overlay, #rc-overlay, #wl-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:520; display:none; align-items:center; justify-content:center; }
-  #lt-overlay.visible, #dc-overlay.visible, #mg-overlay.visible, #tp-overlay.visible, #sh-overlay.visible, #rc-overlay.visible, #wl-overlay.visible { display:flex; }
-  #lt-box, #dc-box, #mg-box, #tp-box, #sh-box, #rc-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; width:480px; max-width:94vw; max-height:90vh; overflow-y:auto; box-shadow:0 16px 48px rgba(0,0,0,0.5); position:relative; font-size:12px; }
-  #lt-box h2, #dc-box h2, #mg-box h2, #tp-box h2, #sh-box h2, #rc-box h2 { font-size:15px; font-weight:600; color:var(--accent); margin-bottom:2px; }
-  #lt-box .lt-sub, #dc-box .dc-sub, #mg-box .dc-sub, #tp-box .dc-sub, #sh-box .dc-sub, #rc-box .dc-sub { color:var(--text-muted); margin-bottom:10px; line-height:1.5; word-break:break-word; }
-  #lt-box .lt-close, #dc-box .dc-close, #mg-box .dc-close, #tp-box .dc-close, #sh-box .dc-close, #rc-box .dc-close, #wl-box .dc-close { position:absolute; top:10px; right:14px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px; }
+  #lt-overlay, #dc-overlay, #mg-overlay, #tp-overlay, #sh-overlay, #rc-overlay, #wl-overlay, #tm-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.55); z-index:520; display:none; align-items:center; justify-content:center; }
+  #lt-overlay.visible, #dc-overlay.visible, #mg-overlay.visible, #tp-overlay.visible, #sh-overlay.visible, #rc-overlay.visible, #wl-overlay.visible, #tm-overlay.visible { display:flex; }
+  #lt-box, #dc-box, #mg-box, #tp-box, #sh-box, #rc-box, #tm-box { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 20px; width:480px; max-width:94vw; max-height:90vh; overflow-y:auto; box-shadow:0 16px 48px rgba(0,0,0,0.5); position:relative; font-size:12px; }
+  #lt-box h2, #dc-box h2, #mg-box h2, #tp-box h2, #sh-box h2, #rc-box h2, #tm-box h2 { font-size:15px; font-weight:600; color:var(--accent); margin-bottom:2px; }
+  #lt-box .lt-sub, #dc-box .dc-sub, #mg-box .dc-sub, #tp-box .dc-sub, #sh-box .dc-sub, #rc-box .dc-sub, #tm-box .dc-sub { color:var(--text-muted); margin-bottom:10px; line-height:1.5; word-break:break-word; }
+  #lt-box .lt-close, #dc-box .dc-close, #mg-box .dc-close, #tp-box .dc-close, #sh-box .dc-close, #rc-box .dc-close, #wl-box .dc-close, #tm-box .dc-close { position:absolute; top:10px; right:14px; background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:18px; }
   #lt-types { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
   #lt-types button { background:var(--bg); border:1px solid var(--border); color:var(--text); font-family:var(--font); font-size:12px; border-radius:14px; padding:3px 10px; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
   #lt-types button i { width:9px; height:9px; border-radius:50%; display:inline-block; }
@@ -1227,7 +1232,7 @@
 
   /* ── Stats dashboard ── */
   #stats-panel {
-    position:fixed; top:48px; right:16px; z-index:130;
+    position:fixed; top:calc(var(--bar-h,44px) + 4px); right:16px; z-index:130;
     background:var(--surface); border:1px solid var(--border); border-radius:8px;
     padding:16px; width:300px; max-height:80vh; overflow-y:auto;
     box-shadow:0 8px 28px rgba(0,0,0,0.45); display:none;
@@ -1356,7 +1361,7 @@
   #rc-overlay #rc-box { width:760px; } #rc-box .rc-wrap { overflow-x:auto; } #rc-box table.rc { border-collapse:collapse; width:100%; } #rc-box .rc th, #rc-box .rc td { border:1px solid var(--border); padding:6px 8px; text-align:center; } #rc-box .rc th { font-weight:500; cursor:pointer; } #rc-box .rc th:first-child { text-align:left; } #rc-box .rc-c { cursor:pointer; } #rc-box .rc-c:hover { background:var(--bg); }
   #rc-box .dc-ok { color:var(--text-muted); margin-top:10px; }
   /* RACI view: people are pills with initials, links carry a letter badge, a key and a warning card sit at the right */
-  #rc-panel { position:fixed; right:16px; top:56px; width:250px; z-index:470; display:none; flex-direction:column; gap:10px; font-size:12px; }
+  #rc-panel { position:fixed; right:16px; top:calc(var(--bar-h,44px) + 12px); width:250px; z-index:470; display:none; flex-direction:column; gap:10px; font-size:12px; }
   #rc-panel.visible { display:flex; }
   #rc-panel .rc-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px; display:flex; flex-direction:column; gap:8px; box-sizing:border-box; }
   #rc-panel .rc-card.warn { border-color:#ff7b86; gap:4px; cursor:pointer; }
@@ -1454,7 +1459,7 @@
   #wi-banner .big { font-size:15px; }
   .wi-o { color:#ff9f43; } .wi-y { color:#d4a800; } .wi-mut { color:var(--text-muted); }
   body:not(.light-theme) .wi-y { color:#f5c518; }
-  #wi-panel { position:fixed; top:44px; right:0; bottom:0; width:300px; z-index:90; background:var(--surface); border-left:1px solid var(--border); padding:16px; display:none; flex-direction:column; gap:14px; overflow:auto; font-size:13px; }
+  #wi-panel { position:fixed; top:var(--bar-h,44px); right:0; bottom:0; width:300px; z-index:90; background:var(--surface); border-left:1px solid var(--border); padding:16px; display:none; flex-direction:column; gap:14px; overflow:auto; font-size:13px; }
   body.wi-open #wi-panel { display:flex; }
   #wi-panel h2 { margin:0; font-size:15px; display:flex; align-items:center; gap:8px; }
   #wi-panel h2 em { font-style:normal; font-size:11px; color:#ff9f43; border:1px solid #ff9f43; border-radius:9px; padding:0 7px; }
@@ -1492,10 +1497,174 @@
   body.light-theme .wi-imp li b.ok { color:#1f7a45; }
   .dm-ghost.wi-ghost.over { background:transparent; border-color:#fff; border-width:2px; z-index:3; }
   body.light-theme .dm-ghost.wi-ghost.over { border-color:#1a1d23; }
+  /* Team edition library (258-team.js) */
+  #tm-box { width:560px; }
+  #tm-btn { display:inline-flex; align-items:center; gap:6px; max-width:260px; border:1px solid var(--accent); background:var(--accent-dim); color:var(--text); font-weight:600; }
+  #tm-btn .tm-ic { color:var(--accent); font-size:13px; }
+  #tm-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; }
+  #tm-btn .tm-car { opacity:.7; font-weight:400; }
+  #tm-btn.tm-none { border-style:dashed; background:none; font-weight:500; }
+  #ddm-team .dd-label { max-width:260px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tm-acts { display:flex; gap:6px; margin-bottom:10px; }
+  .tm-list { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; max-height:52vh; overflow-y:auto; }
+  .tm-row { display:flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:8px; padding:4px 6px 4px 4px; }
+  .tm-row.cur { border-color:var(--accent); background:var(--accent-dim); }
+  .tm-open { flex:1; min-width:0; text-align:left; background:none; border:0; color:var(--text); font:inherit; padding:4px 6px; cursor:pointer; display:flex; flex-direction:column; }
+  span.tm-open { cursor:default; }
+  .tm-open b { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .tm-open span { color:var(--text-muted); font-size:11px; }
+  .tm-r { display:flex; gap:4px; flex-shrink:0; }
+  #tm-box .lt-actions a { color:var(--accent); }
+
+/* ── Ribbon menus (274-ribbon.js) ── */
+body.rb-on #toolbar{display:none}
+#rb{position:fixed;user-select:none;top:0;left:0;right:0;z-index:110;background:var(--surface);border-bottom:1px solid var(--border);font-family:var(--font);color:var(--text);display:none}
+body.rb-on #rb{display:block}
+#rb-top{height:34px;display:flex;align-items:center;gap:2px;padding:0 8px;background:var(--bg);border-bottom:1px solid var(--border)}
+#rb-top .brand{cursor:default;font-weight:600;font-size:15px;color:var(--accent);margin-right:6px;letter-spacing:-.3px}
+.rb-qat{display:flex;gap:1px;margin-right:10px;padding-right:10px;border-right:1px solid var(--border)}
+.rb-qat button,.rb-icon-btn{background:none;border:1px solid transparent;color:var(--text-muted);border-radius:5px;width:28px;height:26px;display:grid;place-items:center;cursor:pointer;padding:0}
+.rb-qat button:hover,.rb-icon-btn:hover{background:var(--surface-hover);color:var(--text);border-color:var(--border)}
+.rb-qat svg,.rb-icon-btn svg{width:16px;height:16px}
+.rb-tab{background:none;border:0;border-bottom:2px solid transparent;color:var(--text-muted);font:500 12.5px var(--font);height:34px;padding:0 11px;cursor:pointer;white-space:nowrap}
+.rb-tab:hover{color:var(--text);background:var(--surface-hover)}
+.rb-tab.on{color:var(--text);border-bottom-color:var(--accent);background:var(--surface)}
+.rb-tab.file{color:#fff;background:var(--accent);border-radius:5px;height:24px;margin-right:6px;border:0;font-weight:600}
+.rb-tab.file:hover{filter:brightness(1.1)}
+#rb-views{display:flex;gap:1px;margin:0 8px;padding:1px;border:1px solid var(--border);border-radius:7px;background:var(--surface);flex-shrink:0}
+#rb-views button{display:flex;align-items:center;gap:5px;height:22px;padding:0 8px;background:none;border:0;border-radius:5px;color:var(--text);font:500 12px var(--font);white-space:nowrap;cursor:pointer}
+#rb-views button[hidden]{display:none}
+#rb-views:not(:has(button:not([hidden]))){display:none}
+#rb-views svg{width:14px;height:14px;color:var(--accent)}
+#rb-views button:hover{background:var(--surface-hover)}
+#rb-views button.on{background:var(--accent);color:#fff}
+#rb-views button.on svg{color:inherit}
+#rb-tell{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);border-radius:6px;height:24px;padding:0 8px;color:var(--text-muted);font:12px var(--font);cursor:pointer;min-width:200px}
+#rb-tell:hover{border-color:var(--accent);color:var(--text)}
+#rb-tell svg{width:14px;height:14px}
+#rb-tell kbd{margin-left:auto;font:10px var(--font);border:1px solid var(--border);border-radius:4px;padding:0 4px}
+#rb-body{height:94px;display:flex;align-items:stretch;padding:4px 6px 0;gap:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;position:relative}
+#rb.collapsed #rb-body{display:none}
+#rb.collapsed.peek #rb-body{display:flex;position:absolute;left:0;right:0;top:34px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.rb-group{display:flex;flex-direction:column;padding:0 6px;border-right:1px solid var(--border);flex-shrink:0}
+.rb-group:last-of-type{border-right:0}
+.rb-items{display:flex;align-items:flex-start;gap:2px;flex:1}
+.rb-label{font-size:10.5px;color:var(--text-muted);text-align:center;padding:2px 0 4px;white-space:nowrap}
+.rb-col{display:flex;flex-direction:column;gap:1px}
+.rb-btn{background:none;border:1px solid transparent;color:var(--text);font:12px var(--font);border-radius:5px;cursor:pointer;white-space:nowrap;position:relative}
+.rb-btn:hover{background:var(--surface-hover);border-color:var(--border)}
+.rb-btn.lg{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;width:auto;min-width:54px;max-width:76px;height:70px;padding:5px 4px 2px;white-space:normal;line-height:1.15;text-align:center}
+.rb-btn.lg svg{width:28px;height:28px;flex-shrink:0}
+.rb-btn.sm{display:flex;align-items:center;gap:6px;height:22px;padding:0 7px 0 4px;text-align:left}
+.rb-btn.sm svg{width:16px;height:16px;flex-shrink:0}
+.rb-btn svg{color:var(--accent)}
+.rb-btn.pressed{background:var(--accent-dim);border-color:var(--accent)}
+.rb-btn.dim{opacity:.38;pointer-events:none}
+.rb-btn .val{color:var(--text-muted);font-size:11px}
+.rb-btn .dd-caret{font-size:8px;color:var(--text-muted);margin-left:2px}
+.rb-btn.lg .dd-caret{margin:0}
+/* colour gallery */
+.rb-swatches{display:grid;grid-template-columns:repeat(4,20px);gap:4px;padding:4px 2px}
+.rb-sw{width:20px;height:20px;border-radius:4px;border:2px solid;cursor:pointer;padding:0}
+.rb-sw:hover{transform:scale(1.15)}
+/* layout + shape gallery */
+.rb-gallery{display:flex;gap:2px;border:1px solid var(--border);border-radius:6px;padding:2px;background:var(--bg);height:66px;align-items:center}
+.rb-tile{background:none;border:1px solid transparent;border-radius:5px;width:58px;height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--text);font:10.5px var(--font);cursor:pointer;line-height:1.1;text-align:center;padding:2px}
+.rb-tile:hover{background:var(--surface-hover);border-color:var(--accent)}
+.rb-tile svg{width:34px;height:26px;color:var(--accent)}
+.rb-gallery.shapes .rb-tile{width:50px;font-size:10px}
+.rb-gallery.shapes .rb-tile svg{width:28px;height:20px}
+.rb-seg{display:flex;flex-direction:column;gap:2px;margin-left:4px}
+.rb-seg button{background:none;border:1px solid var(--border);color:var(--text-muted);border-radius:4px;font:11px var(--font);padding:2px 6px;cursor:pointer;text-align:left}
+.rb-seg button.on{background:var(--accent-dim);color:var(--accent);border-color:var(--accent)}
+.rb-q{display:grid;grid-template-columns:repeat(4,auto);gap:2px;padding-top:4px}
+.rb-q .rb-btn.sm{padding:0 7px;justify-content:center}
+#rb-pin{position:absolute;right:6px;bottom:4px;width:22px;height:20px}
+#rb-pin svg{width:13px;height:13px}
+/* dropdown from a ribbon button */
+.rb-menu{position:fixed;z-index:400;background:var(--surface);border:1px solid var(--border);border-radius:8px;box-shadow:0 10px 28px rgba(0,0,0,.4);padding:4px;min-width:200px;display:none}
+.rb-menu.open{display:block}
+.rb-menu button{display:flex;width:100%;align-items:center;gap:8px;background:none;border:0;color:var(--text);font:12.5px var(--font);padding:6px 10px;border-radius:5px;cursor:pointer;text-align:left}
+.rb-menu button:hover{background:var(--surface-hover)}
+.rb-menu button small{display:block;font-size:11px;color:var(--text-muted);margin-top:1px}
+.rb-menu .val{color:var(--text-muted);font-size:11px}
+.rb-menu button.on::after{content:'\2713';margin-left:auto;color:var(--accent)}
+.rb-menu .hd{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:6px 10px 2px}
+.rb-menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
+/* simplified ribbon: one line */
+#rb.simple #rb-body{height:40px;padding-top:0;align-items:center}
+#rb.simple .rb-label{display:none}
+#rb.simple .rb-group{flex-direction:row;align-items:center;height:28px}
+#rb.simple .rb-items,#rb.simple .rb-col{flex-direction:row;align-items:center}
+#rb.simple .rb-btn.lg{flex-direction:row;height:26px;min-width:0;max-width:none;padding:0 7px 0 4px;gap:6px;white-space:nowrap}
+#rb.simple .rb-btn.lg svg{width:16px;height:16px}
+#rb.simple .rb-btn.sm:not(.keep){display:none}
+#rb.simple .rb-gallery,#rb.simple .rb-swatches,#rb.simple .rb-seg,#rb.simple .rb-q{display:none}
+#rb.simple .rb-more{display:flex!important}
+.rb-more{display:none!important}
+/* Backstage (File) */
+#rb-bs{position:fixed;inset:0;z-index:500;background:var(--bg);display:none;font-family:var(--font);color:var(--text)}
+#rb-bs.open{display:flex}
+#rb-bs nav{width:210px;background:var(--accent);color:#fff;display:flex;flex-direction:column;padding:10px 0;flex-shrink:0}
+#rb-bs nav button{background:none;border:0;color:#fff;font:14px var(--font);text-align:left;padding:9px 22px;cursor:pointer;display:flex;gap:10px;align-items:center}
+#rb-bs nav button svg{width:18px;height:18px}
+#rb-bs nav button:hover{background:rgba(255,255,255,.14)}
+#rb-bs nav button.on{background:rgba(0,0,0,.18);font-weight:600}
+#rb-bs nav .back{font-size:13px;margin-bottom:10px}
+#rb-bs nav hr{border:0;border-top:1px solid rgba(255,255,255,.25);margin:8px 18px}
+#rb-bs main{flex:1;overflow:auto;padding:28px 40px}
+#rb-bs h2{font:300 30px var(--font);margin-bottom:18px}
+#rb-bs h3{font:600 12px var(--font);text-transform:uppercase;letter-spacing:.6px;color:var(--text-muted);margin:22px 0 10px}
+.bs-tiles{display:flex;flex-wrap:wrap;gap:12px}
+.bs-tile{width:230px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px;cursor:pointer;text-align:left;color:var(--text);font:12px var(--font);display:flex;gap:12px;align-items:flex-start}
+.bs-tile:hover{border-color:var(--accent);background:var(--surface-hover)}
+.bs-tile svg{width:30px;height:30px;color:var(--accent);flex-shrink:0}
+.bs-tile b{display:block;font-size:13.5px;margin-bottom:3px}
+.bs-tile span{color:var(--text-muted);line-height:1.4}
+.bs-list{display:flex;flex-direction:column;gap:4px;max-width:560px}
+.bs-list button{background:var(--surface);border:1px solid var(--border);border-radius:6px;color:var(--text);font:13px var(--font);padding:9px 12px;text-align:left;cursor:pointer}
+.bs-list button:hover{border-color:var(--accent)}
+.bs-info{color:var(--text-muted);font-size:13px;line-height:1.6;max-width:560px}
+#rb-tabs{display:flex;align-items:center;height:100%;overflow-x:auto;scrollbar-width:none;min-width:0}
+#rb-tabs::-webkit-scrollbar{display:none}
+#rb-left,#rb-right{display:flex;align-items:center;gap:2px}
+#rb-left:not(:empty){margin-right:8px}
+#rb-right:not(:empty){margin:0 2px 0 6px}
+#rb-right .tb-btn,#rb-left .tb-btn{padding:3px 8px}
+#rb-tabs{flex:0 1 auto}
+#rb-tell{flex:0 10000 240px;min-width:150px;overflow:hidden}
+#rb:not([data-fit="0"]) #rb-tell{flex:0 0 30px;min-width:30px;justify-content:center}
+#rb:not([data-fit="0"]) #rb-tell :is(span,kbd){display:none}
+#rb[data-fit="1"] .rb-tab:not(.file){padding:0 8px}
+#rb:is([data-fit="2"],[data-fit="3"],[data-fit="4"]) .rb-tab:not(.file){padding:0 5px}
+#rb:not([data-fit="0"]) #rb-views{margin:0 6px}
+#rb[data-fit="2"] #rb-views svg,#rb:is([data-fit="3"],[data-fit="4"]) #rb-views span{display:none}
+#rb[data-fit="4"] #rb-views:not(:has(.on[data-view="tb.toggleDateMode"])),#rb[data-fit="4"] #rb-views button:not(.on[data-view="tb.toggleDateMode"]){display:none}
+#rb-tell kbd{white-space:nowrap}
+#rb-right{flex-shrink:0}
+@media (max-width:1200px){.rb-qat{margin-right:6px;padding-right:6px}}
+@media (max-width:1100px){.rb-tab{font-size:12px}#rb-tell{display:none}#rb-top .brand{margin-right:2px}}
+/* the ribbon has every quick action, so the phone/tablet quick bar at the foot is not needed */
+@media (max-width:1100px){body.rb-on #mobile-bar{display:none !important}body.rb-on #canvas-wrap{bottom:0}body.rb-on #color-bar,body.rb-on #bulk-bar,body.rb-on #legend,body.rb-on #minimap{bottom:16px}body.rb-on #toast{bottom:72px}}
+#rb-tell span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.rb-on #dm-tools{display:none !important}
+.rb-tab[hidden]{display:none}
+.rb-menu svg{width:16px;height:16px;color:var(--accent);flex-shrink:0}
+.rb-menu .bg-row{padding:4px 10px}
+#rb button:focus-visible,#rb-bs button:focus-visible,.rb-menu button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rb-seg-h{font-size:10.5px;color:var(--text-muted)}
+#rb.collapsed #rb-pin{display:none}
+@media (max-width:760px){body.rb-on #toolbar{display:flex}body.rb-on #rb{display:none}}
+@media print{#rb,#rb-bs,.rb-menu{display:none!important}}
+body.st-retro #rb *{font-family:'Courier New',ui-monospace,monospace !important}
+body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-webkit-background-clip:text;background-clip:text;color:transparent !important}
 </style>
 </head>
 <body>
 
+<div id="rb"><div id="rb-top"></div><div id="rb-body" role="tabpanel"></div></div>
+<div id="rb-menu" class="rb-menu" role="menu"></div>
+<div id="rb-bs" role="dialog" aria-label="File"></div>
 <div id="toolbar"></div>
 
 <div id="mobile-bar" role="toolbar" aria-label="Quick actions">
@@ -1673,7 +1842,7 @@
   </div>
   <div id="date-axis"></div>
   <div id="wi-banner" role="status" aria-live="polite"></div>
-  <div id="dm-tools"><span id="dm-zoom"><button onclick="dmZoomQ(1)" title="Zoom to Q1">Q1</button><button onclick="dmZoomQ(2)" title="Zoom to Q2">Q2</button><button onclick="dmZoomQ(3)" title="Zoom to Q3">Q3</button><button onclick="dmZoomQ(4)" title="Zoom to Q4">Q4</button><button onclick="dmZoomQ(0)" title="Zoom to the whole year">Year</button><button onclick="dmJumpToday()" title="Centre the view on today">Today</button></span><button id="dm-undated-btn" onclick="toggleShowUndated()" style="display:none">Undated hidden: 0</button><button id="dm-lines-btn" onclick="cycleLinkVis()" title="Lines on the Date Axis: Off, Selected or All">Lines: Selected</button><button id="dm-bl-btn" onclick="toggleBaselines()" title="Baselines: save the planned dates, then see where each bar has slipped to">Baseline</button><button id="dm-slide-btn" onclick="toggleSlide()" title="Clean view for slides: no headings or clutter, workstreams labelled, Critical Path items stand out with their dependency chain. Export PNG then includes a title and legend.">Slide view</button><button id="dm-crit-btn" onclick="toggleCritOnly()" title="Show only Critical Path items, their workstreams and the dependencies between them. Export PNG then gives a clean picture for slides.">Critical path</button><button id="dm-wi-btn" class="adv" onclick="wiToggle()" title="What if it slips? Pick an item, slip it, and see what else moves and whether the end date holds. Nothing changes until you press Apply.">What if&hellip;</button><button id="dm-fold-btn" onclick="dmFoldAll()" title="Fold or unfold every workstream lane">Fold lanes</button></div>
+  <div id="dm-tools"><span id="dm-zoom"><button onclick="dmZoomQ(1)" title="Zoom to Q1">Q1</button><button onclick="dmZoomQ(2)" title="Zoom to Q2">Q2</button><button onclick="dmZoomQ(3)" title="Zoom to Q3">Q3</button><button onclick="dmZoomQ(4)" title="Zoom to Q4">Q4</button><button onclick="dmZoomQ(0)" title="Zoom to the whole year">Year</button><button onclick="dmJumpToday()" title="Centre the view on today">Today</button></span><button id="dm-undated-btn" onclick="toggleShowUndated()" style="display:none">Undated hidden: 0</button><button id="dm-lines-btn" onclick="cycleLinkVis()" title="Lines on the Date Axis: Selected, Connections (every cross-link and dependency), All or Off">Lines: Selected</button><button id="dm-bl-btn" onclick="toggleBaselines()" title="Baselines: save the planned dates, then see where each bar has slipped to">Baseline</button><button id="dm-slide-btn" onclick="toggleSlide()" title="Clean view for slides: no headings or clutter, workstreams labelled, Critical Path items stand out with their dependency chain. Export PNG then includes a title and legend.">Slide view</button><button id="dm-crit-btn" onclick="toggleCritOnly()" title="Show only Critical Path items, their workstreams and the dependencies between them. Export PNG then gives a clean picture for slides.">Critical path</button><button id="dm-wi-btn" class="adv" onclick="wiToggle()" title="What if it slips? Pick an item, slip it, and see what else moves and whether the end date holds. Nothing changes until you press Apply.">What if&hellip;</button><button id="dm-fold-btn" onclick="dmFoldAll()" title="Fold or unfold every workstream lane">Fold lanes</button></div>
   <div id="date-lbls"></div>
 </div>
 <div id="slide-legend"><span><svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1.5 21,19.5 1,19.5" fill="#f5c518" stroke="rgba(0,0,0,.45)"/></svg>Critical path</span><span><svg width="16" height="16" viewBox="0 0 22 22"><polygon points="11,1 14,8 21.5,8.5 15.8,13.4 17.6,20.8 11,16.8 4.4,20.8 6.2,13.4 0.5,8.5 8,8" fill="#9aa3b2"/></svg>Key milestone</span><span><svg width="14" height="14" viewBox="0 0 22 22"><circle cx="11" cy="11" r="7.5" fill="#9aa3b2"/></svg>Milestone</span><span><svg width="22" height="10"><rect x="0" y="1" width="22" height="8" rx="2" fill="#9aa3b2"/></svg>Activity</span><span><svg width="26" height="10"><path d="M1,5 L21,5" stroke="#f5c518" stroke-width="3"/><polygon points="26,5 19,1 19,9" fill="#f5c518"/></svg>Critical dependency</span></div>
@@ -2083,6 +2252,7 @@ const COMMANDS=[
   {id:"settings.toggleConnStyle",fn:"toggleConnStyle",elId:"conn-toggle",label:"Connectors: Curved",tip:"Switch the lines between curved and squared (right-angle) routing that goes around nodes"},
   {id:"settings.toggleTidyLinks",fn:"toggleTidyLinks",elId:"tidylinks-toggle",label:"Tidy Links: Off",tip:"For busy maps: cross-links and dependencies take right-angle routes that share tracks, stay thin and faint, and show their labels only when you select or hover over one of their nodes. Off by default; saved with this map"},
   {id:"settings.toggleSimpleMenus",fn:"toggleSimpleMenus",elId:"simple-toggle",label:"Simple Menus: Off",tip:"Hide the specialist items (saved views, bookmarks, baselines, link types, activity history and so on) so only the everyday ones show. Ctrl+K still finds every command. Off by default; remembered in this browser"},
+  {id:"settings.toggleRibbon",fn:"toggleRibbon",elId:"ribbon-toggle",label:"Menus: Ribbon",tip:"Ribbon: tabs of large buttons, like Microsoft Office. Classic: the compact menu bar used before version 1.79"},
   {id:"settings.toggleActivity",fn:"toggleActivity",adv:true,elId:"act-toggle",label:"Advanced Activity &amp; Comments: Off",tip:"Keep comments and a history of changes (status, dates, owner) for each item. Off by default; saved with this map"},
   {id:"settings.setAuthorName",fn:"setAuthorName",adv:true,elId:"author-btn",style:"display:none",label:"Your name: not set",tip:"Your name is added to the comments and changes you make, so a shared history shows who did what"},
   {id:"settings.toggleWorkshop",fn:"toggleWorkshop",adv:true,elId:"workshop-toggle",label:"Workshop mode: Off",tip:"For capturing a meeting live: quick capture markers (! quick win, ? question), a session timer and agenda, and number keys to file items into themes. Off by default; saved with the map"},
@@ -2097,7 +2267,7 @@ const COMMANDS=[
   {id:"settings.toggleDateMode",fn:"toggleDateMode",elId:"datemode-toggle",label:"Date Axis: Off",tip:"Place nodes on a calendar axis at their dates, grouped in swimlanes"},
   {id:"settings.toggleLaneBands",fn:"toggleLaneBands",elId:"lanes-toggle",label:"Lane Bands: On",tip:"Show or hide the tinted swimlane bands and pinned lane names"},
   {id:"settings.toggleShowUndated",fn:"toggleShowUndated",elId:"undated-toggle",label:"Undated Nodes: Hidden",tip:"Show or hide nodes that have no date"},
-  {id:"settings.cycleLinkVis",fn:"cycleLinkVis",elId:"linkvis-toggle",label:"Lines: Selected",tip:"Show no lines, only the selected node's lines, or every line"},
+  {id:"settings.cycleLinkVis",fn:"cycleLinkVis",elId:"linkvis-toggle",label:"Lines: Selected",tip:"Show the selected node's lines, every connection (cross-links, Depends on and Needed by), every line, or none"},
   {id:"settings.toggleBarColors",fn:"toggleBarColors",elId:"barcol-toggle",label:"Bar Colours: Workstream",tip:"Colour bars by workstream, or by each node's own colour"},
   {id:"settings.toggleCritOnly",fn:"toggleCritOnly",elId:"crit-toggle",label:"Critical Path Only: Off",tip:"Show only Critical Path items, their workstreams and the chain of dependencies between them"},
   {id:"settings.toggleSlide",fn:"toggleSlide",elId:"slide-toggle",label:"Slide View: Off",tip:"A clean view for slides, with Critical Path items emphasised"},
@@ -2113,17 +2283,20 @@ const COMMANDS=[
   {id:"tidy.tidyLayoutBAll",fn:"tidyLayout",args:["b","all"],label:"Balanced (both sides) &harr;",tip:"Root in the middle, branches split between the left and right sides. Best for large maps"},
   {id:"tidy.tidyLayoutRAll",fn:"tidyLayout",args:["r","all"],label:"Radial (fan out) &#9737;",tip:"Put each top node in the middle and fan its branches out around it, like a classic mind map"},
   {id:"tidy.tidyLayoutLAll",fn:"tidyLayout",args:["l","all"],label:"Layered flow &rarr;",tip:"Columns left to right: whatever leads to a node (its parent, dependencies and cross-links) sits to its left. Good for processes and dependencies"},
+  {id:"tidy.tidyLayoutFAll",fn:"tidyLayout",args:["f","all"],label:"Flow by branch &rarr;",tip:"Each branch keeps its own rows, and columns run left to right so whatever leads to a node sits to its left. Links and branch lines stay clear of the nodes. Good for plans with many dependencies or cross-links"},
   {id:"tidy.autoLayoutOutline",fn:"autoLayoutOutline",label:"Outline (indented list)",tip:"Arrange the map as an indented list"},
   {id:"tidy.tidyLayoutHBranch",fn:"tidyLayout",args:["h","branch"],label:"Horizontal tree &rarr;",tip:"Arrange only the selected branch as a left-to-right tree"},
   {id:"tidy.tidyLayoutVBranch",fn:"tidyLayout",args:["v","branch"],label:"Vertical tree &darr;",tip:"Arrange only the selected branch as a top-to-bottom tree"},
   {id:"tidy.tidyLayoutBBranch",fn:"tidyLayout",args:["b","branch"],label:"Balanced (both sides) &harr;",tip:"Arrange only the selected branch with its children split between both sides"},
   {id:"tidy.tidyLayoutRBranch",fn:"tidyLayout",args:["r","branch"],label:"Radial (fan out) &#9737;",tip:"Fan out only the selected branch, on the side facing away from its parent"},
   {id:"tidy.tidyLayoutLBranch",fn:"tidyLayout",args:["l","branch"],label:"Layered flow &rarr;",tip:"Arrange only the selected branch in flow columns"},
+  {id:"tidy.tidyLayoutFBranch",fn:"tidyLayout",args:["f","branch"],label:"Flow by branch &rarr;",tip:"Arrange only the selected branch, each of its own branches in its own rows"},
   {id:"ctx.tidyBranchR",fn:"tidyLayout",args:["r","branch"],label:"Radial (fan out) &#9737;",tip:"Fan out only this branch, on the side facing away from its parent"},
   {id:"zone.add",fn:"addZone",label:"Add zone",tip:"Add a labelled zone (a tinted box behind the nodes, for a layer or a group) to the middle of the screen. Drag its title bar to move it with the nodes inside, drag the corner to resize, right-click it for colour, rename, tidy and delete"},
   {id:"zone.around",fn:"zoneAroundSelection",label:"Zone around selection",tip:"Wrap a zone around the selected nodes (a single node: its visible branch)"},
   {id:"ctx.zoneAround",fn:"zoneAroundSelection",label:"Zone around selection",tip:"Wrap a zone around the selected nodes (a single node: its visible branch)"},
   {id:"ctx.tidyBranchL",fn:"tidyLayout",args:["l","branch"],label:"Layered flow &rarr;",tip:"Arrange only this branch in flow columns"},
+  {id:"ctx.tidyBranchF",fn:"tidyLayout",args:["f","branch"],label:"Flow by branch &rarr;",tip:"Arrange only this branch, each of its own branches in its own rows"},
   {id:"ctx.tidyBranchH",fn:"tidyLayout",args:["h","branch"],label:"Horizontal tree &rarr;",tip:"Arrange only this branch as a left-to-right tree"},
   {id:"ctx.tidyBranchV",fn:"tidyLayout",args:["v","branch"],label:"Vertical tree &darr;",tip:"Arrange only this branch as a top-to-bottom tree"},
   {id:"ctx.tidyBranchB",fn:"tidyLayout",args:["b","branch"],label:"Balanced (both sides) &harr;",tip:"Arrange only this branch with its children split between both sides"},
@@ -2323,6 +2496,7 @@ const MENU_TOOLBAR=`
       {{settings.toggleConnStyle}}
       {{settings.toggleTidyLinks}}
       {{settings.toggleSimpleMenus}}
+      {{settings.toggleRibbon}}
       <div class="dd-label">Background</div>
       <div class="bg-row" id="bg-colors"></div>
       <div class="dd-label">Pattern</div>
@@ -2387,6 +2561,7 @@ const MENU_TOOLBAR=`
       {{tidy.tidyLayoutBAll}}
       {{tidy.tidyLayoutRAll}}
       {{tidy.tidyLayoutLAll}}
+      {{tidy.tidyLayoutFAll}}
       {{tidy.autoLayoutOutline}}
       <div class="dd-sep"></div>
       <div class="dd-label">Selected branch only</div>
@@ -2395,6 +2570,7 @@ const MENU_TOOLBAR=`
       {{tidy.tidyLayoutBBranch}}
       {{tidy.tidyLayoutRBranch}}
       {{tidy.tidyLayoutLBranch}}
+      {{tidy.tidyLayoutFBranch}}
       <div class="dd-sep"></div>
       <div class="dd-label">Zones</div>
       {{zone.add}}
@@ -2447,6 +2623,7 @@ const MENU_CTX=`
       {{ctx.tidyBranchB}}
       {{ctx.tidyBranchR}}
       {{ctx.tidyBranchL}}
+      {{ctx.tidyBranchF}}
     </div>
   </div>
   {{ctx.zoneAround}}
@@ -2668,6 +2845,7 @@ function setBgPattern(id){
 buildBGPickers();
 
 // ── Dropdown menus ──
+const barH=()=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bar-h'))||44; // the menu bar's height: 44 classic, more for the ribbon
 function toggleDD(id){
   if(id==='dd-file')buildBackupMenu();
   const menu=$('#'+id+' .dropdown-menu');
@@ -2722,6 +2900,7 @@ function labelsChanged(){buildLegend();updateSwatchLabels();rebuildColorFilter()
 
 // ── State ──
 let nodes=[],crossLinks=[],nextId=1,selectedId=null;
+let teamOn=false;   // Team edition: set by teamStart (258-team.js) only when a Team server served this page
 let panX=0,panY=0,zoom=1;
 let isPanning=false,panStartX,panStartY;
 let dragNode=null,dragOffX,dragOffY;
@@ -2743,6 +2922,7 @@ let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
 let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null,wiYs=null; // What if it slips? preview (277-whatif.js)
 let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
+let flowLines=false; // lines after Flow by branch (204-layout-flow.js)
 let tidyLinks=false,tidyHov=null; // Tidy Links (090-connectors.js): bundled right-angle links, quiet until selected or hovered
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
 let hideCompleted=false;
@@ -2819,7 +2999,7 @@ function snapState(full){
 function hasExtras(str){try{return JSON.parse(str).extras!==undefined;}catch(e){return false;}}
 function restoreState(str){
   const s=JSON.parse(str);
-  nodes=s.nodes;crossLinks=s.crossLinks||[];zones=sanitizeZones(s.zones);nextId=s.nextId;logSync();
+  nodes=s.nodes;crossLinks=s.crossLinks||[];zones=sanitizeZones(s.zones);flowLines=s.flowLines===true;nextId=s.nextId;logSync();
   if(Array.isArray(s.bookmarks))bookmarks=s.bookmarks;
   if(Array.isArray(s.hiddenRoots))hiddenRoots=new Set(s.hiddenRoots);
   bookmarks=bookmarks.filter(b=>gn(b));hiddenRoots=new Set([...hiddenRoots].filter(r=>gn(r)));
@@ -3062,7 +3242,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.78.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.81.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3096,6 +3276,7 @@ const DOC_FIELDS=[
   {k:'lightTheme',get:()=>lightTheme,load:d=>{if(d.lightTheme!==undefined&&!prefs.themeAuto){lightTheme=!!d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent=themeLabel();}}},
   {k:'connStyle',get:()=>connStyle,load:d=>{if(d.connStyle!==undefined)setConnStyle(d.connStyle,true);}},
   {k:'tidyLinks',get:()=>tidyLinks||undefined,load:d=>setTidyLinks(d.tidyLinks===true,true)},
+  {k:'flowLines',get:()=>flowLines||undefined,undo:1,map:1,load:d=>{flowLines=d.flowLines===true;}},
   {k:'dateMode',get:()=>dateMode,load:d=>setDateMode(!!d.dateMode,true)},
   {k:'dateOrigin',get:()=>dateOrigin,map:1,load:d=>{dateOrigin=(typeof d.dateOrigin==='string')?d.dateOrigin:'';}},
   {k:'laneBands',get:()=>laneBands,load:d=>setLaneBands(d.laneBands!==false,true)},
@@ -3245,16 +3426,17 @@ function init(){
   setBgColor(bgColorId); setBgPattern(bgPatternId);
   render();updateTransform();
   scheduleRollover();setTimeout(announceDue,400);
-  if(prevCount)setTimeout(()=>toast('Started a new map. Your last map is under File > Restore backup'),900);
+  if(prevCount&&!window.MINDLOOM_TEAM)setTimeout(()=>toast('Started a new map. Your last map is under File > Restore backup'),900);
   initSig=sigOf();curSig=initSig;
   if(!readBackups().length){try{const ob=localStorage.getItem(OLD_KEY+':backups');if(ob)localStorage.setItem(BK_KEY,ob);}catch(e){}}
   const _bk=readBackups();lastBackupSig=_bk.length?_bk[0].h:'';
   pushBackup('on open',true);
   updateSaveBadge();setInterval(saveTick,30000);
-  if(!prefs.nostart){if(!prefs.noWelcome)openWelcome();else openTemplates();}else tourNudge();
+  if(window.MINDLOOM_TEAM&&window.MINDLOOM_TEAM.api)teamStart();
+  else if(!prefs.nostart){if(!prefs.noWelcome)openWelcome();else openTemplates();}else tourNudge();
 }
 function createDefault(){
-  const cx=window.innerWidth/2,cy=(window.innerHeight-44)/2;
+  const cx=window.innerWidth/2,cy=(window.innerHeight-barH())/2;
   nodes=[{id:1,text:'Central Idea',x:cx-70,y:cy-20,parentId:null,collapsed:false,colorId:'blue',notes:'',project:'',owner:'',status:'',tags:[],due:'',start:'',createdAt:new Date().toISOString(),modifiedAt:new Date().toISOString()}];
   crossLinks=[];nextId=2;panX=0;panY=0;zoom=1;logSync();
 }
@@ -3280,7 +3462,7 @@ function flushSave(){
 // Two tabs of the same file share one browser store: warn instead of silently overwriting each other
 let lastTabWarn=0;
 window.addEventListener('storage',e=>{
-  if(e.key!==STORE_KEY||e.newValue===null)return;
+  if(e.key!==STORE_KEY||e.newValue===null||teamOn)return;   // Team tabs merge through the server
   const now=Date.now();if(now-lastTabWarn<60000)return;lastTabWarn=now;
   toast('This map was changed in another tab. Saving here will overwrite that tab\u2019s version');
 });
@@ -3317,6 +3499,7 @@ function markSaved(name){
 }
 function updateSaveBadge(){
   const b=document.getElementById('save-badge');if(!b)return;
+  if(teamOn)return teamBadge(b);
   const dirty=refreshDirty(),everSaved=lastFileSig!==null;
   const mins=dirtySince?Math.floor((Date.now()-dirtySince)/60000):0;
   let txt,cls,tip,act=0;
@@ -3332,7 +3515,7 @@ function updateSaveBadge(){
 }
 function saveTick(){
   updateSaveBadge();
-  if(document.hidden||dirtySince===null||autoFile)return;
+  if(document.hidden||dirtySince===null||autoFile||teamOn)return;   // Team saves by itself
   const now=Date.now();
   if(now-dirtySince>=NUDGE_EVERY&&now-lastNudge>=NUDGE_EVERY){
     lastNudge=now;
@@ -3406,6 +3589,7 @@ function restoreBackup(i){
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 
 async function saveToFile(){
+  if(teamOn){if(tmMap)teamSync(true);else if(tmCanEdit())tmAdd().catch(e=>toast(e.message));else teamLibrary();return;}
   if(sharedMap&&autoFile&&currentFileHandle){await sharedSync(true);toast('Synced '+currentFileHandle.name);return;}
   // If we have a handle and it's still the same day, reuse it
   if(currentFileHandle && window.showSaveFilePicker){
@@ -3473,6 +3657,7 @@ $('#file-input').addEventListener('change',e=>{
 
 // Forget which file the map came from, so Ctrl+S / auto-save can never overwrite a file with a map that replaced it
 function detachFile(){
+  if(teamOn)teamDetach();
   stopAutoFile(true);autoOptOut=false;currentFileHandle=null;lastFileSig=null;lastFileSavedAt=0;lastFileName='';dirtySince=null;lastNudge=0;
   initSig=sigOf();updateSaveBadge();
 }
@@ -3491,12 +3676,12 @@ function applyLoadedData(text,name){motionSkip=true;
     docLoad(d,()=>true);docExtrasUI();stampReset();
     multiSelected.clear();updateBulkBar();
     selectedId=null;centreView();render();
-    if(d.tidyOnOpen&&!dateMode){tidyLayout({radial:'r',layered:'l',balanced:'b',vertical:'v'}[d.tidyOnOpen]||'h','all',{noSnap:true,quiet:true});fitAll();} // set by files made outside MindLoom, whose boxes were placed without knowing their size
+    if(d.tidyOnOpen&&!dateMode){tidyLayout({radial:'r',layered:'l',flow:'f',balanced:'b',vertical:'v'}[d.tidyOnOpen]||'h','all',{noSnap:true,quiet:true});fitAll();} // set by files made outside MindLoom, whose boxes were placed without knowing their size
     autoSave();detachFile();toast('Loaded '+name);closeTemplates();
     return true;
   }catch(err){toast('Error reading file');return false;}
 }
-function newMap(){if(!confirm('Start a new map?'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();toast('New map');}
+function newMap(){if(teamOn)return tmNew();if(!confirm('Start a new map?'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();toast('New map');}
 
 // ── Helpers ──
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -3805,9 +3990,10 @@ function dmParkUndated(){
 let dmLanes=[];
 // Highlight selection: the selected node, its branch, its ancestors and anything it links to or depends on stay bright
 function setFocusSel(on,quiet){focusSel=!!on;const b=$('#focussel-toggle');if(b)b.textContent='Highlight Selection: '+(focusSel?'On':'Off');if(!quiet){applyFocus();drawConnectors();}}
-const LINKVIS_NAME={off:'Off',selected:'Selected',all:'All'};
-function setLinkVis(v,quiet){linkVis=LINKVIS_NAME[v]?v:'selected';const t='Lines: '+LINKVIS_NAME[linkVis];const a=$('#dm-lines-btn');if(a)a.textContent=t;const b=$('#linkvis-toggle');if(b)b.textContent='Lines: '+LINKVIS_NAME[linkVis];if(!quiet)drawConnectors();}
-function cycleLinkVis(){setLinkVis(linkVis==='selected'?'all':linkVis==='all'?'off':'selected');autoSave();toast('Date Axis lines: '+LINKVIS_NAME[linkVis].toLowerCase()+(dateMode?'':' (applies with the Date Axis)'));}
+const LINKVIS_NAME={off:'Off',selected:'Selected',links:'Connections',all:'All'},LINKVIS_ORDER=['selected','links','all','off'];
+function setLinkVis(v,quiet){linkVis=LINKVIS_NAME[v]?v:'selected';const t='Lines: '+LINKVIS_NAME[linkVis];const a=$('#dm-lines-btn');if(a)a.textContent=t;const b=$('#linkvis-toggle');if(b)b.textContent=t;if(!quiet){applyFocus();drawConnectors();}}
+function cycleLinkVis(){pickLinkVis(LINKVIS_ORDER[(LINKVIS_ORDER.indexOf(linkVis)+1)%4]);}
+function pickLinkVis(v){setLinkVis(v);autoSave();toast('Date Axis lines: '+LINKVIS_NAME[linkVis].toLowerCase()+(dateMode?'':' (applies with the Date Axis)'));}
 function setBarColors(v,quiet){barColors=v==='node'?'node':'lane';const b=$('#barcol-toggle');if(b)b.textContent='Bar Colours: '+(barColors==='lane'?'Workstream':'Node');if(!quiet)render();}
 function toggleBarColors(){setBarColors(barColors==='lane'?'node':'lane');autoSave();toast('Date Axis bars coloured by '+(barColors==='lane'?'workstream':'node'));}
 // The workstream colour is that of the node directly under the root
@@ -3932,6 +4118,22 @@ function dmFoldAll(){
   const b=$('#dm-fold-btn');if(b)b.textContent=fold?'Unfold lanes':'Fold lanes';
 }
 function toggleFocusSel(){setFocusSel(!focusSel);autoSave();toast('Highlight selection '+(focusSel?'on':'off'));}
+// Lines: Connections shows every cross-link and dependency at once, for all nodes rather than the selected one. The nodes they join
+// (and the headings above them) stay bright and the rest fade, as Highlight Selection does for one node.
+function linkedNodes(){
+  const s=new Set(),add=(a,b)=>{const x=gn(a),y=gn(b);if(!x||!y||isHidden(x)||isHidden(y))return;[x,y].forEach(n=>{while(n&&!s.has(n.id)){s.add(n.id);n=n.parentId!==null?gn(n.parentId):null;}});};
+  for(const n of nodes)for(const p of depsOf(n))add(p,n.id);
+  for(const l of crossLinks)add(l.from,l.to);
+  return s;
+}
+// how strongly lines draw on the Date Axis: w a branch line, x a cross-link or dependency (0 = not drawn). Shared with the exports
+function lineWeights(){
+  const v=dateMode?linkVis:'all',FS=focusSets(dateMode&&v==='selected'),quiet=focusSel&&dateMode&&v==='all'&&!FS;
+  const br=n=>FS.core.has(n.id)||FS.anc.has(n.id),li=(a,b)=>FS.core.has(a)||FS.core.has(b);
+  return{
+    w:n=>v==='off'||v==='links'?0:v==='selected'?(FS&&br(n)?1:0):FS?(br(n)?1:0.1):(quiet?0.35:1),
+    x:(a,b)=>v==='off'?0:v==='links'?(FS&&!li(a,b)?0.25:1):v==='selected'?(FS&&li(a,b)?1:0):FS?(li(a,b)?1:0):(quiet?0.5:1)};
+}
 function focusSets(force){
   if((!focusSel&&!force)||selectedId===null||!gn(selectedId)||gn(selectedId).parentId===null)return null; // a root would light up the whole map
   const kids=buildKids(),core=new Set(),anc=new Set(),rel=new Set();
@@ -3943,7 +4145,8 @@ function focusSets(force){
   return{core,anc,rel};
 }
 function applyFocus(){
-  const f=focusSets();
+  let f=focusSets();
+  if(!f&&focusSel&&dateMode&&linkVis==='links'&&!critOnly&&!axSlide&&!wiOn&&!impactMap){const rel=linkedNodes();if(rel.size)f={rel};}
   canvas.classList.toggle('has-focus',!!f);
   canvas.querySelectorAll('.node').forEach(el=>el.classList.toggle('fdim',!!f&&!f.rel.has(parseInt(el.dataset.id))));
 }
@@ -3983,7 +4186,7 @@ function setDateMode(on,quiet){
     dateOrigin=b.getUTCFullYear()+'-'+pad2(b.getUTCMonth()+1)+'-01';
     hideDetail();
     for(const n of nodes){if(n.px===undefined||n.py===undefined){n.px=n.x;n.py=n.y;}}
-    dateMode=true;render();dmParkUndated();dateTidy('all',true);fitAll();
+    dateMode=true;rbSync();render();dmParkUndated();dateTidy('all',true);fitAll();
     toast(min===null?'Date axis on: give nodes due dates to place them':'Date axis on');
   }else if(!on&&dateMode){
     hideDetail();
@@ -3992,7 +4195,7 @@ function setDateMode(on,quiet){
     const kept=nodes.filter(n=>n.px!==undefined&&n.py!==undefined),lost=nodes.filter(n=>n.px===undefined||n.py===undefined);
     for(const n of kept){n.x=n.px;n.y=n.py;}
     for(const n of nodes){delete n.px;delete n.py;}
-    dateMode=false;render();
+    dateMode=false;rbSync();render();
     if(!kept.length&&nodes.length)tidyLayout('h','all',{quiet:true});
     else if(lost.length){
       for(const n of lost){const pr=n.parentId!==null?gn(n.parentId):null,pe=pr?elOf(pr.id):null;if(!pr)continue;const x=pr.x+(pe?pe.offsetWidth:140)+60;n.x=x;n.y=freeY(x,pr.y,140,36);}
@@ -4244,7 +4447,7 @@ function linkPts(nA,nB,rects,sh){
 }
 
 // ── Tidy Links: one routing plan for the screen and the exports ──
-function tidyActive(){return tidyLinks&&!dateMode&&!impactMap&&!wiOn;}
+function tidyActive(){return (tidyLinks||flowLines)&&!dateMode&&!impactMap&&!wiOn;}
 // Every visible dependency and cross-link as a right-angle route. Shorter links are routed first so they lay down
 // the tracks that longer ones then join. Routes ignore the selection, so selecting a node never reshuffles them.
 // Several links arriving at one point share one arrowhead; n counts them, so a small number can stand in for the pile.
@@ -4262,12 +4465,12 @@ function tidyPlan(rects){
 function tidyOn(it){return selectedId!==null&&(it.a.id===selectedId||it.b.id===selectedId);}
 // Hovering a node lights up its links (the lines themselves light up under the pointer through CSS)
 function tidyHover(id){if(tidyHov===id)return;tidyHov=id;svgEl.querySelectorAll('.tl').forEach(g=>{const on=id!==null&&(+g.dataset.a===id||+g.dataset.b===id);g.classList.toggle('hov',on);if(on)svgEl.appendChild(g);});}
-canvas.addEventListener('mouseover',e=>{if(!tidyLinks)return;const el=e.target.closest&&e.target.closest('[data-id]');tidyHover(el?Number(el.dataset.id):null);});
+canvas.addEventListener('mouseover',e=>{if(!tidyLinks&&!flowLines)return;const el=e.target.closest&&e.target.closest('[data-id]');tidyHover(el?Number(el.dataset.id):null);});
 canvas.addEventListener('mouseleave',()=>{if(tidyHov!==null)tidyHover(null);});
 const SVGNS='http://www.w3.org/2000/svg';
 function svgMk(tag,at,par){const e=document.createElementNS(SVGNS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e;}
 function drawTidy(rects,fx){
-  const plan=tidyPlan(rects),top=[];
+  const plan=tidyPlan(rects),top=[],placed=[],flowLab=flowLines&&!tidyLinks;
   for(const it of plan){
     const f=fx(it.a.id,it.b.id);if(f===0)continue;
     const g=svgMk('g',{class:'tl'+(it.dep?' tl-dep':'')});g.dataset.a=it.a.id;g.dataset.b=it.b.id;if(f<1)g.setAttribute('opacity',f);
@@ -4281,7 +4484,7 @@ function drawTidy(rects,fx){
     const hit=svgMk('path',{class:'tl-hit',d},g);
     svgMk('title',{},hit).textContent=it.dep?it.a.text+' → '+it.b.text+' (must be finished first)':it.a.text+(it.link.both?' ↔ ':' → ')+it.b.text+(linkText(it.link)?' ('+linkText(it.link)+')':'');
     const lt=it.link&&linkText(it.link);
-    if(lt){const m=polyMid(it.pts),w=lt.length*6+8,lb=svgMk('g',{class:'tl-lab'},g);
+    if(lt){const w=lt.length*6+8,m=flowLab?flowLabAt(it.pts,w,rects,placed):polyMid(it.pts),lb=svgMk('g',{class:'tl-lab'},g);
       svgMk('rect',{x:m.x-w/2,y:m.y-16,width:w,height:16,rx:4,fill:'rgba(30,30,30,0.85)'},lb);
       svgMk('text',{x:m.x,y:m.y-4,'text-anchor':'middle',fill:'rgba(255,220,100,0.95)','font-size':'11','font-family':'system-ui,sans-serif'},lb).textContent=lt;}
     if(it.n>1&&it.head){const P=it.pts,e=P[P.length-1],q=P[P.length-2],L=Math.hypot(e.x-q.x,e.y-q.y)||1,bx=e.x-(e.x-q.x)/L*20,by=e.y-(e.y-q.y)/L*20,bg=svgMk('g',{class:'tl-n'},null);
@@ -4339,11 +4542,9 @@ const DM_W={dep:1.5,done:1.25,hot:2.25,typed:1.75}; // Date Axis link widths: sl
 function drawConnectors(){
   if(motionRaf&&!motionIn)return; // a glide is running: its next frame redraws the lines
   const defs=svgEl.querySelector('defs');svgEl.innerHTML='';svgEl.appendChild(defs);
-  const sq=connStyle==='squared'&&(!connDragFast||nodes.length<=250),rects=sq?nodeRects():null; // squared stays squared while dragging, except on very large maps
+  const sq=connStyle==='squared'&&(!connDragFast||nodes.length<=250),flw=flowWires(),rects=sq||flw?nodeRects():null; // squared stays squared while dragging, except on very large maps
   const critView=dateMode&&(critOnly||axSlide);
-  const lvm=dateMode?linkVis:'all',FS=focusSets(dateMode&&lvm==='selected'),quietDM=focusSel&&dateMode&&lvm==='all'&&!FS;
-  const fw=(n)=>lvm==='off'?0:lvm==='selected'?(FS&&(FS.core.has(n.id)||FS.anc.has(n.id))?1:0):FS?((FS.core.has(n.id)||FS.anc.has(n.id))?1:0.1):(quietDM?0.35:1);
-  const fx=(a,b)=>lvm==='off'?0:lvm==='selected'?(FS&&(FS.core.has(a)||FS.core.has(b))?1:0):FS?((FS.core.has(a)||FS.core.has(b))?1:0):(quietDM?0.5:1);
+  const {w:fw,x:fx}=lineWeights();
 
   // Parent-child wires (none into the Workshop Inbox frame: its items are sticky notes)
   const _wsIb=workshop&&!dateMode&&wsInbox();
@@ -4361,7 +4562,7 @@ function drawConnectors(){
     const midX=(px+cx)/2;
 
     const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    const tp=sq?treeWirePts(parent,node,rects):null;
+    const tp=sq?treeWirePts(parent,node,rects):flw?flowWire(parent,node,rects):null;
     path.setAttribute('d',tp?cmdsToSvg(polyCmds(tp,10)):'M'+px+','+py+' C'+midX+','+py+' '+midX+','+cy+' '+cx+','+cy);
     path.setAttribute('stroke',c.wire);path.setAttribute('stroke-width','2.5');path.setAttribute('fill','none');
     path.setAttribute('stroke-linecap','round');
@@ -4369,7 +4570,8 @@ function drawConnectors(){
     svgEl.appendChild(path);
 
     // End dots
-    [[cx,cy,3.5],[px,py,3]].forEach(([x,y,r])=>{
+    const te=tp?tp[tp.length-1]:{x:cx,y:cy};
+    [[te.x,te.y,3.5],[px,py,3]].forEach(([x,y,r])=>{
       const d=document.createElementNS('http://www.w3.org/2000/svg','circle');
       d.setAttribute('cx',x);d.setAttribute('cy',y);d.setAttribute('r',r);d.setAttribute('fill',c.wire);if(_fw<1)d.setAttribute('opacity',_fw);
       svgEl.appendChild(d);
@@ -4377,7 +4579,7 @@ function drawConnectors(){
   }
 
   const tidy=tidyActive()&&!critView&&(!connDragFast||nodes.length<=250);
-  svgEl.classList.toggle('tidy',tidy);
+  svgEl.classList.toggle('tidy',tidy);svgEl.classList.toggle('flow',tidy&&!tidyLinks);
   if(tidy)drawTidy(rects||nodeRects(),fx);
   // Dependencies: prerequisite -> dependent. Orange while the prerequisite is open, muted green once it is completed
   if(!tidy)for(const dn of nodes){
@@ -4921,7 +5123,7 @@ function importOrigin(){
   vis.forEach(n=>{const el=elOf(n.id);r=Math.max(r,n.x+(el?el.offsetWidth:120));t=Math.min(t,n.y);});
   return {x:r+140,y:t};
 }
-function addRootNode(){beginChange();const cx=(window.innerWidth/2-panX)/zoom,cy=((window.innerHeight-44)/2-panY)/zoom;const roots=getRoots();const oy=roots.length*200;const now=new Date().toISOString();const n={id:nextId++,text:'New Central Idea',x:cx-80,y:cy+oy-100,parentId:null,collapsed:false,colorId:'green',notes:'',project:'',owner:'',status:'',tags:[],due:'',start:'',createdAt:now,modifiedAt:now};nodes.push(n);endChange();selectNode(n.id);startEdit(n.id);}
+function addRootNode(){beginChange();const cx=(window.innerWidth/2-panX)/zoom,cy=((window.innerHeight-barH())/2-panY)/zoom;const roots=getRoots();const oy=roots.length*200;const now=new Date().toISOString();const n={id:nextId++,text:'New Central Idea',x:cx-80,y:cy+oy-100,parentId:null,collapsed:false,colorId:'green',notes:'',project:'',owner:'',status:'',tags:[],due:'',start:'',createdAt:now,modifiedAt:now};nodes.push(n);endChange();selectNode(n.id);startEdit(n.id);}
 
 function addChild(){hideDetail();let p=selectedId?gn(selectedId):getRoots()[0];if(!p)return;beginChange();if(p.collapsed)p.collapsed=false;const pEl=elOf(p.id);const pw=pEl?pEl.offsetWidth:120;const ch=gch(p.id).filter(c=>!isHidden(c));const nx=p.x+pw+60;let y0=p.y;if(ch.length)y0=Math.max(...ch.map(c=>{const e=elOf(c.id);return c.y+(e?e.offsetHeight:36)+14;}));const ny=freeY(nx,y0,120,38);const now=new Date().toISOString();const n={id:nextId++,text:'New topic',x:nx,y:ny,parentId:p.id,collapsed:false,colorId:p.colorId||'default',notes:'',project:'',owner:'',status:'',tags:[],due:'',start:'',createdAt:now,modifiedAt:now};nodes.push(n);endChange();selectNode(n.id);startEdit(n.id);}
 
@@ -6990,10 +7192,12 @@ function tidyLayout(orient,scope,opts){
   }else tops=getRoots().filter(r=>!hiddenRoots.has(r.id)&&!isHidden(r));
   if(!tops.length)return;
   if(!opts.noSnap)beginChange();
+  if(orient==='f')flowLines=true;else if(scope==='all'&&!opts.tops)flowLines=false;
   render();
   if(orient==='b'){tidyBalanced(tops,scope,opts);return;}
   if(orient==='r'){tidyRadial(tops,scope,opts);return;}
   if(orient==='l'){tidyLayered(tops,scope,opts);return;}
+  if(orient==='f'){tidyFlow(tops,scope,opts);return;}
   const H=orient==='h',LEVEL=H?60:56,GAP=H?14:22,TREEGAP=70;
   const dim=n=>{const el=elOf(n.id);return {w:el?el.offsetWidth:130,h:el?el.offsetHeight:38};};
   const crossOf=n=>{const d=dim(n);return H?d.h:d.w;},depthOf=n=>{const d=dim(n);return H?d.w:d.h;};
@@ -7073,13 +7277,13 @@ function tidyBalanced(tops,scope,opts){
 function autoLayout(){tidyLayout('h','all');}
 function autoLayoutVertical(){tidyLayout('v','all');}
 
-function autoLayoutOutline(){hideDetail();beginChange();const INDENT=60,VGAP=14;
+function autoLayoutOutline(){hideDetail();beginChange();flowLines=false;const INDENT=60,VGAP=14;
   function th(id){const n=gn(id);const el=elOf(id);const nh=el?el.offsetHeight:36;const ch=gch(id);if(ch.length===0||(n&&n.collapsed))return nh;let h=nh+VGAP;for(const c of ch)h+=th(c.id)+VGAP;return h-VGAP;}
   function lay(id,x,y){const n=gn(id);const el=elOf(id);const nh=el?el.offsetHeight:36;n.x=x;n.y=y;const ch=gch(id);if(n.collapsed||ch.length===0)return nh;let curY=y+nh+VGAP;for(const c of ch){const h=lay(c.id,x+INDENT,curY);curY+=h+VGAP;}return curY-VGAP-y;}
   render();const roots=getRoots();
-  const sx=(window.innerWidth/2-300-panX)/zoom;let cy=((window.innerHeight-44)/3-panY)/zoom;
+  const sx=(window.innerWidth/2-300-panX)/zoom;let cy=((window.innerHeight-barH())/3-panY)/zoom;
   for(const r of roots){lay(r.id,sx,cy);cy+=th(r.id)+80;}
-  render();cy=((window.innerHeight-44)/3-panY)/zoom;
+  render();cy=((window.innerHeight-barH())/3-panY)/zoom;
   for(const r of roots){lay(r.id,sx,cy);cy+=th(r.id)+80;}
   endChange();toast('Outline layout applied');
 }
@@ -7388,8 +7592,8 @@ function tidyRun(set,orient){
 // Lay one zone's nodes out. Each tree inside the zone is arranged with the chosen layout; the trees (a lone node is a tree)
 // are then set in rows in reading order, wrapping at the zone's width, so a lane of separate boxes stays a lane. The zone keeps
 // its corner and width (it only grows if it must) and its height wraps the rows.
-function zoneTidyOne(z,orient){
-  const M=new Set(zoneNodes(z).map(n=>n.id));if(!M.size)return;
+function zoneTidyOne(z,orient,ids){ // ids: the zone's nodes, when the caller settled them before any zone grew
+  const M=new Set(ids||zoneNodes(z).map(n=>n.id));if(!M.size)return;
   const blocks=[...M].map(gn).filter(n=>!M.has(n.parentId)).map(t=>({t,x:t.x,y:t.y})); // where each tree started, for the reading order
   blocks.forEach(bk=>{
     const s=new Set([bk.t.id]),st=[bk.t];
@@ -7425,16 +7629,17 @@ function zoneTidy(id,orient){
 // inside that zone (zoneTidyOne). A zone that grew into the one above moves down with its nodes, and the outside nodes step
 // clear of the zones if the layout ran them into one. Zones that hold other zones are left alone.
 function tidyZoned(orient,opts){
-  hideDetail();if(!opts.noSnap)beginChange();render();
+  hideDetail();if(!opts.noSnap)beginChange();flowLines=orient==='f';render();
   const flat=zones.filter(z=>!holdsZone(z)),owner=new Map();
   nodes.filter(n=>!isHidden(n)).forEach(n=>{const c=nodeCentre(n);let best=null;flat.forEach(z=>{if(inZone(z,c)&&(!best||z.w*z.h<best.w*best.h))best=z;});if(best)owner.set(n.id,best);});
   const outside=new Set(nodes.filter(n=>!isHidden(n)&&!owner.has(n.id)).map(n=>n.id));
+  const own=z=>[...owner].filter(e=>e[1]===z).map(e=>e[0]); // settled now: a zone that grows over its neighbour must not take its nodes
   tidyRun(outside,orient);
-  flat.forEach(z=>{render();zoneTidyOne(z,orient);});
+  flat.forEach(z=>{render();zoneTidyOne(z,orient,own(z));});
   const ord=flat.slice().sort((a,b)=>a.y-b.y);
   ord.forEach((z,i)=>{
     let need=z.y;ord.slice(0,i).forEach(p=>{if(p.x<z.x+z.w&&z.x<p.x+p.w)need=Math.max(need,p.y+p.h+40);});
-    if(need>z.y){const dy=need-z.y;zoneMovers(z).forEach(n=>{n.y+=dy;});z.y+=dy;}
+    if(need>z.y){const dy=need-z.y;const m=new Set(own(z));[...m].forEach(id=>gdesc(id).forEach(d=>{if(isHidden(gn(d)))m.add(d);}));m.forEach(id=>{gn(id).y+=dy;});z.y+=dy;}
   });
   if(outside.size&&zones.length){
     const os=[...outside].map(gn),b=boundsOf(os);
@@ -7442,7 +7647,7 @@ function tidyZoned(orient,opts){
   }
   render();autoSave();
   if(opts.quiet)return;
-  fitAll();toast('Tidied: '+({h:'horizontal tree',v:'vertical tree',b:'balanced tree',r:'radial',l:'layered flow'}[orient]||'map')+', zones kept');
+  fitAll();toast('Tidied: '+({h:'horizontal tree',v:'vertical tree',b:'balanced tree',r:'radial',l:'layered flow',f:'flow by branch'}[orient]||'map')+', zones kept');
 }
 
 // ── Menus: right-click a zone's title, or empty canvas ──
@@ -7471,7 +7676,7 @@ function zoneContext(e,id){
   const sub=document.createElement('div');sub.className='dd-submenu';
   const lb=document.createElement('button');lb.className='dd-item';lb.textContent='Tidy contents';lb.title='Arrange the nodes inside this zone';sub.appendChild(lb);
   const list=document.createElement('div');list.className='dd-submenu-items';
-  [['h','Horizontal tree &rarr;'],['v','Vertical tree &darr;'],['b','Balanced'],['r','Radial (fan out) &#9737;'],['l','Layered flow &rarr;']].forEach(([o,t])=>list.appendChild(zItem(t,()=>zoneTidy(id,o))));
+  [['h','Horizontal tree &rarr;'],['v','Vertical tree &darr;'],['b','Balanced'],['r','Radial (fan out) &#9737;'],['l','Layered flow &rarr;'],['f','Flow by branch &rarr;']].forEach(([o,t])=>list.appendChild(zItem(t,()=>zoneTidy(id,o))));
   sub.appendChild(list);
   const sw=document.createElement('div');sw.className='zone-sws';
   COLORS.forEach(c=>{const b=document.createElement('button');b.className='zone-sw'+(c.id===z.colorId?' on':'');b.style.background=zoneHex(c.id);b.title=c.label;b.setAttribute('aria-label','Colour: '+c.label);
@@ -7508,6 +7713,99 @@ function setShape(s){
   const now=new Date().toISOString();
   change(()=>{for(const id of ids){const n=gn(id);if(!n)continue;if(s)n.shape=s;else delete n.shape;n.modifiedAt=now;}});
   toast((ids.length>1?ids.length+' nodes':'"'+first.text+'"')+': '+SHAPE_LABEL[s].toLowerCase()+(dateMode?' (shown when the Date Axis is off)':''));
+}
+// ── Flow by branch: tidyLayout (200-layout.js) hands over here for orient 'f' ──
+// Like Layered flow, a node sits to the right of whatever leads to it (its parent, its dependencies, its cross-link sources),
+// so links read left to right. Unlike Layered, every branch of a top node keeps its own band of rows, so branches never mix.
+// Columns are shared by the whole map. The top nodes are column 0 and their branch heads column 1; a top node's children that
+// have no children of their own share one band.
+function tidyFlow(tops,scope,opts){
+  const GAPX=84,GAPY=30,BAND=34,TREEGAP=70;
+  const all=[],par=new Map(),pin=new Map(),kids=new Map(),seen=new Set();
+  const add=(n,p)=>{if(seen.has(n.id))return;seen.add(n.id);all.push(n);par.set(n.id,p);const k=tidyKids(n);kids.set(n.id,k);k.forEach(c=>add(c,n.id));};
+  tops.forEach(t=>{add(t,null);pin.set(t.id,0);});
+  tops.forEach(t=>kids.get(t.id).forEach(h=>{if(kids.get(h.id).length)pin.set(h.id,1);}));
+  // What leads to what. Links into a top node or a branch head are left out (their column is fixed), and so are links that would close a loop.
+  const adj=new Map(all.map(n=>[n.id,[]])),edge=(a,b)=>{if(seen.has(a)&&seen.has(b)&&!pin.has(b))adj.get(a).push(b);};
+  all.forEach(n=>{if(par.get(n.id)!==null)edge(par.get(n.id),n.id);});
+  all.forEach(n=>depsOf(n).forEach(d=>edge(d,n.id)));
+  crossLinks.forEach(l=>{if(!l.both)edge(l.from,l.to);});
+  const state=new Map(),keep=[],pre=new Map(all.map(n=>[n.id,[]]));
+  const dfs=a=>{state.set(a,1);adj.get(a).forEach(b=>{if(state.get(b)===1)return;keep.push([a,b]);pre.get(b).push(a);if(!state.get(b))dfs(b);});state.set(a,2);};
+  all.forEach(n=>{if(!state.get(n.id))dfs(n.id);});
+  const col=new Map(all.map(n=>[n.id,pin.get(n.id)||0]));
+  for(let p=0;p<all.length;p++){let ch=false;keep.forEach(([a,b])=>{if(col.get(b)<=col.get(a)){col.set(b,col.get(a)+1);ch=true;}});if(!ch)break;}
+  const dm=new Map(all.map(n=>[n.id,tidyDim(n)])),colW=[],colX=[];
+  all.forEach(n=>{const l=col.get(n.id);colW[l]=Math.max(colW[l]||0,dm.get(n.id).w);});
+  let x=Math.min(...tops.map(t=>t.x));
+  for(let l=0;l<colW.length;l++){colX[l]=x;x+=(colW[l]||0)+GAPX;}
+  // One band: a node joins the end of the row of something it is linked from, or of its parent, or starts a new row under its parent's branch.
+  const layBand=(heads,y)=>{
+    const rows=[],rowOf=new Map(),inBand=[];
+    const put=(n,r)=>{r.end=col.get(n.id);r.h=Math.max(r.h,dm.get(n.id).h);r.ns.push(n);rowOf.set(n.id,r);inBand.push(n);};
+    const lastRow=id=>{let m=rowOf.has(id)?rows.indexOf(rowOf.get(id)):-1;kids.get(id).forEach(c=>{m=Math.max(m,lastRow(c.id));});return m;};
+    const byCol=l=>l.slice().sort((a,b)=>col.get(a.id)-col.get(b.id));
+    const visit=n=>{
+      const c=col.get(n.id),p=par.get(n.id),from=pre.get(n.id).filter(i=>i!==p&&rowOf.has(i)).sort((a,b)=>col.get(b)-col.get(a));
+      let at=from.map(i=>rowOf.get(i)).find(r=>r.end<c);
+      if(!at&&rowOf.has(p)&&rowOf.get(p).end===col.get(p))at=rowOf.get(p); // first child: straight on from its parent
+      if(at)put(n,at);
+      else{const r={end:-1,h:0,ns:[]},i=rowOf.has(p)?lastRow(p):-1;if(i<0)rows.push(r);else rows.splice(i+1,0,r);put(n,r);}
+      byCol(kids.get(n.id)).forEach(visit);
+    };
+    byCol(heads).forEach(visit);
+    rows.forEach(r=>{r.ns.forEach(n=>{n.x=Math.round(colX[col.get(n.id)]);n.y=Math.round(y+(r.h-dm.get(n.id).h)/2);});y+=r.h+GAPY;});
+    return y-GAPY;
+  };
+  const cy0=tidyCentre(tops[0]).y,moved=[];let y=0;
+  tops.forEach(t=>{
+    const ks=kids.get(t.id),loose=ks.filter(h=>!pin.has(h.id)),d=dm.get(t.id),y1=y;let end=y,did=false;
+    ks.forEach((h,i)=>{
+      if(!pin.has(h.id)){if(did)return;did=true;}
+      end=layBand(pin.has(h.id)?[h]:loose,end===y1?y1:end+GAPY+BAND);
+    });
+    const h=Math.max(d.h,end-y1);
+    if(d.h>end-y1&&ks.length){const dy=(d.h-(end-y1))/2;const sh=id=>kids.get(id).forEach(c=>{c.y=Math.round(c.y+dy);sh(c.id);});sh(t.id);}
+    t.x=Math.round(colX[0]);t.y=Math.round(y1+(h-d.h)/2);y=y1+h+TREEGAP;
+  });
+  const dy=Math.round(cy0-tidyCentre(tops[0]).y);all.forEach(n=>{n.y+=dy;});
+  render();autoSave();
+  if(opts.quiet)return;
+  if(scope==='all')fitAll();
+  toast('Tidied: flow by branch'+(scope==='branch'?' (selected branch)':''));
+}
+// ── Lines after Flow by branch ──
+// flowLines is saved with the map. It is set by Flow by branch and cleared by any other whole-map Tidy. While it is on, links take
+// the right-angle routes of Tidy Links at full strength, and a branch line that would pass behind another node goes over the top of the row.
+function flowWires(){return flowLines&&!dateMode;}
+// The route for one branch line, or null when the usual curve is clear of every other node
+function flowWire(parent,node,rects){
+  const p=rects.find(r=>r.id===parent.id),c=rects.find(r=>r.id===node.id);if(!p||!c)return null;
+  const px=p.x+p.w,py=p.y+p.h/2,cy=c.y+c.h/2,mx=(px+c.x)/2;
+  const near=rects.filter(r=>r.id!==p.id&&r.id!==c.id&&r.x<Math.max(px,c.x+c.w)+40&&r.x+r.w>Math.min(px,c.x)-40);
+  let hit=false;
+  for(let i=1;i<24&&!hit;i++){
+    const t=i/24,u=1-t,x=u*u*u*px+3*u*u*t*mx+3*u*t*t*mx+t*t*t*c.x,y=u*u*u*py+3*u*u*t*py+3*u*t*t*cy+t*t*t*cy;
+    hit=near.some(r=>x>r.x-2&&x<r.x+r.w+2&&y>r.y-2&&y<r.y+r.h+2);
+  }
+  if(!hit)return null;
+  if(c.x<px+30)return treeWirePts(parent,node,rects); // dragged to the left of its parent
+  const ex=c.x+Math.min(16,c.w/2);let x=px+14,y=c.y-15;
+  for(let g=0;g<12;g++){
+    const a=near.find(r=>r.y<y+4&&r.y+r.h>y-4&&r.x<ex&&r.x+r.w>x);if(a){y=a.y-15;continue;}
+    const lo=Math.min(y,py),hi=Math.max(y,py),b=near.find(r=>r.x<x+4&&r.x+r.w>x-4&&r.y<hi&&r.y+r.h>lo);if(b){x=b.x+b.w+14;continue;}
+    if(x>=ex||y>=c.y)break;
+    return near.some(r=>r.x<ex&&r.x+r.w>ex&&r.y<c.y&&r.y+r.h>y)?treeWirePts(parent,node,rects):[{x:px,y:py},{x,y:py},{x,y},{x:ex,y},{x:ex,y:c.y}];
+  }
+  return treeWirePts(parent,node,rects);
+}
+// Where a link's label goes: the middle of the link, or of one of its longer stretches, clear of the nodes and of the labels already placed
+function flowLabAt(pts,w,rects,placed){
+  const seg=[];for(let i=1;i<pts.length;i++)seg.push({x:(pts[i].x+pts[i-1].x)/2,y:(pts[i].y+pts[i-1].y)/2,l:Math.abs(pts[i].x-pts[i-1].x)+Math.abs(pts[i].y-pts[i-1].y)});
+  seg.sort((a,b)=>b.l-a.l);
+  const ok=q=>!placed.some(r=>Math.abs(r.x-q.x)<(r.w+w)/2&&Math.abs(r.y-q.y)<16)&&!rects.some(r=>q.x+w/2>r.x&&q.x-w/2<r.x+r.w&&q.y>r.y&&q.y-16<r.y+r.h);
+  const base=[polyMid(pts),...seg],all=base.concat(base.flatMap(q=>[16,-16,32,-32].map(d=>({x:q.x,y:q.y+d}))));
+  const q=all.find(ok)||base[0];placed.push({x:q.x,y:q.y,w});return q;
 }
 // ── Smooth motion ──
 // When a render moves nodes (Tidy, layout, fold, undo, Date Axis on/off), they glide from where they were on screen
@@ -7688,27 +7986,26 @@ function exportDraw(ctx,b){
   const {x1,y1,pad,cw,ch,slideX}=b;
   const bgc=BG_COLORS.find(x=>x.id===bgColorId);ctx.fillStyle=bgc?bgc.color:'#1a1d23';ctx.fillRect(0,0,cw,ch);pngInk=pngInkFor(bgc&&bgc.color);
   // Same line visibility rules as the screen (Lines: Selected / All / Off on the Date Axis)
-  const lvm=dateMode?linkVis:'all',FS=focusSets(dateMode&&lvm==='selected'),quietDM=focusSel&&dateMode&&lvm==='all'&&!FS;
-  const fwf=n=>lvm==='off'?0:lvm==='selected'?(FS&&(FS.core.has(n.id)||FS.anc.has(n.id))?1:0):FS?((FS.core.has(n.id)||FS.anc.has(n.id))?1:0.1):(quietDM?0.35:1);
-  const fxf=(a,b)=>lvm==='off'?0:lvm==='selected'?(FS&&(FS.core.has(a)||FS.core.has(b))?1:0):FS?((FS.core.has(a)||FS.core.has(b))?1:0):(quietDM?0.5:1);
+  const {w:fwf,x:fxf}=lineWeights();
   if(dateMode){dmExportAxis(ctx,x1,y1,pad,cw,ch);dmExportGhosts(ctx,x1,y1,pad);}
   else zones.forEach(z=>zoneExport(ctx,z,x1,y1,pad));
   // Wires
-  const sqx=connStyle==='squared',rcs=sqx?nodeRects():null;
+  const sqx=connStyle==='squared',flw=flowWires(),rcs=sqx||flw?nodeRects():null;
   const critX=dateMode&&(critOnly||axSlide);
-  for(const node of nodes){if(critX||isHidden(node)||node.parentId===null)continue;const parent=gn(node.parentId);if(!parent||isHidden(parent))continue;const pEl=elOf(parent.id);const cEl=elOf(node.id);if(!pEl||!cEl)continue;const fwv=fwf(node);if(fwv===0)continue;const px=parent.x+pEl.offsetWidth-x1+pad,py=parent.y+pEl.offsetHeight/2-y1+pad;const cx=node.x-x1+pad,cy=node.y+cEl.offsetHeight/2-y1+pad;const c=gc(node.colorId);ctx.globalAlpha=fwv;ctx.beginPath();const tp=sqx?treeWirePts(parent,node,rcs):null;if(tp){tp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(tp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(px,py);const mx=(px+cx)/2;ctx.bezierCurveTo(mx,py,mx,cy,cx,cy);}ctx.strokeStyle=c.wire;ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;}
+  for(const node of nodes){if(critX||isHidden(node)||node.parentId===null)continue;const parent=gn(node.parentId);if(!parent||isHidden(parent))continue;const pEl=elOf(parent.id);const cEl=elOf(node.id);if(!pEl||!cEl)continue;const fwv=fwf(node);if(fwv===0)continue;const px=parent.x+pEl.offsetWidth-x1+pad,py=parent.y+pEl.offsetHeight/2-y1+pad;const cx=node.x-x1+pad,cy=node.y+cEl.offsetHeight/2-y1+pad;const c=gc(node.colorId);ctx.globalAlpha=fwv;ctx.beginPath();const tp=sqx?treeWirePts(parent,node,rcs):flw?flowWire(parent,node,rcs):null;if(tp){tp.forEach(q=>{q.x+=-x1+pad;q.y+=-y1+pad;});polyCmds(tp,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});}else{ctx.moveTo(px,py);const mx=(px+cx)/2;ctx.bezierCurveTo(mx,py,mx,cy,cx,cy);}ctx.strokeStyle=c.wire;ctx.lineWidth=2.5;ctx.stroke();ctx.globalAlpha=1;}
   // Tidy Links: the same bundled routes as the screen, faint unless they touch the selected node. Labels always show,
   // since a picture cannot be hovered, and step down when two would sit on top of each other.
   const tidyX=!critX&&tidyActive();
-  if(tidyX){const placed=[],labs=[];
-    for(const it of tidyPlan(rcs||nodeRects())){const f=fxf(it.a.id,it.b.id);if(f===0)continue;const on=tidyOn(it),P=it.pts.map(q=>({x:q.x-x1+pad,y:q.y-y1+pad}));
+  if(tidyX){const placed=[],labs=[],flowLab=flowLines&&!tidyLinks,nr=rcs||nodeRects();
+    for(const it of tidyPlan(nr)){const f=fxf(it.a.id,it.b.id);if(f===0)continue;const on=tidyOn(it),P=it.pts.map(q=>({x:q.x-x1+pad,y:q.y-y1+pad}));
       let col,dash=[];if(it.dep){const done=it.a.status==='completed'||it.b.status==='completed';col=done?'rgba(110,190,140,0.75)':'#ff8a3d';if(done)dash=[2,5];}
       else{const tcol=(depMap&&it.link.type)?typeColor(it.link.type):null;col=tcol||pngInk.link;if(!tcol||(TYPE_STYLE[String(it.link.type||'').toLowerCase()]||[])[1])dash=[8,5];}
-      ctx.save();ctx.globalAlpha=f*(on?1:0.6);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=on?2.5:1.5;ctx.lineCap='round';ctx.setLineDash(dash);ctx.beginPath();
+      ctx.save();ctx.globalAlpha=f*(on||!tidyLinks?1:0.6);ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=on?2.5:tidyLinks?1.5:2;ctx.lineCap='round';ctx.setLineDash(dash);ctx.beginPath();
       polyCmds(P,10).forEach(a=>{if(a[0]==='M')ctx.moveTo(a[1],a[2]);else if(a[0]==='L')ctx.lineTo(a[1],a[2]);else ctx.quadraticCurveTo(a[1],a[2],a[3],a[4]);});ctx.stroke();ctx.setLineDash([]);
       const n=P.length;if(it.head||on)pngArrowHead(ctx,P[n-2].x,P[n-2].y,P[n-1].x,P[n-1].y,on?10:8);if(it.link&&it.link.both)pngArrowHead(ctx,P[1].x,P[1].y,P[0].x,P[0].y,on?10:8);
       ctx.restore();
-      const lt=it.link&&linkText(it.link);if(lt){const m=polyMid(P),w=lt.length*6+8;let y=m.y;for(let k=0;k<6&&placed.some(r=>Math.abs(r.x-m.x)<(r.w+w)/2&&Math.abs(r.y-y)<14);k++)y+=14;placed.push({x:m.x,y,w});labs.push([lt,m.x,y,f]);}
+      const lt=it.link&&linkText(it.link);if(lt&&flowLab){const w=lt.length*6+8,m=flowLabAt(it.pts,w,nr,placed);labs.push([lt,m.x-x1+pad,m.y-y1+pad,f]);}
+      else if(lt){const m=polyMid(P),w=lt.length*6+8;let y=m.y;for(let k=0;k<6&&placed.some(r=>Math.abs(r.x-m.x)<(r.w+w)/2&&Math.abs(r.y-y)<14);k++)y+=14;placed.push({x:m.x,y,w});labs.push([lt,m.x,y,f]);}
     }
     ctx.font='11px system-ui,sans-serif';ctx.textAlign='center';labs.forEach(([t,x,y,f])=>{ctx.globalAlpha=f;ctx.fillStyle=pngInk.linkLab;ctx.fillText(t,x,y-4);});ctx.textAlign='start';ctx.globalAlpha=1;
   }
@@ -8084,7 +8381,7 @@ document.addEventListener('keydown',e=>{
 });
 // F6: move keyboard focus between the toolbar and the map (Tab adds a child node while a node is selected)
 function jumpRegion(){
-  const tbar=$('#toolbar'),inBar=tbar&&tbar.contains(document.activeElement);
+  const tbar=document.body.classList.contains('rb-on')?$('#rb'):$('#toolbar'),inBar=tbar&&tbar.contains(document.activeElement);
   if(inBar){const el=(selectedId&&elOf(selectedId))||document.querySelector('#canvas .node[tabindex="0"]')||document.querySelector('#canvas .node');if(el)el.focus();}
   else{const b=tbar&&[...tbar.querySelectorAll('button')].find(x=>x.offsetWidth>0);if(b)b.focus();}
 }
@@ -8892,7 +9189,7 @@ function presList(){
 const presAv=e=>'<span class="pr-av'+(e.editing?' ed':'')+'" style="background:hsl('+presHue(e.id)+' 45% 38%)" aria-hidden="true">'+esc(presInit(e.name))+'</span>';
 function presShow(){
   const b=document.getElementById('who-chip');if(!b)return;
-  if(!sharedMap){b.style.display='none';closePres();return;}
+  if(!sharedMap&&!(teamOn&&tmMap)){b.style.display='none';closePres();return;}
   const l=presList(),o=l.slice(1),ed=o.filter(e=>e.editing).length;
   b.style.display='';
   b.innerHTML=(o.length?'<span class="pr-avs">'+o.slice(0,3).map(presAv).join('')+'</span>'+(o.length>3?'<span class="pr-more">+'+(o.length-3)+'</span>':'')+'<span>'+o.length+' other'+(o.length>1?'s':'')+(ed?' \u00B7 '+ed+' editing':'')+'</span>':'<span>Only you</span>');
@@ -8902,7 +9199,7 @@ function presShow(){
 function presFill(){
   const l=presList(),now=Date.now();
   document.getElementById('who-pop').innerHTML='<h4>Who has this map open</h4>'+l.map(e=>'<div class="pr-row">'+presAv(e)+'<span class="pr-nm">'+esc(e.name)+(e.me?' <i>(you)</i>':'')+'</span><span class="pr-st'+(e.editing?' ed':'')+'">'+(e.editing?'editing':'here')+'</span></div>').join('')
-    +'<div class="pr-note">Updates about every 30 seconds. People drop off after closing the map or leaving its window for a minute or two.'+(logAuthor?'':' <a href="#" onclick="setAuthorName();closePres();return false">Set your name</a> so others see it.')+'</div>';
+    +'<div class="pr-note">'+(teamOn?'Updates every few seconds. People drop off about half a minute after closing the map.':'Updates about every 30 seconds. People drop off after closing the map or leaving its window for a minute or two.')+(logAuthor||teamOn?'':' <a href="#" onclick="setAuthorName();closePres();return false">Set your name</a> so others see it.')+'</div>';
 }
 function closePres(){const p=document.getElementById('who-pop');if(p)p.classList.remove('visible');}
 function togglePres(ev){
@@ -9044,6 +9341,259 @@ async function openDropped(f,hp){
   const h=hp?await Promise.resolve(hp).catch(()=>null):null;
   if(h&&h.kind==='file')currentFileHandle=h;
   markSaved(f.name);
+}
+// ── Team edition connector ──
+// Only active when a MindLoom Team server served this page and added window.MINDLOOM_TEAM. Opened from disk or mindloom.fun,
+// none of this runs and MindLoom makes no network calls. Saving reuses the Shared map merge: the server answers 409 with its
+// copy when someone saved first, we merge that in (mergePlan) and save on top of it.
+const TM_TICK=2000,TM_BEAT=3000,TM_LAST='mindloom.team.map';
+let tmMap=null,tmBusy=false,tmBeat=0,tmOffline=false,tmList=[],tmView='list',tmHist=null,tmText='',tmRoWarned=0,tmHintDue=0;
+const tmCfg=()=>window.MINDLOOM_TEAM||{};
+const tmUser=()=>tmCfg().user||{};
+const tmLic=()=>tmCfg().licence||{};
+const tmCanEdit=()=>['editor','admin'].includes(tmUser().role)&&!tmLic().readOnly;
+const tmWhen=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(d.getTime());};
+
+async function tmApi(method,path,body,raw){
+  const r=await fetch((tmCfg().api||'/api')+path,{method,credentials:'same-origin',headers:{'Content-Type':'application/json','X-MindLoom':'1'},body:body===undefined?undefined:JSON.stringify(body)});
+  if(r.status===401){location.href='/signin?next=/';throw new Error('Please sign in');}
+  const text=await r.text();
+  if(raw&&(r.ok||r.status===409))return {status:r.status,text};
+  let d={};try{d=JSON.parse(text);}catch(e){}
+  if(!r.ok)throw Object.assign(new Error(d.error||'The server could not do that'),{status:r.status,readOnly:!!d.readOnly});
+  return d;
+}
+
+function teamStart(){
+  teamOn=true;
+  if(tmUser().name){logAuthor=tmUser().name;updateAuthorBtn();}   // comments and changes are signed with the Team name (not stored, so the free app's own name is untouched)
+  // The map menu sits by the logo: the open map's name, and everything to do with team maps
+  const brand=document.querySelector('#toolbar .brand')||document.querySelector('.brand');
+  if(brand&&!document.getElementById('dd-team')){
+    const d=document.createElement('div');d.className='dropdown';d.id='dd-team';
+    d.innerHTML='<button class="tb-btn" id="tm-btn" type="button" title="Team maps: open another map, start a new one, history, rename"><span class="tm-ic" aria-hidden="true">\u25A6</span><span id="tm-name">Team maps</span><span class="tm-car" aria-hidden="true">\u25BE</span></button><div class="dropdown-menu" id="ddm-team"></div>';
+    d.querySelector('#tm-btn').onclick=()=>{tmMenu();toggleDD('dd-team');};
+    const sep=brand.nextElementSibling;(sep&&sep.classList.contains('sep')?sep:brand).after(d);
+    const s2=document.createElement('div');s2.className='sep';d.after(s2);
+  }
+  const sb=document.getElementById('save-badge');if(sb)sb.title='Team: click to save to the server now';
+  // File-based sharing, auto-save and the name setting do not apply here: the server does those. Hidden from the menus and Ctrl+K
+  ['file.toggleShared','file.toggleAutoFile','file.startShareTour','settings.setAuthorName'].forEach(id=>document.querySelectorAll('[data-cmd="'+id+'"]').forEach(b=>{b.style.display='none';b.disabled=true;b.dataset.tmHide='1';}));
+  // The update check looks at the free edition on GitHub; a Team server is updated by its admin
+  const ub=document.getElementById('upd-btn'),um=document.getElementById('upd-msg');
+  if(ub)ub.style.display='none';if(um)um.textContent='Team edition '+(tmCfg().version||'')+': updates come with the MindLoom Team server, which your admin updates.';
+  window.addEventListener('beforeunload',e=>{if(tmMap&&tmCanEdit()&&refreshDirty()){teamSync(true);e.preventDefault();e.returnValue='';}});
+  setInterval(tmGuard,1000);
+  updateSaveBadge();
+  const note=tmCfg().demo||tmLic().message;if(note)setTimeout(()=>toast(note),1200);
+  setInterval(teamTick,TM_TICK);
+  document.addEventListener('visibilitychange',()=>{if(tmMap)teamSync('vis');});
+  const last=Number(storageGet(TM_LAST));
+  if(last)teamOpen(last,true).catch(()=>teamLibrary());else teamLibrary();
+}
+// Every 2 s: save soon after a change; otherwise a heartbeat every 3 s picks up others' saves and who is here
+function teamTick(){
+  if(!tmMap)return;
+  if((tmCanEdit()&&refreshDirty())||Date.now()-tmBeat>=(document.hidden?TM_BEAT*3:TM_BEAT))teamSync(false);   // a background tab checks in less often but stays "here"
+}
+// The map on screen is no longer a library map (opened a file, a template, a backup...). Say how to keep it
+function teamDetach(quiet){
+  if(tmMap){tmMap=null;storageSet(TM_LAST,'');presPeers=[];presShow();}
+  if(!quiet&&tmCanEdit()&&!tmHintDue){tmHintDue=1;setTimeout(()=>{tmHintDue=0;if(!tmMap)toast('This map is not in the team library yet. Click \u201CNot in library\u201D to save it there');},1500);}
+}
+function tmMark(m,sig){
+  tmMap={id:m.id,name:m.name,version:m.version};storageSet(TM_LAST,String(m.id));
+  lastFileSig=sig||sigOf();lastFileSavedAt=Date.now();lastFileName=m.name;dirtySince=null;tmOffline=false;updateSaveBadge();presShow();
+}
+async function teamOpen(id,quietFail){
+  const r=await tmApi('GET','/maps/'+id,undefined,true);
+  const m=JSON.parse(r.text);
+  if(!applyLoadedData(JSON.stringify(m.data),m.name)){if(!quietFail)toast('That map could not be opened');throw new Error('bad map');}
+  tmText=JSON.stringify(m.data);tmMark(m);tmBeat=0;closeTeam();teamSync(false);
+  return m;
+}
+// Merge the server's copy (text of {version,data}) into ours, quietly, like Shared map
+function tmMergeIn(text){
+  const m=JSON.parse(text),dt=JSON.stringify(m.data),pr=mgParse(dt);tmText=dt;
+  if(pr){
+    stampChanges();
+    const p=mergePlan({nodes,crossLinks,deleted,nextId},pr.theirs),r=p.rep;
+    if(r.changes){const dn=detailNodeId,dp=detailPinned;mgApply(p,true);if(dn&&gn(dn)&&elOf(dn))showDetail(dn,elOf(dn),dp);
+      const got=r.added.length+r.updated.length+r.deleted.length+r.back.length+r.lAdd+r.lDel;   // moves and small updates are not worth a message
+      if(got)toast(m.updatedBy?m.updatedBy+' made '+got+' change'+(got>1?'s':''):got+' change'+(got>1?'s':'')+' from others');}
+  }
+  tmMap.version=m.version;tmMap.name=m.name||tmMap.name;
+}
+async function teamSync(manual){
+  if(!tmMap||tmBusy)return;
+  if(!manual&&sharedBusyEl())return;
+  tmBusy=true;const id=tmMap.id;
+  try{
+    const dirty=tmCanEdit()&&refreshDirty();
+    if(dirty)presEditAt=Date.now();
+    const pr=await tmApi('POST','/maps/'+id+'/presence',{editing:dirty});tmBeat=Date.now();
+    if(!tmMap||tmMap.id!==id)return;
+    presPeers=(pr.others||[]).map(o=>({id:'u'+o.id,name:o.name,seen:Date.now(),edit:o.editing?Date.now():0}));
+    if(pr.version!==tmMap.version){
+      const g=await tmApi('GET','/maps/'+id,undefined,true);
+      if(!tmMap||tmMap.id!==id)return;
+      tmMergeIn(g.text);
+      if(!dirty){lastFileSig=sigOf();lastFileSavedAt=Date.now();}
+    }
+    if(dirty){
+      for(let i=0;i<3;i++){
+        const sig=sigOf(),s=await tmApi('PUT','/maps/'+id,{baseVersion:tmMap.version,data:getSaveData(true)},true);   // sig = what was sent, so edits made while saving stay unsaved
+        if(!tmMap||tmMap.id!==id)return;
+        if(s.status===409){tmMergeIn(s.text);continue;}   // someone saved first: merge theirs in, then save on top
+        tmMap.version=JSON.parse(s.text).version;lastFileSig=sig;lastFileSavedAt=Date.now();dirtySince=null;
+        if(manual===true)toast('Saved '+tmMap.name+' to the team library');
+        break;
+      }
+    }
+    tmOffline=false;
+  }catch(e){
+    if(e.status===404){toast('This map was deleted from the library. Your copy is kept in this browser');teamDetach(true);}
+    else if(e.status===403&&e.readOnly){window.MINDLOOM_TEAM.licence={readOnly:true,message:e.message};toast(e.message);}   // the licence ended while the map was open
+    else if(e.status===403&&manual===true)toast(e.message);
+    else if(!e.status)tmOffline=true;   // no connection: keep working, sync when it is back
+  }finally{tmBusy=false;updateSaveBadge();presShow();}
+}
+// View only (viewer role, or the licence has ended): any change is put back to the server's copy, so nobody edits a map that will not save
+function tmGuard(){
+  if(!tmMap||!tmText||tmCanEdit()||tmBusy||sharedBusyEl()||!refreshDirty())return;
+  try{
+    const d=JSON.parse(tmText),fresh=sanitizeNodes(d.nodes);if(!fresh.length)return;
+    const v=[panX,panY,zoom],sel=selectedId;
+    hideDetail();nodes=fresh;crossLinks=sanitizeLinks(d.crossLinks,nodes);nextId=nextIdFor(nodes,d.nextId);logSync();
+    docLoad(d,()=>true);docExtrasUI();stampReset();
+    [panX,panY,zoom]=v;selectedId=gn(sel)?sel:null;multiSelected.clear();updateBulkBar();render();updateTransform();
+    lastFileSig=sigOf();dirtySince=null;updateSaveBadge();
+    if(Date.now()-tmRoWarned>20000){tmRoWarned=Date.now();toast(tmLic().readOnly?(tmLic().message||'Maps are read only'):'You can view this map but not change it. Ask an admin for the editor role');}
+  }catch(e){}
+}
+function teamBadge(b){
+  const dirty=refreshDirty();let txt,cls,tip;
+  if(!tmMap){txt='Not in library';cls='sb-warn';tip='This map is only in your browser. Click Maps to save it to the team library.';}
+  else if(tmOffline){txt='\u26A0 Offline';cls='sb-stale';tip='Cannot reach the MindLoom server. Your changes are kept in this browser and saved when it is back.';}
+  else if(tmLic().readOnly){txt='Read only';cls='sb-stale';tip=tmLic().message||'Maps are read only.';}
+  else if(!tmCanEdit()){txt='View only';cls='sb-muted';tip=tmMap.name+': your role can view maps but not save changes.';}
+  else if(dirty){txt='\u25CF Saving\u2026';cls='sb-warn';tip=tmMap.name+': changes are saved to the server within a few seconds.';}
+  else{txt='\u2713 Saved';cls='sb-ok';tip=tmMap.name+' \u00B7 saved to the team library at '+fmtClock(lastFileSavedAt||Date.now())+'.';}
+  b.textContent=txt;b.title=tip;b.className='tb-btn '+cls;
+  const t=document.getElementById('tm-name');if(t)t.textContent=tmMap?tmMap.name:'Not in library';
+  const tb=document.getElementById('tm-btn');if(tb)tb.classList.toggle('tm-none',!tmMap);
+}
+
+// ── Map menu (by the logo) ──
+function tmMenu(){
+  const m=document.getElementById('ddm-team');if(!m)return;
+  const u=tmUser(),ed=tmCanEdit(),it=(a,label,tip,hint)=>'<button class="dd-item" type="button" data-a="'+a+'" title="'+esc(tip)+'">'+label+(hint?' <span class="shortcut">'+hint+'</span>':'')+'</button>';
+  let h='<div class="dd-label">'+esc(tmMap?tmMap.name:'This map is not in the team library')+'</div>';
+  h+=it('lib','Open another map\u2026','Every map in the team library','');
+  if(ed)h+=it('new','New team map\u2026','Start a blank map in the team library');
+  if(ed&&!tmMap)h+=it('add','Save to the team library\u2026','Keep this map in the team library, so others can open it');
+  if(ed&&tmMap)h+=it('save','Save now','Changes save by themselves within a few seconds; this saves straight away','Ctrl+S');
+  if(tmMap)h+=it('hist','Version history\u2026','Earlier saved versions of this map, and restore one');
+  if(ed&&tmMap)h+=it('ren','Rename this map\u2026','Change the name everyone sees');
+  h+='<div class="dd-sep"></div><div class="dd-label">'+esc(u.name||'')+' \u00B7 '+esc(u.role||'')+'</div>';
+  if(u.role==='admin')h+=it('admin','Admin page \u2197','Users, maps, backups, licence and settings, in a new tab');
+  h+=it('out','Sign out','Sign out of '+(tmCfg().site||'MindLoom Team'));
+  m.innerHTML=h;
+  m.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;closeDD();tmAct(b.dataset.a);};
+}
+async function tmAct(a){
+  try{
+    if(a==='lib')return teamLibrary();
+    if(a==='new')return tmNew();
+    if(a==='add')return tmAdd();
+    if(a==='save')return teamSync(true);
+    if(a==='hist'){await teamLibrary();return tmMap&&tmHistory(tmMap.id);}
+    if(a==='ren')return tmRename(tmMap.id);
+    if(a==='admin')return void window.open('/admin','_blank','noopener');
+    if(a==='out')return tmSignOut();
+  }catch(err){toast(err.message);}
+}
+// New blank map, straight into the library
+async function tmNew(){
+  if(!tmCanEdit())return toast('Your role can view maps but not start new ones');
+  const name=prompt('Name for the new team map','New map');if(!name||!name.trim())return;
+  if(tmMap)await teamSync(true);
+  dismissDetail();replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();
+  teamDetach(true);detachFile();
+  await tmPost(name);
+}
+// Save the map on screen to the library as a new map
+async function tmAdd(){
+  if(!tmCanEdit())return toast('Your role can view maps but not add them to the library');
+  const name=prompt('Name for this map in the team library',(nodes[0]&&nodes[0].text)||'My map');if(!name||!name.trim())return;
+  await tmPost(name);
+}
+async function tmPost(name){
+  const sig=sigOf(),m=await tmApi('POST','/maps',{name:name.trim(),data:getSaveData(true)},true);
+  tmText=JSON.stringify(JSON.parse(m.text).data);tmMark(JSON.parse(m.text),sig);closeTeam();toast('Saved '+tmMap.name+' to the team library');
+}
+async function tmRename(id){
+  const n=prompt('New name for this map',tmName(id)||(tmMap&&tmMap.id===id?tmMap.name:''));if(!n||!n.trim())return;
+  const r=await tmApi('PATCH','/maps/'+id,{name:n.trim()});
+  if(tmMap&&tmMap.id===id){tmMap.name=r.map.name;lastFileName=r.map.name;updateSaveBadge();}
+  const l=tmList.find(m=>m.id===id);if(l)l.name=r.map.name;
+}
+async function tmSignOut(){if(tmMap)await teamSync(true);await tmApi('POST','/signout');storageSet(TM_LAST,'');location.href='/signin';}
+
+// ── Library window ──
+function tmBox(){
+  let o=document.getElementById('tm-overlay');if(o)return o;
+  o=document.createElement('div');o.id='tm-overlay';
+  o.innerHTML='<div id="tm-box" role="dialog" aria-label="Team maps"><button class="dc-close" type="button" title="Close (Esc)" aria-label="Close">&times;</button><div id="tm-body"></div></div>';
+  o.addEventListener('click',e=>{if(e.target===o||e.target.classList.contains('dc-close'))closeTeam();});
+  o.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();closeTeam();}});
+  document.body.appendChild(o);return o;
+}
+function closeTeam(){const o=document.getElementById('tm-overlay');if(o)o.classList.remove('visible');}
+async function teamLibrary(){
+  tmView='list';const o=tmBox();o.classList.add('visible');
+  const body=document.getElementById('tm-body');
+  try{tmList=(await tmApi('GET','/maps')).maps||[];}catch(e){body.innerHTML='<h2>Team maps</h2><div class="dc-sub">'+esc(e.message)+'</div>';return;}
+  tmRender();
+}
+function tmRender(){
+  const u=tmUser(),ed=tmCanEdit(),body=document.getElementById('tm-body');
+  let h='<h2>'+esc(tmCfg().site||'Team maps')+'</h2><div class="dc-sub">Signed in as '+esc(u.name||'')+' ('+esc(u.role||'')+'). Maps here are shared with your team and saved automatically.</div>';
+  if(ed)h+='<div class="tm-acts"><button class="lt-btn primary" type="button" data-a="new">New blank map</button>'+(tmMap?'':'<button class="lt-btn" type="button" data-a="add">Save this map to the library</button>')+'</div>';
+  h+='<div class="tm-list">'+(tmList.length?tmList.map(m=>'<div class="tm-row'+(tmMap&&tmMap.id===m.id?' cur':'')+'"><button class="tm-open" type="button" data-a="open" data-id="'+m.id+'"><b>'+esc(m.name)+'</b><span>'+esc(tmWhen(m.updatedAt))+(m.updatedBy?' \u00B7 '+esc(m.updatedBy):'')+'</span></button>'
+    +'<span class="tm-r"><button class="lt-btn" type="button" data-a="hist" data-id="'+m.id+'" title="Saved versions">History</button>'+(ed?'<button class="lt-btn" type="button" data-a="ren" data-id="'+m.id+'">Rename</button><button class="lt-btn" type="button" data-a="del" data-id="'+m.id+'">Delete</button>':'')+'</span></div>').join(''):'<div class="dc-sub">No maps yet.'+(ed?' Start one with New blank map, or save the map you have open.':'')+'</div>')+'</div>';
+  h+='<div class="lt-actions"><span>'+(u.role==='admin'?'<a href="/admin" target="_blank" rel="noopener">Admin page</a>':'')+'</span><div class="r"><button class="lt-btn" type="button" data-a="out">Sign out</button><button class="lt-btn" type="button" data-a="close">Close</button></div></div>';
+  body.innerHTML=h;body.onclick=tmClick;
+  const f=body.querySelector('.tm-row.cur .tm-open')||body.querySelector('.tm-open')||body.querySelector('button');if(f)f.focus();
+}
+const tmName=id=>(tmList.find(m=>m.id===id)||{}).name||'';
+async function tmClick(e){
+  const b=e.target.closest('button[data-a]');if(!b)return;
+  const a=b.dataset.a,id=Number(b.dataset.id);
+  try{
+    if(a==='close')return closeTeam();
+    if(a==='back')return tmRender();
+    if(a==='open'){if(tmMap&&tmMap.id===id)return closeTeam();if(tmMap)await teamSync(true);await teamOpen(id);return;}
+    if(a==='new')return tmNew();
+    if(a==='add')return tmAdd();
+    if(a==='ren'){await tmRename(id);return teamLibrary();}
+    if(a==='del'){if(!confirm('Delete "'+tmName(id)+'" from the team library? An admin can restore it.'))return;await tmApi('DELETE','/maps/'+id);if(tmMap&&tmMap.id===id)teamDetach();return teamLibrary();}
+    if(a==='hist')return tmHistory(id);
+    if(a==='restore'){
+      if(!confirm('Restore version '+b.dataset.v+'? It is saved as a new version, so nothing is lost.'))return;
+      if(tmMap&&tmMap.id===id)await teamSync(true);
+      await tmApi('POST','/maps/'+id+'/restore',{version:Number(b.dataset.v)});await teamOpen(id);toast('Restored version '+b.dataset.v);return;
+    }
+    if(a==='out')return tmSignOut();
+  }catch(err){toast(err.message);}
+}
+async function tmHistory(id){
+  const body=document.getElementById('tm-body');
+  const v=(await tmApi('GET','/maps/'+id+'/versions')).versions||[];
+  body.innerHTML='<h2>History: '+esc(tmName(id))+'</h2><div class="dc-sub">The last '+v.length+' saved versions, newest first. Restoring one saves it as a new version.</div><div class="tm-list">'
+    +v.map((x,i)=>'<div class="tm-row"><span class="tm-open"><b>Version '+x.version+(i?'':' (current)')+'</b><span>'+esc(tmWhen(x.savedAt))+(x.savedBy?' \u00B7 '+esc(x.savedBy):'')+'</span></span>'+(i&&tmCanEdit()?'<span class="tm-r"><button class="lt-btn" type="button" data-a="restore" data-id="'+id+'" data-v="'+x.version+'">Restore</button></span>':'')+'</div>').join('')
+    +'</div><div class="lt-actions"><span></span><div class="r"><button class="lt-btn" type="button" data-a="back">Back</button></div></div>';
+  const f=body.querySelector('[data-a=back]');if(f)f.focus();
 }
 // ── About ──
 const UPDATE_URL='https://raw.githubusercontent.com/healeychris/mindloom/main/version.json',REPO_URL='https://github.com/healeychris/mindloom';
@@ -10178,13 +10728,409 @@ function cycleDoneMode(){
   const mv=lastDoneSweep&&lastDoneSweep.moved,had=!!doneBinFor(r,false);
   toast('"'+r.text+'" when done: '+DONE_LABEL[m]+(m==='move'?(mv?' ('+mv+' moved to Done)':'. Completed items go into a folded Done node'):m==='fade'?'. Completed items are dimmed':m==='hide'?'. Completed items are hidden':had?'. Items already in Done stay there':''));
 }
+// ── Ribbon menus (the default layout since 1.79.0) ──
+// Tabs of large and small buttons over the same command list as the classic toolbar (COMMANDS in 005-commands.js). The classic
+// toolbar stays in the page, hidden: its buttons keep each setting's current text, the Ctrl+K palette and the Team edition read it,
+// and Settings > Menus switches back to it. The ribbon reads state from it (rbSync) and runs commands directly (rbRun).
+// File opens a full-window page instead of a menu. While the Date Axis is on, the ribbon shows its tools (the 'axis' entry of RB_TABS, which has no tab of its own).
+// With tabs only, a tab opens for one command and folds away again, except in the Date Axis: there it stays open (rbKeep) until the
+// Date Axis is closed or the open tab is clicked. The four views have their own buttons in the top row (#rb-views); from another tab
+// the Date Axis one brings its tools back, and with the tools showing it closes the Date Axis (rbAxisOpen).
+// Preferences (this browser): prefs.menus 'ribbon'|'classic', prefs.ribbonMode 'full'|'simple' (one line)|'tabs' (tabs only).
+const rbP=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
+const RB_I={
+ bg:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8" r="1.5"/>',
+ ribbon:'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20M2 14h20"/><path d="M6 10.5h3M11 10.5h3"/>',
+ motion:'<path d="M3 12h4M5 7h6M5 17h6"/><circle cx="16" cy="12" r="5"/>',
+ apps:'<rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="8.5" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4h11V8M12 12v4"/>',
+ save:'<path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/>',
+ undo:'<path d="M9 7H4v5"/><path d="M4 12a8 8 0 1 1 2.3 5.6"/>',
+ redo:'<path d="M15 7h5v5"/><path d="M20 12a8 8 0 1 0-2.3 5.6"/>',
+ paste:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 4h6v3H9z"/><path d="M9 12h6M9 16h4"/>',
+ cut:'<circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8 16L19 3M16 16L5 3"/>',
+ copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h2"/>',
+ dup:'<rect x="3" y="3" width="8" height="6" rx="1.5"/><path d="M7 9v4h3M7 13v5h3"/><rect x="10" y="10" width="8" height="5" rx="1.5"/><rect x="10" y="16" width="8" height="5" rx="1.5"/>',
+ child:'<rect x="2" y="9" width="8" height="6" rx="1.5"/><rect x="14" y="4" width="8" height="6" rx="1.5"/><path d="M10 12h2v-5h2"/><path d="M18 14v6M15 17h6"/>',
+ sibling:'<rect x="6" y="3" width="10" height="6" rx="1.5"/><rect x="6" y="15" width="10" height="6" rx="1.5" stroke-dasharray="2 2"/><path d="M2 6v12h4M2 6h4"/>',
+ root:'<circle cx="12" cy="12" r="5"/><path d="M12 9v6M9 12h6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
+ capture:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+ several:'<path d="M4 6h1M4 12h1M4 18h1M9 6h11M9 12h11M9 18h11"/>',
+ rename:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>',
+ details:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+ del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/>',
+ search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+ filter:'<path d="M3 4h18l-7 9v6l-4 2v-8z"/>',
+ done:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/><path d="M3 3l18 18"/>',
+ link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+ dep:'<rect x="2" y="4" width="8" height="6" rx="1.5"/><rect x="14" y="14" width="8" height="6" rx="1.5"/><path d="M6 10v7h6"/><path d="M10 14l3 3-3 3"/>',
+ need:'<rect x="2" y="14" width="8" height="6" rx="1.5"/><rect x="14" y="4" width="8" height="6" rx="1.5"/><path d="M18 10v7h-6"/><path d="M14 14l-3 3 3 3"/>',
+ zone:'<rect x="3" y="4" width="18" height="16" rx="2" stroke-dasharray="3 2"/><rect x="7" y="9" width="6" height="4" rx="1"/><path d="M5 4v-0"/>',
+ zonesel:'<path d="M3 8.5V6a2 2 0 0 1 2-2h3M16 4h3a2 2 0 0 1 2 2v2.5M21 15.5V18a2 2 0 0 1-2 2h-3M8 20H5a2 2 0 0 1-2-2v-2.5"/><rect x="7.5" y="9" width="9" height="6" rx="1"/>',
+ csv:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 12h8M9 15h8M9 18h8M12 12v6"/>',
+ md:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 15V9l2.5 3L11 9v6M16 9v6M14 13l2 2 2-2"/>',
+ merge:'<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 9c0 3 3 3 10 3"/>',
+ tpl:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
+ tplsave:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/>',
+ theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/>',
+ curve:'<path d="M4 18c8 0 6-12 16-12"/><circle cx="4" cy="18" r="1.5"/><circle cx="20" cy="6" r="1.5"/>',
+ tidylinks:'<path d="M4 6h6v12h10M4 12h6"/><path d="M17 15l3 3-3 3"/>',
+ grid:'<path d="M3 3h18v18H3zM9 3v18M15 3v18M3 9h18M3 15h18"/>',
+ maptype:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="2"/><circle cx="20" cy="5" r="2"/><circle cx="4" cy="19" r="2"/><circle cx="20" cy="19" r="2"/><path d="M6 6l3.5 4M18 6l-3.5 4M6 18l3.5-4M18 18l-3.5-4"/>',
+ agenda:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h3M7 17h3M13 13h4M13 17h4"/>',
+ timeline:'<path d="M3 20h18"/><rect x="4" y="5" width="8" height="3" rx="1"/><rect x="8" y="10" width="10" height="3" rx="1"/><rect x="12" y="15" width="7" height="3" rx="1"/>',
+ board:'<rect x="3" y="3" width="5" height="18" rx="1.5"/><rect x="10" y="3" width="5" height="12" rx="1.5"/><rect x="17" y="3" width="4" height="8" rx="1.5"/>',
+ dateaxis:'<path d="M3 5h18M7 3v4M12 3v4M17 3v4"/><rect x="4" y="10" width="9" height="3" rx="1"/><rect x="9" y="16" width="11" height="3" rx="1"/>',
+ report:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5"/><path d="M9 17v-3M12 17v-6M15 17v-4"/>',
+ legend:'<rect x="3" y="4" width="4" height="4" rx="1"/><rect x="3" y="10" width="4" height="4" rx="1"/><rect x="3" y="16" width="4" height="4" rx="1"/><path d="M10 6h11M10 12h11M10 18h11"/>',
+ stats:'<path d="M3 21h18"/><rect x="5" y="11" width="3" height="8"/><rect x="10.5" y="6" width="3" height="13"/><rect x="16" y="14" width="3" height="5"/>',
+ minimap:'<rect x="3" y="3" width="18" height="18" rx="2"/><rect x="12" y="12" width="6" height="6" rx="1"/>',
+ bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
+ views:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ focus:'<path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5"/><circle cx="12" cy="12" r="3"/>',
+ fit:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path d="M9 9l-5-5M15 9l5-5M15 15l5 5M9 15l-5 5"/>',
+ centre:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/>',
+ collapse:'<path d="M7 4l5 5 5-5M7 20l5-5 5 5"/>',
+ expand:'<path d="M7 9l5-5 5 5M7 15l5 5 5-5"/>',
+ shift:'<path d="M3 12h14M13 8l4 4-4 4"/><rect x="18" y="5" width="3" height="14" rx="1"/>',
+ baseline:'<rect x="3" y="6" width="10" height="4" rx="1" stroke-dasharray="2 2"/><rect x="8" y="14" width="12" height="4" rx="1"/><path d="M3 21h18"/>',
+ whatif:'<rect x="3" y="5" width="8" height="4" rx="1"/><rect x="11" y="15" width="10" height="4" rx="1"/><path d="M7 9v8h4"/><path d="M15 6c2-2 5 0 3 2s-1 2-1 3"/><circle cx="17" cy="13" r=".5" fill="currentColor"/>',
+ impact:'<circle cx="12" cy="12" r="2.5"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="9.5" stroke-dasharray="2 2.5"/>',
+ depcheck:'<rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v6h7.5v2"/><path d="M14 6l2 2 4-4"/>',
+ shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+ raci:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
+ coverage:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/>',
+ shared:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 15c3-1 7 0 8 4"/>',
+ autosave:'<path d="M5 3h11l3 3v15H5z"/><path d="M12 10v5M9.5 12.5L12 15l2.5-2.5" />',
+ person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
+ comments:'<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+ workshop:'<rect x="3" y="4" width="7" height="7" rx="1" transform="rotate(-6 6 7)"/><rect x="13" y="5" width="7" height="7" rx="1" transform="rotate(5 16 8)"/><rect x="7" y="13" width="7" height="7" rx="1"/>',
+ tour:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+ guide:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
+ welcome:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/>',
+ about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ keys:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/>',
+ folder:'<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
+ newmap:'<path d="M6 2h9l5 5v15H6z"/><path d="M15 2v5h5M13 11v6M10 14h6"/>',
+ print:'<path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><rect x="7" y="14" width="10" height="7"/>',
+ png:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+ svg:'<path d="M4 20L20 4"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="4" r="2"/><path d="M4 4c8 0 8 16 16 16"/>',
+ presets:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
+ export:'<path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 14v6h14v-6"/>',
+ import:'<path d="M12 15V3M7 10l5 5 5-5"/><path d="M5 14v6h14v-6"/>',
+ history:'<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/>',
+ lines:'<path d="M4 7h4l4 10h8"/><path d="M17 14l3 3-3 3"/>',
+ bars:'<rect x="3" y="5" width="10" height="4" rx="1"/><rect x="7" y="11" width="13" height="4" rx="1" fill="currentColor" opacity=".35"/><rect x="5" y="17" width="8" height="3" rx="1"/>',
+ lanes:'<path d="M3 4h18M3 10h18M3 16h18M3 22h18" opacity=".6"/><rect x="5" y="6" width="8" height="2" rx="1"/><rect x="9" y="12" width="9" height="2" rx="1"/>',
+ undated:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M9 13l6 6M15 13l-6 6"/>',
+ slide:'<rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M12 17v4M8 21h8"/><path d="M6 12l3-3 3 2 5-4"/>',
+ crit:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+ fold:'<path d="M3 6h18M3 12h12M3 18h18"/><path d="M18 10l3 2-3 2"/>',
+ today:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><circle cx="12" cy="15" r="2" fill="currentColor"/>',
+ more:'<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>',
+ chevup:'<path d="M6 15l6-6 6 6"/>',
+ chevdown:'<path d="M6 9l6 6 6-6"/>',
+ display:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h0M10 6.5h0"/><path d="M7 13h4M7 16h7"/>',
+};
+const rbIc=k=>k?rbP(RB_I[k]||RB_I.more):'';
+// layout pictures for the Arrange gallery
+const RB_LT={
+ h:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="10" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M9 13h4M13 5v16M13 5h4M13 13h4M13 21h4"/><rect x="17" y="2" width="9" height="5" rx="1"/><rect x="17" y="10.5" width="9" height="5" rx="1"/><rect x="17" y="19" width="9" height="5" rx="1"/></svg>',
+ v:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="13" y="1" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M17 7v4M5 11h24M5 11v4M17 11v4M29 11v4"/><rect x="1" y="15" width="8" height="6" rx="1"/><rect x="13" y="15" width="8" height="6" rx="1"/><rect x="25" y="15" width="8" height="6" rx="1"/></svg>',
+ b:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="13" y="10" width="8" height="6" rx="1.5" fill="currentColor"/><path d="M13 13H9M9 5v16M21 13h4M25 5v16"/><rect x="1" y="3" width="8" height="5" rx="1"/><rect x="1" y="18" width="8" height="5" rx="1"/><rect x="25" y="3" width="8" height="5" rx="1"/><rect x="25" y="18" width="8" height="5" rx="1"/></svg>',
+ r:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="17" cy="13" r="3.5" fill="currentColor"/><path d="M17 13L6 4M17 13L28 4M17 13L4 15M17 13L30 15M17 13l-6 10M17 13l6 10"/><circle cx="6" cy="4" r="2"/><circle cx="28" cy="4" r="2"/><circle cx="4" cy="15" r="2"/><circle cx="30" cy="15" r="2"/><circle cx="11" cy="23" r="2"/><circle cx="23" cy="23" r="2"/></svg>',
+ l:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="10" width="7" height="6" rx="1.5" fill="currentColor"/><rect x="13" y="4" width="7" height="5" rx="1"/><rect x="13" y="17" width="7" height="5" rx="1"/><rect x="26" y="10" width="7" height="6" rx="1"/><path d="M8 13l5-7M8 13l5 6M20 6.5l6 6M20 19.5l6-6"/></svg>',
+ f:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="2" width="7" height="5" rx="1" fill="currentColor"/><rect x="1" y="17" width="7" height="5" rx="1" fill="currentColor"/><rect x="13" y="2" width="7" height="5" rx="1"/><rect x="13" y="17" width="7" height="5" rx="1"/><rect x="26" y="17" width="7" height="5" rx="1"/><path d="M8 4.5h5M8 19.5h5M20 19.5h6M20 4.5h3v15"/></svg>',
+ o:'<svg viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="1" width="12" height="5" rx="1" fill="currentColor"/><path d="M6 6v16M6 10.5h4M6 16.5h4M6 22h4"/><rect x="10" y="8" width="14" height="5" rx="1"/><rect x="10" y="14" width="14" height="5" rx="1"/><rect x="10" y="20" width="10" height="4" rx="1"/></svg>',
+};
+const RB_SH={ // shape thumbnails
+ '':'<rect x="3" y="4" width="22" height="12" rx="3"/>',pill:'<rect x="3" y="4" width="22" height="12" rx="6"/>',square:'<rect x="3" y="4" width="22" height="12"/>',ellipse:'<ellipse cx="14" cy="10" rx="11" ry="6.5"/>',
+ database:'<path d="M4 5v10c0 2 20 2 20 0V5"/><ellipse cx="14" cy="5" rx="10" ry="2.5"/>',hexagon:'<path d="M7 3h14l4 7-4 7H7l-4-7z"/>',diamond:'<path d="M14 2l11 8-11 8-11-8z"/>',document:'<path d="M4 3h20v12c-6-3-14 3-20 0z"/>'};
+const rbShSvg=k=>'<svg viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.5">'+RB_SH[k]+'</svg>';
+
+// item builders: L large, S small, C a column of small ones, G a group. Options: sel (needs a selection), tog (pressed while on),
+// val (shows the setting's value), adv (specialist: hidden by Simple Menus), menu (opens a list), fn (runs this instead of a command)
+const L=(icon,label,cmd,o)=>Object.assign({t:'L',icon,label,cmd},o||{});
+const S=(icon,label,cmd,o)=>Object.assign({t:'S',icon,label,cmd},o||{});
+const C=(...items)=>({t:'C',items});
+const G=(label,items,o)=>Object.assign({label,items},o||{});
+const sel={sel:true},tog={tog:true},val={val:true},adv={adv:true},aT={adv:true,tog:true},aV={adv:true,val:true},aS={adv:true,sel:true};
+const RB_TABS=[
+ {id:'home',label:'Home',groups:[
+  G('Clipboard',[L('paste','Paste','edit.pasteSelection'),C(S('cut','Cut','edit.cutSelection',sel),S('copy','Copy','edit.copySelection',sel),S('dup','Duplicate','edit.duplicateSelected',sel))]),
+  G('Add',[L('child','Child','tb.addChild',sel),L('sibling','Sibling','tb.addSibling',sel),C(S('root','New root','tb.addRootNode'),S('capture','Quick capture','edit.openCapture'),S('several','Add several','edit.openBulkAdd',sel))]),
+  G('Node',[L('details','Details','edit.showDetailForSelected',sel),C(S('rename','Rename','edit.editSelected',sel),S('del','Delete','edit.deleteSelected',sel),S('bookmark','Bookmark','ctx.toggleBookmarkSelected',aS))]),
+  G('Colour',[{t:'colours'}]),
+  G('Find',[L('search','Search','view.toggleSearch'),C(S('filter','Filter bar','view.toggleFilter'),S('done','Hide completed','settings.toggleHideCompleted',tog),S('impact','Show impact','view.showImpactSelected',sel))]),
+ ]},
+ {id:'insert',label:'Insert',groups:[
+  G('Links',[L('link','Cross-link','link.startLinkMode',sel),C(S('dep','Depends on…','link.startDependencyDep',sel),S('need','Needed by…','link.startDependencyNeed',sel))]),
+  G('Zones',[L('zone','Zone','zone.add'),L('zonesel','Around selection','zone.around',sel)]),
+  G('Bring in',[C(S('csv','From CSV','file.importCSV'),S('md','From Markdown','file.importMarkdown'),S('merge','Merge from file…','file.openMerge',adv))]),
+  G('Templates',[L('tpl','New from template','file.openTemplates',adv),C(S('tplsave','Save as template','file.saveAsTemplate',adv))],{adv:true}),
+ ]},
+ {id:'design',label:'Design',groups:[
+  G('Arrange',[{t:'layouts'}]),
+  G('Shape',[{t:'shapes'}],{adv:true}),
+  G('Map',[L('maptype','Map type','',{menu:'maptype',id:'rb-type',val:true}),C(S('curve','Connectors','settings.toggleConnStyle',val),S('tidylinks','Tidy Links','settings.toggleTidyLinks',tog),S('grid','Snap to grid','settings.toggleSnap',aT))]),
+  G('Look',[L('theme','Theme','settings.toggleTheme',val),L('bg','Background','',{menu:'bg'}),C(S('legend','Rename colours','view.toggleLegend'),S('focus','Highlight selection','settings.toggleFocusSel',aT))]),
+ ]},
+ {id:'view',label:'View',groups:[
+  G('Views',[L('agenda','Agenda','tb.toggleAgenda',tog),L('timeline','Timeline','tb.toggleTimeline',tog),L('board','Board','tb.toggleBoard',tog),L('dateaxis','Date Axis','tb.toggleDateMode',tog)]),
+  G('Zoom',[L('fit','Fit all','view.fitAll'),C(S('centre','Centre','view.centreView'),S('collapse','Collapse all','view.collapseAll'),S('expand','Expand all','view.expandAll'))]),
+  G('Show',[C(S('legend','Legend','view.toggleLegend'),S('stats','Statistics','view.toggleStatsPanel'),S('minimap','Minimap','view.toggleMinimap',adv)),C(S('bookmark','Bookmarks','view.toggleBookmarks',adv),S('views','Saved views','view.toggleViews',adv),S('focus','Focus roots','view.toggleFocusPanel',adv))]),
+ ]},
+ {id:'plan',label:'Plan',groups:[
+  G('Schedule',[L('dateaxis','Date Axis','tb.toggleDateMode',tog),L('whatif','What if it slips?','',{adv:true,fn:()=>wiToggle(),on:()=>typeof wiOn!=='undefined'&&wiOn}),C(S('shift','Shift dates…','edit.openShiftDates',aS),S('baseline','Baselines…','settings.toggleBaselines',adv))]),
+  G('Check',[L('impact','Impact','view.showImpactSelected',sel),C(S('depcheck','Dependency check','view.openDepCheck'),S('shield','Control & risk gaps','view.openControlCheck'))]),
+  G('People',[C(S('raci','RACI matrix','view.openRaci',adv),S('raci','RACI key','view.toggleRaciKey',adv),S('coverage','Coverage','view.openCoverage',adv))],{adv:true}),
+  G('Report',[L('report','Status report','tb.toggleReport',tog),C(S('stats','Statistics','view.toggleStatsPanel'),S('agenda','Agenda','tb.toggleAgenda',tog))]),
+ ]},
+ {id:'share',label:'Share',groups:[
+  G('Together',[L('shared','Shared map','file.toggleShared',aT),C(S('autosave','Auto-save to file','file.toggleAutoFile',tog),S('person','Your name','settings.setAuthorName',aV))]),
+  G('Workshop',[L('workshop','Workshop mode','settings.toggleWorkshop',aT),L('workshop','Workshop panel','tb.wsTogglePanel',tog),C(S('comments','Activity & comments','settings.toggleActivity',aT))]),
+  G('Send',[L('png','Picture (PNG)','file.exportPNG'),C(S('svg','SVG for slides','file.exportSVG'),S('report','Status report','tb.toggleReport',tog),S('print','Print','file.printMap'))]),
+  G('Learn',[L('tour','How to share','file.startShareTour')]),
+ ]},
+ {id:'settings',label:'Settings',groups:[
+  G('Appearance',[L('theme','Theme','settings.toggleTheme',val),L('bg','Background','',{menu:'bg'}),C(S('curve','Connectors','settings.toggleConnStyle',val),S('tidylinks','Tidy Links','settings.toggleTidyLinks',tog),S('display','Simple Menus','settings.toggleSimpleMenus',tog)),C(S('ribbon','Menus','settings.toggleRibbon',val))]),
+  G('Editing',[C(S('done','Hide completed','settings.toggleHideCompleted',tog),S('grid','Snap to grid','settings.toggleSnap',aT),S('focus','Highlight selection','settings.toggleFocusSel',aT)),C(S('details','Details layout','settings.cycleDetailLayout',aV),S('views','Hover popups','settings.toggleHoverPopup',aT),S('motion','Smooth motion','settings.toggleMotion',aT))]),
+  G('Specialist',[C(S('comments','Activity & comments','settings.toggleActivity',aT),S('person','Your name','settings.setAuthorName',aV),S('workshop','Workshop mode','settings.toggleWorkshop',aT)),C(S('apps','App mapping','settings.toggleDepMap',aT),S('baseline','Baselines…','settings.toggleBaselines',adv))],{adv:true}),
+  G('Date Axis',[C(S('lanes','Lane bands','settings.toggleLaneBands',aT),S('undated','Undated nodes','settings.toggleShowUndated',aV),S('lines','Lines','settings.cycleLinkVis',{adv:true,val:true,menu:'lines'})),C(S('bars','Bar colours','settings.toggleBarColors',aV),S('crit','Critical path only','settings.toggleCritOnly',aT),S('slide','Slide view','settings.toggleSlide',aT))],{adv:true}),
+ ]},
+ {id:'help',label:'Help',groups:[
+  G('Learn',[L('tour','1-minute tour','file.startTour'),L('guide','User Guide','file.openGuide'),C(S('welcome','Welcome screen','file.openWelcome'),S('keys','Every command','app.openPalette'),S('about','About MindLoom','file.showAbout'))]),
+  G('Sharing',[L('shared','How to share','file.startShareTour')]),
+ ]},
+ {id:'axis',label:'Date Axis',noTab:true,groups:[
+  G('Go to',[{t:'quarters'}]),
+  G('Show',[C(S('lines','Lines','settings.cycleLinkVis',{val:true,menu:'lines'}),S('bars','Bar colours','settings.toggleBarColors',val),S('lanes','Lane bands','settings.toggleLaneBands',tog)),C(S('undated','Undated nodes','settings.toggleShowUndated',val),S('fold','Fold lanes','',{fn:()=>dmFoldAll()}))]),
+  G('Present',[L('slide','Slide view','settings.toggleSlide',tog),L('crit','Critical path','settings.toggleCritOnly',tog),C(S('png','Export PNG','file.exportPNG'),S('presets','Export presets','file.toggleExportPresets',adv))]),
+  G('Plan',[L('whatif','What if it slips?','',{adv:true,fn:()=>wiToggle(),on:()=>typeof wiOn!=='undefined'&&wiOn}),L('baseline','Baselines','settings.toggleBaselines',adv),C(S('shift','Shift dates…','edit.openShiftDates',aS))]),
+  G('Close',[L('dateaxis','Close Date Axis','tb.toggleDateMode')]),
+ ]},
+];
+const rbEsc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const rbPlain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return d.textContent;};
+// the classic toolbar and right-click menu stay in the page (hidden) and keep each setting's current text, so the ribbon reads state from them
+const rbSrc=id=>document.querySelector('#toolbar [data-cmd="'+id+'"]')||document.querySelector('#ctx-menu [data-cmd="'+id+'"]');
+let rbItems=[],rbTab='home',rbScope='All',rbLastDate=false,rbKeep=false,rbBg=null;
+const rbMode=()=>['full','simple','tabs'].includes(prefs.ribbonMode)?prefs.ribbonMode:'full';
+const ribbonOn=()=>prefs.menus!=='classic'&&!window.__classic;
+function rbTip(it){const c=CMD[it.cmd];if(!c)return it.label;const name=rbPlain(c.label).replace(/:.*/,'');return name+(c.hint?' ('+c.hint+')':'')+(c.tip?'\n'+rbPlain(c.tip):'');}
+function rbBtn(it){
+  const i=rbItems.push(it)-1,cl='rb-btn '+(it.t==='L'?'lg':'sm')+(it.adv?' adv':'');
+  return '<button type="button" class="'+cl+'" data-i="'+i+'"'+(it.cmd?' data-cmd="'+it.cmd+'"':'')+(it.id?' id="'+it.id+'"':'')+' title="'+rbEsc(rbTip(it))+'">'+rbIc(it.icon)+'<span class="lb">'+rbEsc(it.label)+'</span>'+(it.val?'<span class="val"></span>':'')+(it.menu?'<span class="dd-caret" aria-hidden="true">&#9660;</span>':'')+'</button>';
+}
+function rbSpecial(it){
+  if(it.t==='colours')return '<div class="rb-swatches">'+COLORS.map(c=>'<button type="button" class="rb-sw" data-col="'+c.id+'" style="background:'+c.bg+';border-color:'+c.border+'" title="'+rbEsc(c.label)+'" aria-label="Colour: '+rbEsc(c.label)+'"></button>').join('')+'</div>';
+  if(it.t==='layouts'){const L6=[['h','Horizontal','H'],['v','Vertical','V'],['b','Balanced','B'],['r','Radial','R'],['l','Layered','L'],['f','By branch','F'],['o','Outline','O']];
+    return '<div class="rb-gallery">'+L6.map(x=>'<button type="button" class="rb-tile" data-lay="'+x[2]+'" title="Tidy layout: '+x[1]+'">'+RB_LT[x[0]]+x[1]+'</button>').join('')+'</div><div class="rb-seg"><span class="rb-seg-h">Apply to</span><button type="button" data-scope="All"'+(rbScope==='All'?' class="on"':'')+'>Whole map</button><button type="button" data-scope="Branch"'+(rbScope==='Branch'?' class="on"':'')+'>Selected branch</button></div>';}
+  if(it.t==='shapes'){const k=[['','Rounded'],['pill','Pill'],['square','Square'],['ellipse','Ellipse'],['database','Database'],['hexagon','Hexagon'],['diamond','Diamond'],['document','Document']];
+    return '<div class="rb-gallery shapes">'+k.map(x=>'<button type="button" class="rb-tile" data-shape="'+x[0]+'" title="'+x[1]+' shape for the selected node(s)">'+rbShSvg(x[0])+x[1]+'</button>').join('')+'</div>';}
+  if(it.t==='quarters')return '<div class="rb-q">'+[1,2,3,4,0].map(q=>rbBtn({t:'S',label:q?'Q'+q:'Year',fn:()=>dmZoomQ(q),noIc:1})).join('')+rbBtn({t:'S',label:'Today',fn:()=>dmJumpToday(),noIc:1})+'</div>';
+  return '';
+}
+function rbRender(){
+  const rb=$('#rb');if(!rb)return;
+  rbItems=[];
+  if(!ribbonOn()){$('#rb-tabs').innerHTML='';$('#rb-body').innerHTML='';return;}   // classic menus: no second copy of every button in the page
+  const tab=RB_TABS.find(t=>t.id===rbTab)||RB_TABS[0];
+  const body=tab.groups.map(g=>{
+    const inner=g.items.map(it=>it.t==='C'?'<div class="rb-col">'+it.items.map(rbBtn).join('')+'</div>':(it.t==='L'||it.t==='S')?rbBtn(it):rbSpecial(it)).join('');
+    const smalls=[];g.items.forEach(it=>{if(it.t==='C')smalls.push(...it.items);});
+    const more=smalls.length?'<button type="button" class="rb-btn sm rb-more" data-more="'+rbEsc(JSON.stringify(smalls.map(s=>rbItems.indexOf(s))))+'" title="More in '+rbEsc(g.label)+'" aria-label="More in '+rbEsc(g.label)+'">'+rbIc('more')+'</button>':'';
+    return '<div class="rb-group'+(g.adv?' adv':'')+'" role="group" aria-label="'+rbEsc(g.label)+'"><div class="rb-items">'+inner+more+'</div><div class="rb-label">'+rbEsc(g.label)+'</div></div>';
+  }).join('').replace(/<svg[^>]*><\/svg>/g,'');
+  $('#rb-tabs').innerHTML='<button type="button" class="rb-tab file" data-tab="file" title="New, open, save, export, print and help">File</button>'
+    +RB_TABS.filter(t=>!t.noTab).map(t=>'<button type="button" role="tab" class="rb-tab" data-tab="'+t.id+'">'+t.label+'</button>').join('');
+  $('#rb-body').innerHTML=body+'<button type="button" class="rb-icon-btn" id="rb-pin" title="Show tabs only (Ctrl+F1)" aria-label="Show tabs only">'+rbIc('chevup')+'</button>';
+  rbSync();
+}
+function rbRun(it){
+  if(it.fn)it.fn();
+  else if(it.cmd){const c=CMD[it.cmd];if(!c)return;const f=window[c.fn]||Function('return '+c.fn)();f.apply(null,c.args||[]);}
+  closeRbMenu();$('#rb').classList.remove('peek');
+  setTimeout(rbSync,60);setTimeout(rbSync,400);
+}
+// a small list that opens from a ribbon button (Map type, Lines, Background, the "more" button of the one-line ribbon, display options)
+function openRbMenu(anchor,html,onPick){
+  const m=$('#rb-menu');closeRbMenu();m.innerHTML=html;m.classList.add('open');
+  const r=anchor.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(4,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
+  m.onclick=e=>{const b=e.target.closest('button[data-k],button[data-c],button[data-m]');if(!b)return;closeRbMenu();onPick(b);};
+}
+function rbLinesMenu(anchor){
+  const T={selected:"The selected node's lines",links:'Every cross-link, Depends on and Needed by',all:'Every connection and the branch lines',off:'No lines'};
+  openRbMenu(anchor,'<div class="hd">Lines</div>'+LINKVIS_ORDER.map(k=>'<button type="button" data-k="'+k+'" class="'+(linkVis===k?'on':'')+'"><span>'+LINKVIS_NAME[k]+'<small>'+T[k]+'</small></span></button>').join(''),b=>{pickLinkVis(b.dataset.k);rbSync();});
+}
+// the "more" list of the one-line ribbon. On the Date Axis tab it opens again after a setting changes, so several can be set in a row
+function rbMore(mo){
+  rbSync();
+  const list=JSON.parse(mo.dataset.more).map(i=>[rbItems[i],$('#rb .rb-btn[data-i="'+i+'"]')]).filter(([it])=>!(it.adv&&document.body.classList.contains('simple-menus'))&&!rbHidden(it));
+  openRbMenu(mo,list.map(([it,b],k)=>{const v=b&&b.querySelector('.val');return '<button type="button" data-k="'+k+'"'+(b&&b.classList.contains('pressed')?' class="on"':'')+'>'+rbIc(it.icon)+rbEsc(it.label)+(v&&v.textContent?'<span class="val">'+rbEsc(v.textContent)+'</span>':'')+'</button>';}).join(''),x=>{
+    const it=list[+x.dataset.k][0];
+    if(it.menu==='lines'){rbLinesMenu(mo);return;}
+    rbRun(it);if(rbTab==='axis'&&(it.tog||it.val)&&mo.isConnected)rbMore(mo);});
+}
+function closeRbMenu(){
+  const m=$('#rb-menu');if(!m||!m.classList.contains('open'))return;
+  if(rbBg){rbBg.forEach(([el,p,nx])=>p.insertBefore(el,nx));rbBg=null;}   // the background swatches go back into the Settings menu
+  m.classList.remove('open');m.innerHTML='';
+}
+function rbBackground(anchor){
+  openRbMenu(anchor,'<div class="hd">Background</div><div id="rb-bg1"></div><div class="hd">Pattern</div><div id="rb-bg2"></div>',()=>{});
+  rbBg=[];[['#bg-colors','#rb-bg1'],['#bg-patterns','#rb-bg2']].forEach(([a,b])=>{const el=$(a);if(!el)return;rbBg.push([el,el.parentNode,el.nextSibling]);$(b).appendChild(el);});
+}
+function rbWire(){
+  const rb=$('#rb');
+  rb.addEventListener('click',e=>{
+    const t=e.target.closest('[data-tab]');
+    if(t){const id=t.dataset.tab;if(id==='file'){openBackstage();return;}
+      if(rbMode()==='tabs'&&dateMode){rbKeep=!(rbTab===id&&rbKeep);rbTab=id;rbRender();rbLayout();return;}
+      if(rbMode()==='tabs'){const was=rbTab===id&&rb.classList.contains('peek');rbTab=id;rbRender();rb.classList.toggle('peek',!was);return;}
+      rbTab=id;rbRender();return;}
+    const b=e.target.closest('.rb-btn[data-i]');
+    if(b){const it=rbItems[+b.dataset.i];
+      if(it.menu==='maptype'){const ids=['type.plan','type.mind','type.work','type.apps','type.people'];
+        openRbMenu(b,'<div class="hd">Map type</div>'+ids.map(id=>'<button type="button" data-c="'+id+'" class="'+(mapType===CMD[id].args[0]?'on':'')+'" title="'+rbEsc(rbPlain(CMD[id].tip))+'">'+rbPlain(CMD[id].label)+'</button>').join(''),x=>rbRun({cmd:x.dataset.c}));return;}
+      if(it.menu==='bg'){rbBackground(b);return;}
+      if(it.menu==='lines'){rbLinesMenu(b);return;}
+      rbRun(it);return;}
+    const mo=e.target.closest('[data-more]');
+    if(mo){rbMore(mo);return;}
+    const sw=e.target.closest('[data-col]');if(sw){if(!selectedId){toast('Select a node first');return;}setNodeColor(sw.dataset.col);return;}
+    const ly=e.target.closest('[data-lay]');
+    if(ly){const k=ly.dataset.lay;if(k==='O'){rbRun({cmd:'tidy.autoLayoutOutline'});return;}
+      if(rbScope==='Branch'&&!selectedId){toast('Select a branch first');return;}rbRun({cmd:'tidy.tidyLayout'+k+rbScope});return;}
+    const sc=e.target.closest('[data-scope]');if(sc){rbScope=sc.dataset.scope;rb.querySelectorAll('[data-scope]').forEach(x=>x.classList.toggle('on',x===sc));return;}
+    const sh=e.target.closest('[data-shape]');if(sh){if(!selectedId&&!multiSelected.size){toast('Select a node first');return;}setShape(sh.dataset.shape);return;}
+    const vw=e.target.closest('[data-view]');if(vw){if(vw.dataset.view==='tb.toggleDateMode'&&dateMode&&!rbAxisOpen()){rbTab='axis';rbKeep=true;rbRender();rbLayout();return;}rbRun({cmd:vw.dataset.view});return;}
+    if(e.target.closest('[data-q]')){rbRun({cmd:e.target.closest('[data-q]').dataset.q});return;}
+    if(e.target.closest('#rb-tell')){openPalette();return;}
+    if(e.target.closest('#rb-pin')){setRibbonMode('tabs');return;}
+    const d=e.target.closest('#rb-disp');
+    if(d){const m=rbMode();openRbMenu(d,'<div class="hd">Ribbon</div><button type="button" data-m="full" class="'+(m==='full'?'on':'')+'">Full ribbon</button><button type="button" data-m="simple" class="'+(m==='simple'?'on':'')+'">Simplified ribbon (one line)</button><button type="button" data-m="tabs" class="'+(m==='tabs'?'on':'')+'">Show tabs only</button><hr><button type="button" data-m="classic">Classic menus instead</button>',x=>{if(x.dataset.m==='classic')setRibbon(false);else setRibbonMode(x.dataset.m);});}
+  });
+  rb.addEventListener('dblclick',e=>{const t=e.target.closest('[data-tab]');if(t&&t.dataset.tab!=='file')setRibbonMode(rbMode()==='tabs'?'full':'tabs');});
+  document.addEventListener('mousedown',e=>{
+    const m=$('#rb-menu');if(m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('#rb [data-i],#rb [data-more],#rb-disp'))closeRbMenu();
+    if(rb.classList.contains('peek')&&!rb.contains(e.target)&&!m.contains(e.target))rb.classList.remove('peek');
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){if($('#rb-bs').classList.contains('open')){closeBackstage();e.stopPropagation();e.preventDefault();return;}
+      if($('#rb-menu').classList.contains('open')){closeRbMenu();e.stopPropagation();e.preventDefault();return;}}
+    // the File page covers the map: plain keys (Delete, Tab, Enter ...) must not change the map behind it; a Ctrl shortcut goes back to the map first
+    if($('#rb-bs').classList.contains('open')){if((e.ctrlKey||e.metaKey)&&e.key.length===1)closeBackstage();else if(e.key!=='F1'){e.stopPropagation();return;}}
+    if(e.key==='F1'&&(e.ctrlKey||e.metaKey)&&ribbonOn()){e.preventDefault();setRibbonMode(rbMode()==='tabs'?'full':'tabs');}
+  },true);
+  document.addEventListener('click',()=>setTimeout(rbSync,30),true);
+  document.addEventListener('keyup',()=>setTimeout(rbSync,30),true);
+}
+const rbHidden=it=>{const s=it.cmd&&rbSrc(it.cmd);return !!(s&&(s.dataset.tmHide||s.style.display==='none'));};
+// keep the ribbon in step with the app: pressed buttons, setting values, what needs a selection, the Date Axis tools
+const rbAxisOpen=()=>dateMode&&rbTab==='axis'&&(rbMode()!=='tabs'||rbKeep);
+function rbSync(){
+  const rb=$('#rb');if(!rb||!ribbonOn())return;
+  if(dateMode!==rbLastDate){rbLastDate=dateMode;rbKeep=dateMode;rbLayout();if(dateMode&&rbTab!=='axis'){rbTab='axis';rbRender();return;}if(!dateMode&&rbTab==='axis'){rbTab='view';rbRender();return;}}
+  rb.querySelectorAll('[data-view]').forEach(b=>{const c=b.dataset.view,s=rbSrc(c),p=!!s&&s.classList.contains('active');b.classList.toggle('on',p);b.setAttribute('aria-pressed',p);const ax=c==='tb.toggleDateMode'&&dateMode;b.hidden=!ax&&(['mind','work','apps'].includes(mapType)||(mapType==='people'&&c!=='tb.toggleAgenda')||rbHidden({cmd:c}));   // the way back to the Date Axis tools always shows
+    if(c==='tb.toggleDateMode'){const t=ax&&!rbAxisOpen()?'Show the Date Axis tools':ax?'Close the Date Axis and return to the map':rbTip({cmd:c});if(b.title!==t)b.title=t;}});   // the same views the classic toolbar shows for the map type
+  // a Mind map, Workshop or Application landscape map hides the Plan tab (as the classic toolbar hides its planning views); View keeps every view
+  const noPlan=['mind','work','apps'].includes(mapType),pt=rb.querySelector('[data-tab="plan"]');if(pt)pt.hidden=noPlan;
+  if(noPlan&&rbTab==='plan'){rbTab='view';rbRender();return;}
+  const mt=$('#rb-type .val');if(mt){const e=mtList().find(x=>x[0]===mapType);if(e&&mt.textContent!==e[1])mt.textContent=e[1];}
+  rb.querySelectorAll('[data-tab]').forEach(b=>{b.classList.toggle('on',b.dataset.tab===rbTab);if(b.getAttribute('role'))b.setAttribute('aria-selected',b.dataset.tab===rbTab);});
+  const hasSel=!!selectedId||multiSelected.size>0;
+  rb.querySelectorAll('.rb-btn[data-i]').forEach(b=>{const it=rbItems[+b.dataset.i];if(!it)return;
+    b.classList.toggle('dim',!!it.sel&&!hasSel);
+    if(it.on){b.classList.toggle('pressed',!!it.on());}
+    const s=it.cmd&&rbSrc(it.cmd);if(!s)return;
+    b.style.display=rbHidden(it)?'none':'';
+    const txt=(s.childNodes[0]?s.childNodes[0].textContent:s.textContent),v=(txt.split(':')[1]||'').trim();
+    if(it.tog){const p=s.classList.contains('active')||s.classList.contains('on')||/^(On|Shown)\b/.test(v);b.classList.toggle('pressed',p);b.setAttribute('aria-pressed',p);}
+    if(it.val){const e=b.querySelector('.val');if(e&&e.textContent!==v)e.textContent=v;}
+  });
+  // a group whose buttons are all hidden (Simple Menus, Team edition) is hidden too, rather than showing just its name
+  rb.querySelectorAll('.rb-group').forEach(g=>{g.style.display='';const vis=[...g.querySelectorAll('button')].some(x=>x.offsetWidth>0);if(!vis)g.style.display='none';});
+  rbDock();rbFit();
+}
+// Fit the top row to the window, a step at a time until every tab shows: 1 search box as an icon, 2 views as words, 3 views as icons, 4 no views (but Date Axis while it is on)
+let rbFitKey='';
+function rbFit(){
+  const rb=$('#rb'),t=$('#rb-tabs');if(!t.clientWidth)return;
+  const key=[innerWidth,$('#rb-left').offsetWidth,$('#rb-right').offsetWidth,[...rb.querySelectorAll('.rb-tab,[data-view]')].filter(b=>!b.hidden).length].join();
+  if(key===rbFitKey)return;rbFitKey=key;
+  for(let k=0;k<5;k++){rb.dataset.fit=k;if(t.scrollWidth<=t.clientWidth+1)break;}
+}
+// the status chips (save state, who is here, overdue) and the Team map menu live in the toolbar; show them in the ribbon's top row
+const RB_DOCK=[['dd-team','#rb-left'],['who-chip','#rb-right'],['save-badge','#rb-right'],['due-badge','#rb-right'],['stats','body']];
+function rbDock(){
+  const on=document.body.classList.contains('rb-on');
+  RB_DOCK.forEach(([id,slot])=>{const el=document.getElementById(id);if(!el)return;
+    if(on&&el.closest('#toolbar'))$(slot).appendChild(el);
+    else if(!on&&!el.closest('#toolbar')){const tb=$('#toolbar');if(id==='dd-team'){const br=tb.querySelector('.brand'),sep=br&&br.nextElementSibling;(sep||br).after(el);}else tb.appendChild(el);}
+  });
+}
+function rbLayout(){
+  const on=ribbonOn()&&!matchMedia('(max-width:760px)').matches,rb=$('#rb'),m=rbMode();
+  document.body.classList.toggle('rb-on',on);
+  rb.classList.toggle('simple',m==='simple');rb.classList.toggle('collapsed',m==='tabs'&&!(rbKeep&&dateMode));rb.classList.remove('peek');
+  document.documentElement.style.setProperty('--bar-h',(on?rb.offsetHeight:44)+'px');
+  rbDock();
+  if(on)rbFit();
+  const t=$('#ribbon-toggle');if(t)t.textContent='Menus: '+(ribbonOn()?'Ribbon':'Classic');
+}
+function setRibbonMode(m){prefs.ribbonMode=m;rbKeep=false;savePrefs();closeRbMenu();rbLayout();rbSync();}
+function setRibbon(on,quiet){prefs.menus=on?'ribbon':'classic';savePrefs();closeRbMenu();closeDD();rbDock();rbLayout();rbRender();if(!quiet)toast(on?'Ribbon menus on':'Classic menus on. Settings > Menus switches back to the ribbon');}
+function toggleRibbon(){setRibbon(!ribbonOn());}
+// ── File: a full-window page (New, Open, Save, Export, Import, Print, Help, About) ──
+const RB_PAGES=[['new','New','newmap'],['open','Open','folder'],['save','Save','save'],['export','Export','export'],['import','Import','import'],['print','Print','print'],['hr'],['help','Help','guide'],['about','About','about']];
+function rbTile(cmd,icon,title,desc){const c=CMD[cmd]||{};return '<button type="button" class="bs-tile'+(c.adv?' adv':'')+'" data-cmd="'+cmd+'">'+rbIc(icon)+'<div><b>'+rbEsc(title)+'</b><span>'+rbEsc(desc||rbPlain(c.tip||''))+'</span></div></button>';}
+function rbPage(p){
+  if(p==='new')return '<h2>New</h2><div class="bs-tiles">'+rbTile('file.newMap','newmap','Blank map','Start a new empty map. Your current map is backed up first.')+rbTile('file.openTemplates','tpl','From a template')+rbTile('file.startTour','tour','Take the 1-minute tour')+rbTile('file.openWelcome','welcome','Welcome screen')+'</div>';
+  if(p==='open'){const list=readBackups();
+    return '<h2>Open</h2><div class="bs-tiles">'+rbTile('file.loadFromFile','folder','Open a map file…')+rbTile('file.openMerge','merge','Merge from file…')+'</div><h3>Restore a backup kept in this browser</h3><div class="bs-list">'
+      +(list.length?list.map((b,i)=>'<button type="button" data-bk="'+i+'">'+new Date(b.t).toLocaleDateString([],{day:'numeric',month:'short'})+' '+fmtClock(b.t)+' \u00B7 '+b.count+' nodes'+(b.label&&b.label!=='auto'?' \u00B7 '+rbEsc(b.label):'')+'</button>').join(''):'<p class="bs-info">No backups yet.</p>')+'</div>';}
+  if(p==='save')return '<h2>Save</h2><div class="bs-tiles">'+rbTile('file.saveToFile','save','Save')+rbTile('file.saveAsFile','save','Save As…')+rbTile('file.toggleAutoFile','autosave','Auto-save to file')+rbTile('file.toggleShared','shared','Shared map')+rbTile('file.saveAsTemplate','tplsave','Save as template…')+'</div>';
+  if(p==='export')return '<h2>Export</h2><h3>Pictures</h3><div class="bs-tiles">'+rbTile('file.exportPNG','png','PNG picture')+rbTile('file.exportSVG','svg','SVG vector picture')+rbTile('file.toggleExportPresets','presets','Export presets…')+'</div><h3>Text and spreadsheets</h3><div class="bs-tiles">'+rbTile('file.exportMarkdown','md','Markdown outline')+rbTile('file.exportCSV','csv','CSV spreadsheet')+'</div>';
+  if(p==='import')return '<h2>Import</h2><div class="bs-tiles">'+rbTile('file.importCSV','csv','From CSV')+rbTile('file.importMarkdown','md','From Markdown')+rbTile('file.openMerge','merge','Merge from file…')+'</div>';
+  if(p==='print')return '<h2>Print</h2><div class="bs-tiles">'+rbTile('file.printMap','print','Print the map')+rbTile('tb.toggleReport','report','Status report','Open the status report, which has its own Print button.')+'</div>';
+  if(p==='help')return '<h2>Help</h2><div class="bs-tiles">'+rbTile('file.startTour','tour','1-minute tour')+rbTile('file.startShareTour','shared','How to share a map')+rbTile('file.openGuide','guide','User Guide')+rbTile('app.openPalette','keys','Every command','Search every command and its shortcut (Ctrl+K).')+'</div>';
+  if(p==='about')return '<h2>About</h2><div class="bs-tiles">'+rbTile('file.showAbout','about','About MindLoom','Version '+APP_VERSION+', features, keyboard shortcuts and the update check.')+'</div>';
+  return '';
+}
+let rbPageOn='new';
+function openBackstage(pg){
+  closeDD();hideCtx();closeRbMenu();rbPageOn=pg||rbPageOn;
+  const bs=$('#rb-bs');
+  bs.innerHTML='<nav aria-label="File"><button type="button" class="back" data-back="1">&larr; Back to the map</button>'+RB_PAGES.map(x=>x[0]==='hr'?'<hr>':'<button type="button" data-pg="'+x[0]+'" class="'+(x[0]===rbPageOn?'on':'')+'">'+rbIc(x[2])+x[1]+'</button>').join('')+'</nav><main>'+rbPage(rbPageOn)+'</main>';
+  bs.classList.add('open');
+  // commands the Team edition hides stay hidden here too
+  bs.querySelectorAll('.bs-tile[data-cmd]').forEach(t=>{const s=rbSrc(t.dataset.cmd);if(s&&(s.dataset.tmHide||s.style.display==='none'))t.style.display='none';});
+  const f=bs.querySelector('nav .on');if(f)f.focus();
+}
+function closeBackstage(){$('#rb-bs').classList.remove('open');}
+$('#rb-bs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.back){closeBackstage();return;}
+  if(b.dataset.pg){openBackstage(b.dataset.pg);return;}
+  if(b.dataset.bk!==undefined){closeBackstage();restoreBackup(+b.dataset.bk);return;}
+  if(b.dataset.cmd){closeBackstage();rbRun({cmd:b.dataset.cmd});}});
+// ── start ──
+$('#rb-top').innerHTML='<span class="brand">MindLoom</span><span id="rb-left"></span>'
+  +'<div class="rb-qat"><button type="button" data-q="file.saveToFile" title="Save (Ctrl+S)" aria-label="Save">'+rbIc('save')+'</button><button type="button" data-q="edit.undo" title="Undo (Ctrl+Z)" aria-label="Undo">'+rbIc('undo')+'</button><button type="button" data-q="edit.redo" title="Redo (Ctrl+Y)" aria-label="Redo">'+rbIc('redo')+'</button></div>'
+  +'<div id="rb-tabs" role="tablist" aria-label="Ribbon"></div>'
+  +'<div id="rb-views" role="group" aria-label="Views">'+[['tb.toggleAgenda','agenda','Agenda'],['tb.toggleTimeline','timeline','Timeline'],['tb.toggleBoard','board','Board'],['tb.toggleDateMode','dateaxis','Date Axis']].map(v=>'<button type="button" data-view="'+v[0]+'" title="'+rbEsc(rbTip({cmd:v[0]}))+'">'+rbIc(v[1])+'<span>'+v[2]+'</span></button>').join('')+'</div>'
+  +'<button type="button" id="rb-tell" title="Search every command (Ctrl+K)">'+rbIc('search')+'<span>Tell me what you want to do</span><kbd>'+(/Mac|iPhone|iPad/.test(navigator.platform)?'\u2318 K':'Ctrl K')+'</kbd></button>'
+  +'<span id="rb-right"></span><button type="button" class="rb-icon-btn" id="rb-disp" title="Ribbon display options" aria-label="Ribbon display options">'+rbIc('display')+'</button>';
+rbWire();rbLayout();rbRender();rbLayout();   // laid out first: rbSync hides groups with no visible buttons, so the ribbon must be showing
+window.addEventListener('resize',()=>{rbLayout();rbSync();});
+setTimeout(rbSync,0);   // once the save badge has its text, so the top row fits from the start
+setInterval(rbSync,1000);
 // ── Guided tour ──
 // A dimmed screen with a ring round one control and a card that explains it: Back, Next, Skip.
 // It runs on a blank practice map (a map with work in it is backed up first). Steps that ask the user to do something move on by
 // themselves when it is done, and Next always works. Esc is left alone, so it still closes menus and panels the way it normally does.
 // Each step: el (what to ring), side (where the card sits, a name or a function of the element), pre/post (set up and tidy up),
 // ok (true once the user has done what the card asked, compared with the state when the step began) and do (the "your turn" line).
-let tourSteps=null,tourOpt={},tourOn=false,tourI=0,tourBase=null,tourKey='',tourTick=null,tourAdv=0;
+let tourSteps=null,tourOpt={},tourOn=false,tourI=0,tourBase=null,tourKey='',tourTick=null,tourAdv=0,tourRbMode='';
 const tourVis=e=>e&&e.offsetWidth>0&&e.offsetHeight>0?e:null;
 const tourBtn=cmd=>tourVis([...document.querySelectorAll('[data-cmd="'+cmd+'"]')].find(e=>e.offsetWidth>0));
 const tourRoot=()=>nodes.find(n=>n.parentId===null)||null;
@@ -10196,10 +11142,10 @@ const tourSelect=pref=>{if(!selectedId||!gn(selectedId)){const n=pref||tourRoot(
 const TOUR=[
  {title:'Welcome to MindLoom',body:'A map is a tree of ideas. This is the <b>root</b>, where you start. Double-click it to rename it.<br>This tour takes about a minute.',
   el:()=>tourNodeEl(tourRoot()),side:'right'},
- {title:'Add a child node',body:'Select the root, then click <b>+ Child</b>, or press <kbd>Tab</kbd>. Type a name and press <kbd>Enter</kbd>.',do:'Your turn: add a child',
-  pre:()=>{const r=tourRoot();if(r)selectNode(r.id);},el:()=>tourBtn('tb.addChild'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
- {title:'Add a second one',body:'Select a node, then click <b>+ Sibling</b>, or press <kbd>Enter</kbd>, to add another beside it.',do:'Your turn: add another',
-  pre:()=>tourSelect(tourKid()),el:()=>tourBtn('tb.addSibling'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
+ {title:'Add a child node',body:()=>'Select the root, then click <b>'+(tourRb()?'Child':'+ Child')+'</b>, or press <kbd>Tab</kbd>. Type a name and press <kbd>Enter</kbd>.',do:'Your turn: add a child',
+  pre:()=>{tourMenu('home');const r=tourRoot();if(r)selectNode(r.id);},el:()=>tourBtn('tb.addChild'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
+ {title:'Add a second one',body:()=>'Select a node, then click <b>'+(tourRb()?'Sibling':'+ Sibling')+'</b>, or press <kbd>Enter</kbd>, to add another beside it.',do:'Your turn: add another',
+  pre:()=>{tourMenu('home');tourSelect(tourKid());},el:()=>tourBtn('tb.addSibling'),side:'below',ok:b=>nodes.length>b.n&&!editingId},
  {title:'Move around the map',body:'Drag a node to move it. Drag the empty background to pan, and scroll to zoom. Press <kbd>F</kbd> to fit everything in view.',do:'Your turn: move or zoom',
   el:()=>tourNodeEl(tourKid()||tourRoot()),side:'right',ok:b=>{const s=tourSnap();return s.z!==b.z||s.x!==b.x||s.y!==b.y||s.pos!==b.pos;}},
  {title:'Colours group your ideas',body:'Select a node, then click a colour to give it a category. Children follow their parent’s colour. You can rename the colours later.',do:'Your turn: pick a colour',
@@ -10209,18 +11155,20 @@ const TOUR=[
   el:()=>tourPanel()?tourVis(detailPanel):tourVis(selectedId&&elOf(selectedId)&&elOf(selectedId).querySelector('.more-btn')),
   side:e=>e===detailPanel?'left':'right',ok:()=>tourPanel()},
  {title:'Change the connectors',body:'The lines between nodes can be <b>curved</b> or <b>squared</b>. Click this to switch, and click again to switch back.',do:'Your turn: try it',
-  pre:()=>{dismissDetail();tourMenu();},post:()=>closeDD(),ensure:()=>tourMenu(),
+  pre:()=>{dismissDetail();tourMenu('design',true);},post:()=>closeDD(),ensure:()=>tourMenu('design',true),
   el:()=>tourBtn('settings.toggleConnStyle'),side:'right',ok:b=>connStyle!==b.cs},
- {title:'Map type',body:'This is the <b>map type</b>. It decides which planning views the toolbar shows, so a plain mind map stays simple. Every view is still under <b>View</b>.',
-  el:()=>tourVis($('#tb-type')),side:'below'},
+ {title:'Map type',body:()=>tourRb()?'This is the <b>map type</b>. A plain mind map hides the <b>Plan</b> tab, so it stays simple. Every view is still on the <b>View</b> tab.':'This is the <b>map type</b>. It decides which planning views the toolbar shows, so a plain mind map stays simple. Every view is still under <b>View</b>.',
+  pre:()=>tourMenu('design'),el:()=>tourVis($('#tb-type'))||tourVis($('#rb-type')),side:'below'},
  {title:'Saving your work',body:'MindLoom keeps your map in this browser, but that is <b>not a file</b>. Click <b>Save</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>) once to choose a file. After that, auto-save keeps that file up to date as you work.',
   el:()=>tourVis($('#save-badge')),side:'below'},
  {title:'Getting out of things',body:'<kbd>Esc</kbd> closes whatever is open: a panel, a menu, a node you are renaming. Press it again to deselect. Made a mistake? <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes it.',
   el:()=>tourNodeEl(tourKid()||tourRoot()),side:'right'},
- {title:'You are set',body:'Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search every command. Replay this tour any time from <b>File</b>, and open the <b>User Guide</b> for the rest.',
-  el:()=>tourVis($('#cmd-btn')),side:'below'}
+ {title:'You are set',body:()=>'Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search every command. Replay this tour any time from <b>'+(tourRb()?'Help':'File')+'</b>, and open the <b>User Guide</b> for the rest.',
+  el:()=>tourVis($('#cmd-btn'))||tourVis($('#rb-tell')),side:'below'}
 ];
-function tourMenu(){const b=tourVis($('#dd-settings > .tb-btn'));if(b&&!$('#dd-settings .dropdown-menu').classList.contains('open'))toggleDD('dd-settings');}
+const tourRb=()=>document.body.classList.contains('rb-on');
+// show a control: on the ribbon, open its tab (and show the ribbon if only the tabs are showing); classic, open the Settings menu
+function tourMenu(tab,settings){if(tourRb()){if(rbMode()==='tabs'){tourRbMode='tabs';setRibbonMode('full');}if(rbTab!==tab){rbTab=tab;rbRender();}return;}if(!settings)return;const b=tourVis($('#dd-settings > .tb-btn'));if(b&&!$('#dd-settings .dropdown-menu').classList.contains('open'))toggleDD('dd-settings');}
 function tourFresh(){return nodes.length===1&&nodes[0].text==='Central Idea'&&!nodes[0].notes&&!nodes[0].status&&!nodes[0].tags.length&&!crossLinks.length;}
 // startTour() runs the basics tour on a practice map; startTour(steps,{done}) runs another list on the map as it is
 function startTour(steps,opt){
@@ -10268,6 +11216,7 @@ function tourEnd(done){
   tourOn=false;clearInterval(tourTick);
   ['#tour-ring','#tour-arr','#tour-card'].forEach(q=>{const e=$(q);if(e)e.remove();});
   document.body.classList.remove('tour-on');
+  if(tourRbMode){setRibbonMode(tourRbMode);tourRbMode='';}   // back to tabs only, as it was before the tour
   if(done&&tourOpt.done)toast(tourOpt.done);
 }
 function tourStep(){
@@ -10337,20 +11286,21 @@ const SHARE_TOUR=[
  {title:'Save the map in the shared folder',body:()=>currentFileHandle?'This map is saved as <b>'+esc(currentFileHandle.name)+'</b>. If that file is in a shared folder, click Next. If not, use <b>File › Save As</b> to save it there.'
    :'Click <b>Save</b> and choose a folder everyone can reach, for example your team’s OneDrive or SharePoint folder. Give the file a clear name.',
   do:'Your turn: save it to the shared folder',el:()=>tourVis($('#save-badge')),side:'below',ok:b=>!b.fh&&!!currentFileHandle},
- {title:'Turn on Shared map',body:'Open <b>File</b> and choose <b>Shared map</b>. Each copy of MindLoom then checks the file about every 15 seconds and merges in the others’ changes.',do:'Your turn: click Shared map',
-  skip:()=>sharedMap,pre:()=>{shareTourSimple=document.body.classList.contains('simple-menus');document.body.classList.remove('simple-menus');tourOpenDD('dd-file');},
-  ensure:()=>{if(!$('#sh-overlay').classList.contains('visible'))tourOpenDD('dd-file');},post:()=>{closeDD();if(shareTourSimple)document.body.classList.add('simple-menus');},
-  el:()=>tourVis($('#shared-toggle')),side:'right',ok:()=>sharedMap||$('#sh-overlay').classList.contains('visible')},
+ {title:'Turn on Shared map',body:()=>(tourRb()?'Open the <b>Share</b> tab and click <b>Shared map</b>.':'Open <b>File</b> and choose <b>Shared map</b>.')+' Each copy of MindLoom then checks the file about every 15 seconds and merges in the others’ changes.',do:'Your turn: click Shared map',
+  skip:()=>sharedMap,pre:()=>{shareTourSimple=document.body.classList.contains('simple-menus');document.body.classList.remove('simple-menus');tourShareMenu();},
+  ensure:()=>{if(!$('#sh-overlay').classList.contains('visible'))tourShareMenu();},post:()=>{closeDD();if(shareTourSimple)document.body.classList.add('simple-menus');},
+  el:()=>tourVis($('#shared-toggle'))||tourBtn('file.toggleShared'),side:e=>e.closest('#rb')?'below':'right',ok:()=>sharedMap||$('#sh-overlay').classList.contains('visible')},
  {title:'Enter your name',body:'Your name is shown to the others who have the map open, and signs the changes and comments you make. Then click the button to switch Shared map on.',do:'Your turn: enter your name and switch it on',
   skip:()=>sharedMap&&!$('#sh-overlay').classList.contains('visible'),
   el:()=>tourVis($('#sh-box')),side:'right',ok:()=>sharedMap},
  {title:'See who is here',body:'When someone else has the file open with Shared map on, their initials appear up here. A <b>green ring</b> means they are editing. Click it for the list. It updates every 15 to 60 seconds.',
   el:()=>tourVis($('#who-chip'))||tourVis($('#save-badge')),side:'below'},
  {title:'Invite the others',body:'Tell your team where the file is. Each person opens it with <b>File › Open</b> from their own synced copy of the folder, switches on <b>File › Shared map</b> and enters their name. That is all.',
-  el:()=>tourVis($('#dd-file > .tb-btn')),side:'below'},
+  el:()=>tourVis($('#dd-file > .tb-btn'))||tourVis($('#rb [data-tab="file"]')),side:'below'},
  {title:'Good habits',body:'Work in your own branch, mark things done rather than deleting them, and comment rather than overwrite. No shared folder? Send copies and use <b>File › Merge from file</b>. The <b>Shared team map</b> template sets all this out as a map.',
   el:()=>null}
 ];
+function tourShareMenu(){if(tourRb())tourMenu('share');else tourOpenDD('dd-file');}
 function tourOpenDD(id){const m=$('#'+id+' .dropdown-menu');if(m&&!m.classList.contains('open'))toggleDD(id);}
 function startShareTour(){closeSharedIntro();startTour(SHARE_TOUR,{done:'Replay this any time from File > How to share a map'});}
 // ── Easter eggs, all on the MindLoom logo in the toolbar. Screen only: nothing is saved in the map or the browser,
@@ -10402,7 +11352,7 @@ function gravityBack(){
 }
 (function(){
   let held=null,longDone=false;
-  const onLogo=e=>e.target.closest&&e.target.closest('#toolbar .brand');
+  const onLogo=e=>e.target.closest&&e.target.closest('#toolbar .brand, #rb .brand');
   document.addEventListener('pointerdown',e=>{
     if(onLogo(e)){longDone=false;if(e.pointerType!=='mouse')held=setTimeout(()=>{longDone=true;gravity();},600);return;}
     if(gravityOn){e.preventDefault();e.stopPropagation();gravityBack();}   // any other press puts things back, and does nothing else
