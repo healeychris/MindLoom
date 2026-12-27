@@ -110,6 +110,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <a href="#welcome">Welcome</a>
   <a href="#quickstart">Quick start</a>
   <a href="cheatsheet.html">One-page cheat sheet &#8599;</a>
+  <a href="#ribbon">The ribbon</a>
   <a href="#recipes">Step-by-step recipes</a>
   <h4>Building maps</h4>
   <a href="#basics">Working with nodes</a>
@@ -183,6 +184,34 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <p>MindLoom has built-in demo maps. Open <b>File &rarr; About MindLoom</b>, click the version number five times, and choose a demo. You can also download the <a href="#examples">example maps</a> and open them with <b>File &rarr; Load</b>.</p>
 </section>
 
+<section class="sec" id="ribbon">
+  <h2>The ribbon</h2>
+  <p>Since version 1.79 MindLoom's commands sit on a <b>ribbon</b> across the top, like Microsoft Office. Each tab groups related commands as large and small buttons, so features are easy to find. Hover over any button to see what it does and its shortcut.</p>
+  <figure><img src="img/ribbon-home.png" alt="The ribbon with the Home tab open" loading="lazy"><figcaption>The Home tab: Clipboard, Add, Node, Colour and Find.</figcaption></figure>
+  <table>
+    <tr><th>Tab</th><th>What is on it</th></tr>
+    <tr><td><b>File</b></td><td>A full-window page: New, Open (with your browser backups), Save, Export, Import, Print, Help and About. <kbd>Esc</kbd> or <b>Back to the map</b> closes it</td></tr>
+    <tr><td><b>Home</b></td><td>Paste, cut, copy, duplicate; add child, sibling and root nodes; details, rename, delete; colours; search and filters</td></tr>
+    <tr><td><b>Insert</b></td><td>Cross-links and dependencies, zones, CSV and Markdown import, merge, templates</td></tr>
+    <tr><td><b>Design</b></td><td>The layout gallery (whole map or the selected branch), node shapes, map type, connectors, Tidy Links, theme and background</td></tr>
+    <tr><td><b>View</b></td><td>Agenda, Timeline, Board and Date Axis; fit, centre, collapse and expand; legend, statistics, minimap, bookmarks, saved views and focus</td></tr>
+    <tr><td><b>Plan</b></td><td>Date Axis, What if it slips?, shift dates, baselines; impact, dependency check and control gaps; RACI and coverage; status report</td></tr>
+    <tr><td><b>Share</b></td><td>Shared map, auto-save to file, Workshop mode, activity and comments, pictures for slides, print, and the sharing tour</td></tr>
+    <tr><td><b>Settings</b></td><td>Every setting from the old Settings menu, including <b>Menus</b> (ribbon or classic)</td></tr>
+    <tr><td><b>Help</b></td><td>The 1-minute tour, this guide, the Welcome screen, every command (Ctrl+K) and About</td></tr>
+    <tr><td><b>Date Axis</b></td><td>No tab of its own: these tools appear when you turn on the Date Axis, and its button in the top row brings them back after you use another tab: quarters, lines, bar colours, lanes, Slide view, critical path, What if it slips? and baselines</td></tr>
+  </table>
+  <ul>
+    <li><b>Save, Undo and Redo</b> are always at the top left, next to the logo. The save status, who has the map open and the overdue count are at the top right.</li>
+    <li><b>Tell me what you want to do</b> searches every command, the same as <kbd>Ctrl</kbd>+<kbd>K</kbd>.</li>
+    <li><b>Need more room?</b> The button at the far right offers the <b>full ribbon</b>, a one-line <b>simplified ribbon</b>, or <b>tabs only</b> (click a tab to open it for one command; in the Date Axis it stays open until you close the Date Axis, click the open tab or press the small arrow at the right). Double-click a tab or press <kbd>Ctrl</kbd>+<kbd>F1</kbd> to switch between the full ribbon and tabs only.</li>
+    <li><b>Prefer the old menus?</b> Choose <b>Settings &rarr; Menus</b> (or <b>Classic menus instead</b> under the display button). The classic menu bar works exactly as before, and the same setting switches back. On a phone-sized screen MindLoom always uses the classic menu bar.</li>
+    <li><b>Agenda, Timeline, Board and Date Axis</b> have their own buttons in the top row, beside the tabs, so you can open them from any tab. The one you are in is highlighted; click it again to go back to the map. In the Date Axis, if you have moved to another tab, the first click brings its tools back. In a narrow window they shrink to icons, and the View tab always has them.</li>
+    <li><a href="#simple-menus">Simple Menus</a> hides the specialist buttons on the ribbon too.</li>
+  </ul>
+  <figure><img src="img/ribbon-dateaxis.png" alt="The Date Axis tools on the ribbon" loading="lazy"><figcaption>Turn on the Date Axis and its tools appear on the ribbon, the ones that used to sit above the timeline.</figcaption></figure>
+</section>
+
 <section class="sec" id="recipes">
   <h2>Step-by-step recipes</h2>
   <h3>Plan a project in ten minutes</h3>
@@ -228,7 +257,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><th>To do this</th><th>Do this</th></tr>
     <tr><td>Add a child node</td><td>Select a node, press <kbd>Tab</kbd> (or <b>+ Child</b>)</td></tr>
     <tr><td>Add a sibling</td><td>Press <kbd>Enter</kbd> (or <b>+ Sibling</b>)</td></tr>
-    <tr><td>Add a new root</td><td><b>+ Root</b> on the toolbar</td></tr>
+    <tr><td>Add a new root</td><td><b>New root</b> on the Home tab (<b>+ Root</b> on the classic toolbar)</td></tr>
     <tr><td>Add a node where you click</td><td>Double-click empty canvas</td></tr>
     <tr><td>Capture a task quickly, wherever you are</td><td>Press <kbd>Q</kbd>, type it with an optional date, <code>#tag</code> and <code>@owner</code>, then <kbd>Enter</kbd> (<a href="#basics">Quick capture</a>)</td></tr>
     <tr><td>Rename</td><td><kbd>F2</kbd> or double-click the node</td></tr>
@@ -347,11 +376,12 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <li><b>Balanced tree</b>: the root in the middle and branches split left and right. Best for large maps, and a good choice when cross-links or dependencies matter, because the linked nodes end up on both sides and the lines between them stay visible.</li>
     <li><b>Radial (fan out)</b>: each top node in the middle with its branches fanning out around it in rings, like a classic mind map. Each branch gets a slice of the circle in proportion to its size. For a selected branch it fans out on the side facing away from its parent. A good choice for presenting a topic.</li>
     <li><b>Layered flow</b>: columns from left to right, where whatever leads to a node (its parent, the things it depends on and the nodes that cross-link to it) sits to its left, so links read as a flow. Best for processes and dependencies. If two items depend on each other in a loop, one of the links is drawn backwards.</li>
+    <li><b>Flow by branch</b>: like Layered flow, but every branch keeps its own band of rows, so branches never mix. Columns run left to right and whatever leads to a node sits to its left. Links take right-angle routes round the nodes, and a branch line that would pass behind another node goes over the top of the row instead. Point at a node to light up its links. Best when a tree layout hides the dependencies or cross-links between stacked nodes. The lines stay this way, even after you drag nodes, until you Tidy the whole map with another layout. With Tidy Links on as well, the links are thin and faint as usual.</li>
     <li><b>Outline (indented list)</b>: every node in one column, each level indented under its parent, like a table of contents. Useful for reading a plan top to bottom or for pasting into a document. It applies to the whole map.</li>
   </ul>
   <p>The <b>Tidy</b> menu has two groups, <b>Whole map</b> and <b>Selected branch</b>. Choose the second to arrange only the branch you have selected and leave the rest where it is. Tidy is one undo step. The right-click menu has the same branch layouts under <b>Tidy branch</b>. With the Date Axis on, every layout arranges by date instead.</p>
   <p>When nodes move because of a Tidy, a layout change, unfolding a branch, Undo or switching the Date Axis on or off, they glide to their new place instead of jumping, and newly shown items grow out of their parent. Dragging is unchanged. Turn it off with <b>Settings &gt; Smooth Motion</b>; it is also off when your computer is set to reduce motion. Exports always show the final layout.</p>
-  <p><b>Maps made outside MindLoom.</b> A map file written by another tool, such as a Claude skill, can ask to be tidied when it is opened (<code>"tidyOnOpen": "radial"</code>, <code>"layered"</code>, <code>"balanced"</code>, <code>"vertical"</code> or <code>true</code> for the horizontal tree). MindLoom then uses the real box sizes. Your own saved maps are never rearranged on open, and the setting is not written back when you save.</p>
+  <p><b>Maps made outside MindLoom.</b> A map file written by another tool, such as a Claude skill, can ask to be tidied when it is opened (<code>"tidyOnOpen": "radial"</code>, <code>"layered"</code>, <code>"flow"</code>, <code>"balanced"</code>, <code>"vertical"</code> or <code>true</code> for the horizontal tree). MindLoom then uses the real box sizes. Your own saved maps are never rearranged on open, and the setting is not written back when you save.</p>
   <h3 id="zones">Zones</h3>
   <p>A <b>zone</b> is a labelled, tinted box drawn behind the nodes: a layer, a boundary or a group of things that belong together, such as the Windows CA or the Security controls in an application structure. A zone is not tied to any node. A node is <em>in</em> a zone when its centre is inside the box.</p>
   <ul>
@@ -396,7 +426,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <figure><img src="img/dateaxis.png" alt="The Date Axis" loading="lazy"><figcaption>The Date Axis, zoomed to a quarter: swimlanes per workstream, bars coloured by lane with a status stripe.</figcaption></figure>
   <ul>
     <li><b>Zoom</b> to Q1, Q2, Q3, Q4 or the whole Year, and jump to Today.</li>
-    <li><b>Lines</b> can be Off, Selected (only the selected node's links) or All.</li>
+    <li><b>Lines</b> can be Selected (only the selected node's lines), Connections (every cross-link, Depends on and Needed by at once, without the branch lines; items with no connection fade while Highlight Selection is on), All or Off.</li>
     <li><b>Fold lanes</b> one at a time or all at once to focus on what matters.</li>
     <li>Items with no date are hidden. A button shows how many and brings them back.</li>
   </ul>
@@ -560,7 +590,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <li>Coverage is off the toolbar and hidden when <a href="#simple-menus">Simple Menus</a> is on. It never changes your map; it only reports.</li>
   </ul>
   <h3 id="map-type">Map type</h3>
-  <p>Each map has a type, which decides which views the toolbar shows. The template sets it, it is saved in the file, and you can change it at any time from the chip at the start of the views in the toolbar (it shows <b>Plan</b> for an ordinary map) or <b>View &rarr; Map type</b>. Nothing is ever switched off: a view hidden from the toolbar is still in the View menu and Ctrl+K.</p>
+  <p>Each map has a type, which decides which views the toolbar shows. With the ribbon, Mind map, Workshop and Application landscape maps hide the <b>Plan</b> tab, and you change the type from <b>Design &rarr; Map type</b>. The template sets it, it is saved in the file, and you can change it at any time from the chip at the start of the views in the toolbar (it shows <b>Plan</b> for an ordinary map) or <b>View &rarr; Map type</b>. Nothing is ever switched off: a view hidden from the toolbar is still in the View menu and Ctrl+K.</p>
   <table><tr><th>Type</th><th>Set by</th><th>Toolbar</th></tr>
     <tr><td>Plan</td><td>Blank map, roadmap, risk, requirements, older files</td><td>Everything, as before.</td></tr>
     <tr><td>Mind map</td><td>Mind map template</td><td>Just the map: Agenda, Timeline, Date Axis, Board and Report are tucked away</td></tr>
@@ -695,6 +725,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td>Theme</td><td>Dark, Light or Auto (follows your system). Dark is the default; click to cycle. Auto is a setting of this browser, not of the map</td></tr>
     <tr><td>Connectors</td><td>Curved or squared lines</td></tr>
     <tr><td>Simple Menus</td><td>Hide the specialist items so only the everyday ones show (<a href="#simple-menus">details</a>)</td></tr>
+    <tr><td>Menus</td><td>Ribbon (the default) or the classic menu bar (<a href="#ribbon">details</a>). Remembered in your browser</td></tr>
     <tr><td>Background and pattern</td><td>Canvas colour, and a grid, dots or none</td></tr>
     <tr><td>Details Layout</td><td>Classic, Sections or Property List for the details panel (<a href="#details">details</a>)</td></tr>
     <tr><td>Advanced Activity &amp; Comments</td><td>History and comments per item (<a href="#activity">details</a>)</td></tr>
@@ -715,7 +746,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td>Date Axis</td><td>Place nodes on a calendar at their dates, grouped in swimlanes. Switch off to put the map back as it was</td></tr>
     <tr><td>Lane Bands</td><td>Show or hide the tinted swimlane bands and the pinned lane names</td></tr>
     <tr><td>Undated Nodes</td><td>Show or hide nodes that have no date. Hidden by default; a button on the Date Axis shows how many are hidden</td></tr>
-    <tr><td>Lines</td><td>Cycle between no lines, only the selected node's lines, or every dependency line</td></tr>
+    <tr><td>Lines</td><td>Selected node's lines, Connections (every cross-link and dependency), All (branch lines too) or Off</td></tr>
     <tr><td>Bar Colours</td><td>Colour bars by workstream, or by each node's own colour</td></tr>
     <tr><td>Critical Path Only</td><td>Show only Critical Path items, their workstreams and the dependencies between them</td></tr>
     <tr><td>Slide View</td><td>A clean layout with a legend for slides, with Critical Path items emphasised</td></tr>
@@ -926,7 +957,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.78.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.81.1. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>
