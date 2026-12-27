@@ -186,7 +186,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
 
 <section class="sec" id="ribbon">
   <h2>The ribbon</h2>
-  <p>Since version 1.79 MindLoom's commands sit on a <b>ribbon</b> across the top, like Microsoft Office. Each tab groups related commands as large and small buttons, so features are easy to find. Hover over any button to see what it does and its shortcut.</p>
+  <p>Since version 1.79 MindLoom's commands sit on a <b>ribbon</b> across the top, like Microsoft Office. Each tab groups related commands as large and small buttons, so features are easy to find. MindLoom opens with only the tab titles showing: click a tab to open it, and it folds away again after you use a command or click the map. Hover over any button to see what it does and its shortcut.</p>
   <figure><img src="img/ribbon-home.png" alt="The ribbon with the Home tab open" loading="lazy"><figcaption>The Home tab: Clipboard, Add, Node, Colour and Find.</figcaption></figure>
   <table>
     <tr><th>Tab</th><th>What is on it</th></tr>
@@ -204,7 +204,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
   <ul>
     <li><b>Save, Undo and Redo</b> are always at the top left, next to the logo. The save status, who has the map open and the overdue count are at the top right.</li>
     <li><b>Tell me what you want to do</b> searches every command, the same as <kbd>Ctrl</kbd>+<kbd>K</kbd>.</li>
-    <li><b>Need more room?</b> The button at the far right offers the <b>full ribbon</b>, a one-line <b>simplified ribbon</b>, or <b>tabs only</b> (click a tab to open it for one command; in the Date Axis it stays open until you close the Date Axis, click the open tab or press the small arrow at the right). Double-click a tab or press <kbd>Ctrl</kbd>+<kbd>F1</kbd> to switch between the full ribbon and tabs only.</li>
+    <li><b>Want it to stay open?</b> The button at the far right offers the <b>full ribbon</b>, which stays open, or <b>tabs only</b>, which is how MindLoom starts. You can also double-click a tab or press <kbd>Ctrl</kbd>+<kbd>F1</kbd> to switch. Your choice is remembered in your browser. In the Date Axis the ribbon stays open either way, until you close the Date Axis, click the open tab or press the small arrow at the right.</li>
     <li><b>Prefer the old menus?</b> Choose <b>Settings &rarr; Menus</b> (or <b>Classic menus instead</b> under the display button). The classic menu bar works exactly as before, and the same setting switches back. On a phone-sized screen MindLoom always uses the classic menu bar.</li>
     <li><b>Agenda, Timeline, Board and Date Axis</b> have their own buttons in the top row, beside the tabs, so you can open them from any tab. The one you are in is highlighted; click it again to go back to the map. In the Date Axis, if you have moved to another tab, the first click brings its tools back. In a narrow window they shrink to icons, and the View tab always has them.</li>
     <li><a href="#simple-menus">Simple Menus</a> hides the specialist buttons on the ribbon too.</li>
@@ -702,6 +702,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <li>It waits while you are typing in a box or dragging a node, and your selection stays where it is.</li>
     <li>Changes from others do not add Undo steps, so <b>Undo</b> only ever reverses your own edits.</li>
     <li>It switches off if you open another file, start a new map, or the file turns out to be a different map. It lasts for this visit only, so switch it on again next time.</li>
+    <li>Zones, and the line routes after <b>Flow by branch</b>, are shared too. Each is taken as a whole from whoever changed it last, so if two people change zones at the same moment, the later change wins.</li>
     <li>Saved views, baselines, bookmarks, colour names and settings are still not merged.</li>
   </ul>
   <h4 id="who-is-here">Who has the map open</h4>
@@ -957,7 +958,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.81.1. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.82.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>

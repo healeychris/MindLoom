@@ -1591,17 +1591,6 @@ body.rb-on #rb{display:block}
 .rb-menu button.on::after{content:'\2713';margin-left:auto;color:var(--accent)}
 .rb-menu .hd{font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:var(--text-muted);padding:6px 10px 2px}
 .rb-menu hr{border:0;border-top:1px solid var(--border);margin:4px 0}
-/* simplified ribbon: one line */
-#rb.simple #rb-body{height:40px;padding-top:0;align-items:center}
-#rb.simple .rb-label{display:none}
-#rb.simple .rb-group{flex-direction:row;align-items:center;height:28px}
-#rb.simple .rb-items,#rb.simple .rb-col{flex-direction:row;align-items:center}
-#rb.simple .rb-btn.lg{flex-direction:row;height:26px;min-width:0;max-width:none;padding:0 7px 0 4px;gap:6px;white-space:nowrap}
-#rb.simple .rb-btn.lg svg{width:16px;height:16px}
-#rb.simple .rb-btn.sm:not(.keep){display:none}
-#rb.simple .rb-gallery,#rb.simple .rb-swatches,#rb.simple .rb-seg,#rb.simple .rb-q{display:none}
-#rb.simple .rb-more{display:flex!important}
-.rb-more{display:none!important}
 /* Backstage (File) */
 #rb-bs{position:fixed;inset:0;z-index:500;background:var(--bg);display:none;font-family:var(--font);color:var(--text)}
 #rb-bs.open{display:flex}
@@ -2922,6 +2911,7 @@ let snapToGrid=false, GRID_SIZE=20;
 let hoverPopup=false;
 let wiOn=false,wiId=null,wiSlip=0,wiPrev=null,wiData=null,wiYs=null; // What if it slips? preview (277-whatif.js)
 let motionRaf=0,motionIn=false,motionSkip=false,motionDrag=false; // smooth motion (205-motion.js)
+let mapAt={},mapShadow=null; // when flowLines and zones last changed, for merging (035-doc.js)
 let flowLines=false; // lines after Flow by branch (204-layout-flow.js)
 let tidyLinks=false,tidyHov=null; // Tidy Links (090-connectors.js): bundled right-angle links, quiet until selected or hovered
 let dateMode=false,dateOrigin='',laneBands=true,focusSel=true,linkVis='selected',barColors='lane',showUndated=false,critOnly=false,axSlide=false;const DM_PX=6,DM_MARK=22;
@@ -3242,7 +3232,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.81.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.82.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3276,7 +3266,7 @@ const DOC_FIELDS=[
   {k:'lightTheme',get:()=>lightTheme,load:d=>{if(d.lightTheme!==undefined&&!prefs.themeAuto){lightTheme=!!d.lightTheme;document.body.classList.toggle('light-theme',lightTheme);$('#theme-toggle').textContent=themeLabel();}}},
   {k:'connStyle',get:()=>connStyle,load:d=>{if(d.connStyle!==undefined)setConnStyle(d.connStyle,true);}},
   {k:'tidyLinks',get:()=>tidyLinks||undefined,load:d=>setTidyLinks(d.tidyLinks===true,true)},
-  {k:'flowLines',get:()=>flowLines||undefined,undo:1,map:1,load:d=>{flowLines=d.flowLines===true;}},
+  {k:'flowLines',get:()=>flowLines||undefined,undo:1,sig:1,map:1,load:d=>{flowLines=d.flowLines===true;}},
   {k:'dateMode',get:()=>dateMode,load:d=>setDateMode(!!d.dateMode,true)},
   {k:'dateOrigin',get:()=>dateOrigin,map:1,load:d=>{dateOrigin=(typeof d.dateOrigin==='string')?d.dateOrigin:'';}},
   {k:'laneBands',get:()=>laneBands,load:d=>setLaneBands(d.laneBands!==false,true)},
@@ -3301,6 +3291,7 @@ const DOC_FIELDS=[
   {k:'workshop',get:()=>workshop,undo:2,sig:1,map:1,load:d=>{workshop=cleanWorkshop(d.workshop);wsKeep=false;wsUI();}},
   {k:'detailLayout',get:()=>dpLayout,load:d=>{if(typeof d.detailLayout==='string')setDetailLayout(d.detailLayout,true);}},
   {k:'deleted',get:()=>deleted,undo:2,map:1,load:d=>{deleted=cleanDeleted(d.deleted);}},
+  {k:'mapAt',get:()=>Object.keys(mapAt).length?mapAt:undefined,undo:2,map:1,load:d=>{mapAt=cleanMapAt(d.mapAt);}},
   {k:'panX',get:()=>panX,file:0},
   {k:'panY',get:()=>panY,file:0},
   {k:'zoom',get:()=>zoom,file:0}
@@ -3342,7 +3333,23 @@ function nodeFields(n,ref){
   return f;
 }
 // Start again from the map as it now stands (after a load, New Map, or a full undo): nothing counts as changed or deleted
-function stampReset(){stampShadow=null;}
+function stampReset(){stampShadow=null;mapShadow=null;}
+// Two per-map values are shared as well as the nodes and links: the lines after Flow by branch, and the zones. Each is taken whole
+// from whichever copy changed it last; mapAt holds when that was. With no times (older files) the value itself decides, so every copy agrees.
+const MAP_SHARED={flowLines:{get:()=>flowLines,of:d=>d.flowLines===true,set:v=>{flowLines=v;}},zones:{get:()=>zones,of:d=>sanitizeZones(d.zones),set:v=>{zones=v;}}};
+function cleanMapAt(o){const r={};for(const k in MAP_SHARED){const t=o&&typeof o==='object'?cleanIso(o[k]):'';if(t)r[k]=t;}return r;}
+// Take the newer of these from another copy (its saved data). True if anything here changed; the caller redraws
+function takeMapShared(d){
+  const at=cleanMapAt(d.mapAt);let ch=false;
+  for(const k in MAP_SHARED){
+    const f=MAP_SHARED[k],v=f.of(d),a=JSON.stringify(v),b=JSON.stringify(f.get()),ta=at[k]||'',tb=mapAt[k]||'';
+    if(ta<tb||(ta===tb&&a<=b))continue;
+    if(ta)mapAt[k]=ta;
+    if(a!==b){f.set(v);ch=true;}
+    if(mapShadow)mapShadow[k]=a;
+  }
+  return ch;
+}
 function stampChanges(){
   const now=new Date().toISOString(),t36=Date.now().toString(36),who=(typeof logAuthor==='string'&&logAuthor)||'',was=stampShadow,next=new Map();
   const touch=n=>{n.mod=now;if(who)n.modBy=who;else delete n.modBy;};
@@ -3366,6 +3373,8 @@ function stampChanges(){
   }
   if(was)for(const u of was.keys())if(!next.has(u))deleted.push({uid:u,at:now});
   if(deleted.length)deleted=cleanDeleted(deleted.filter(d=>!next.has(d.uid))); // a node that came back (undo) is no longer deleted
+  const ms={};for(const k in MAP_SHARED){ms[k]=JSON.stringify(MAP_SHARED[k].get());if(mapShadow&&mapShadow[k]!==ms[k])mapAt={...mapAt,[k]:now};}
+  mapShadow=ms;
   stampShadow=next;
 }
 
@@ -9038,6 +9047,7 @@ function focusFitVisible(){fitAll();}
 //   an item in one copy only: it stays, unless the other copy deleted it after it was last changed
 //   a deleted item comes back if something that survives sits beneath it
 //   links follow the same rules. Saved views, baselines, bookmarks and settings are not merged.
+// Shared map and the Team edition also share the zones and the Flow by branch lines (takeMapShared in 035-doc.js).
 const MG_LAY=['pos','collapsed'],MG_NAME={text:'name',parentId:'parent',deps:'dependencies',due:'due date',start:'start date',colorId:'colour',checks:'checklist',log:'history',by:'captured by',modifiedAt:'',doneAt:'',lastDone:'',createdAt:''};
 // uid -> the node, its fields as text with node numbers turned into uids (so two copies can be compared), parent and deps as uids
 function mgView(list){
@@ -9229,6 +9239,7 @@ async function sharedSync(manual){
       stampChanges();
       const p=mergePlan({nodes,crossLinks,deleted,nextId},pr.theirs),r=p.rep;
       if(!r.common&&nodes.length>1){stopShared('That file is a different map, so Shared map is off');return;}
+      const looks=takeMapShared(pr.d);if(looks&&!r.changes){render();autoSave();got=1;}
       if(r.changes){got=r.added.length+r.updated.length+r.deleted.length+r.back.length+r.moved+r.minor+r.lAdd+r.lUpd+r.lDel;const dn=detailNodeId,dp=detailPinned;mgApply(p,true);if(dn&&gn(dn)&&elOf(dn))showDetail(dn,elOf(dn),dp);}
     }
     presPeers=theirPres;
@@ -9418,6 +9429,7 @@ function tmMergeIn(text){
   if(pr){
     stampChanges();
     const p=mergePlan({nodes,crossLinks,deleted,nextId},pr.theirs),r=p.rep;
+    const looks=takeMapShared(pr.d);if(looks&&!r.changes){render();autoSave();}
     if(r.changes){const dn=detailNodeId,dp=detailPinned;mgApply(p,true);if(dn&&gn(dn)&&elOf(dn))showDetail(dn,elOf(dn),dp);
       const got=r.added.length+r.updated.length+r.deleted.length+r.back.length+r.lAdd+r.lDel;   // moves and small updates are not worth a message
       if(got)toast(m.updatedBy?m.updatedBy+' made '+got+' change'+(got>1?'s':''):got+' change'+(got>1?'s':'')+' from others');}
@@ -10736,7 +10748,7 @@ function cycleDoneMode(){
 // With tabs only, a tab opens for one command and folds away again, except in the Date Axis: there it stays open (rbKeep) until the
 // Date Axis is closed or the open tab is clicked. The four views have their own buttons in the top row (#rb-views); from another tab
 // the Date Axis one brings its tools back, and with the tools showing it closes the Date Axis (rbAxisOpen).
-// Preferences (this browser): prefs.menus 'ribbon'|'classic', prefs.ribbonMode 'full'|'simple' (one line)|'tabs' (tabs only).
+// Preferences (this browser): prefs.menus 'ribbon'|'classic', prefs.ribbonMode 'full' (always open)|'tabs' (tabs only, the default since 1.82).
 const rbP=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>';
 const RB_I={
  bg:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="15.5" cy="8" r="1.5"/>',
@@ -10914,7 +10926,7 @@ const rbPlain=h=>{const d=document.createElement('div');d.innerHTML=h||'';return
 // the classic toolbar and right-click menu stay in the page (hidden) and keep each setting's current text, so the ribbon reads state from them
 const rbSrc=id=>document.querySelector('#toolbar [data-cmd="'+id+'"]')||document.querySelector('#ctx-menu [data-cmd="'+id+'"]');
 let rbItems=[],rbTab='home',rbScope='All',rbLastDate=false,rbKeep=false,rbBg=null;
-const rbMode=()=>['full','simple','tabs'].includes(prefs.ribbonMode)?prefs.ribbonMode:'full';
+const rbMode=()=>['full','simple'].includes(prefs.ribbonMode)?'full':'tabs';   // 'simple' was the one-line ribbon, removed in 1.82: it becomes the full one
 const ribbonOn=()=>prefs.menus!=='classic'&&!window.__classic;
 function rbTip(it){const c=CMD[it.cmd];if(!c)return it.label;const name=rbPlain(c.label).replace(/:.*/,'');return name+(c.hint?' ('+c.hint+')':'')+(c.tip?'\n'+rbPlain(c.tip):'');}
 function rbBtn(it){
@@ -10937,9 +10949,7 @@ function rbRender(){
   const tab=RB_TABS.find(t=>t.id===rbTab)||RB_TABS[0];
   const body=tab.groups.map(g=>{
     const inner=g.items.map(it=>it.t==='C'?'<div class="rb-col">'+it.items.map(rbBtn).join('')+'</div>':(it.t==='L'||it.t==='S')?rbBtn(it):rbSpecial(it)).join('');
-    const smalls=[];g.items.forEach(it=>{if(it.t==='C')smalls.push(...it.items);});
-    const more=smalls.length?'<button type="button" class="rb-btn sm rb-more" data-more="'+rbEsc(JSON.stringify(smalls.map(s=>rbItems.indexOf(s))))+'" title="More in '+rbEsc(g.label)+'" aria-label="More in '+rbEsc(g.label)+'">'+rbIc('more')+'</button>':'';
-    return '<div class="rb-group'+(g.adv?' adv':'')+'" role="group" aria-label="'+rbEsc(g.label)+'"><div class="rb-items">'+inner+more+'</div><div class="rb-label">'+rbEsc(g.label)+'</div></div>';
+    return '<div class="rb-group'+(g.adv?' adv':'')+'" role="group" aria-label="'+rbEsc(g.label)+'"><div class="rb-items">'+inner+'</div><div class="rb-label">'+rbEsc(g.label)+'</div></div>';
   }).join('').replace(/<svg[^>]*><\/svg>/g,'');
   $('#rb-tabs').innerHTML='<button type="button" class="rb-tab file" data-tab="file" title="New, open, save, export, print and help">File</button>'
     +RB_TABS.filter(t=>!t.noTab).map(t=>'<button type="button" role="tab" class="rb-tab" data-tab="'+t.id+'">'+t.label+'</button>').join('');
@@ -10952,7 +10962,7 @@ function rbRun(it){
   closeRbMenu();$('#rb').classList.remove('peek');
   setTimeout(rbSync,60);setTimeout(rbSync,400);
 }
-// a small list that opens from a ribbon button (Map type, Lines, Background, the "more" button of the one-line ribbon, display options)
+// a small list that opens from a ribbon button (Map type, Lines, Background, display options)
 function openRbMenu(anchor,html,onPick){
   const m=$('#rb-menu');closeRbMenu();m.innerHTML=html;m.classList.add('open');
   const r=anchor.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(4,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
@@ -10961,15 +10971,6 @@ function openRbMenu(anchor,html,onPick){
 function rbLinesMenu(anchor){
   const T={selected:"The selected node's lines",links:'Every cross-link, Depends on and Needed by',all:'Every connection and the branch lines',off:'No lines'};
   openRbMenu(anchor,'<div class="hd">Lines</div>'+LINKVIS_ORDER.map(k=>'<button type="button" data-k="'+k+'" class="'+(linkVis===k?'on':'')+'"><span>'+LINKVIS_NAME[k]+'<small>'+T[k]+'</small></span></button>').join(''),b=>{pickLinkVis(b.dataset.k);rbSync();});
-}
-// the "more" list of the one-line ribbon. On the Date Axis tab it opens again after a setting changes, so several can be set in a row
-function rbMore(mo){
-  rbSync();
-  const list=JSON.parse(mo.dataset.more).map(i=>[rbItems[i],$('#rb .rb-btn[data-i="'+i+'"]')]).filter(([it])=>!(it.adv&&document.body.classList.contains('simple-menus'))&&!rbHidden(it));
-  openRbMenu(mo,list.map(([it,b],k)=>{const v=b&&b.querySelector('.val');return '<button type="button" data-k="'+k+'"'+(b&&b.classList.contains('pressed')?' class="on"':'')+'>'+rbIc(it.icon)+rbEsc(it.label)+(v&&v.textContent?'<span class="val">'+rbEsc(v.textContent)+'</span>':'')+'</button>';}).join(''),x=>{
-    const it=list[+x.dataset.k][0];
-    if(it.menu==='lines'){rbLinesMenu(mo);return;}
-    rbRun(it);if(rbTab==='axis'&&(it.tog||it.val)&&mo.isConnected)rbMore(mo);});
 }
 function closeRbMenu(){
   const m=$('#rb-menu');if(!m||!m.classList.contains('open'))return;
@@ -10995,8 +10996,6 @@ function rbWire(){
       if(it.menu==='bg'){rbBackground(b);return;}
       if(it.menu==='lines'){rbLinesMenu(b);return;}
       rbRun(it);return;}
-    const mo=e.target.closest('[data-more]');
-    if(mo){rbMore(mo);return;}
     const sw=e.target.closest('[data-col]');if(sw){if(!selectedId){toast('Select a node first');return;}setNodeColor(sw.dataset.col);return;}
     const ly=e.target.closest('[data-lay]');
     if(ly){const k=ly.dataset.lay;if(k==='O'){rbRun({cmd:'tidy.autoLayoutOutline'});return;}
@@ -11008,11 +11007,11 @@ function rbWire(){
     if(e.target.closest('#rb-tell')){openPalette();return;}
     if(e.target.closest('#rb-pin')){setRibbonMode('tabs');return;}
     const d=e.target.closest('#rb-disp');
-    if(d){const m=rbMode();openRbMenu(d,'<div class="hd">Ribbon</div><button type="button" data-m="full" class="'+(m==='full'?'on':'')+'">Full ribbon</button><button type="button" data-m="simple" class="'+(m==='simple'?'on':'')+'">Simplified ribbon (one line)</button><button type="button" data-m="tabs" class="'+(m==='tabs'?'on':'')+'">Show tabs only</button><hr><button type="button" data-m="classic">Classic menus instead</button>',x=>{if(x.dataset.m==='classic')setRibbon(false);else setRibbonMode(x.dataset.m);});}
+    if(d){const m=rbMode();openRbMenu(d,'<div class="hd">Ribbon</div><button type="button" data-m="full" class="'+(m==='full'?'on':'')+'">Full ribbon (stays open)</button><button type="button" data-m="tabs" class="'+(m==='tabs'?'on':'')+'">Tabs only (click a tab to open it)</button><hr><button type="button" data-m="classic">Classic menus instead</button>',x=>{if(x.dataset.m==='classic')setRibbon(false);else setRibbonMode(x.dataset.m);});}
   });
   rb.addEventListener('dblclick',e=>{const t=e.target.closest('[data-tab]');if(t&&t.dataset.tab!=='file')setRibbonMode(rbMode()==='tabs'?'full':'tabs');});
   document.addEventListener('mousedown',e=>{
-    const m=$('#rb-menu');if(m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('#rb [data-i],#rb [data-more],#rb-disp'))closeRbMenu();
+    const m=$('#rb-menu');if(m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('#rb [data-i],#rb-disp'))closeRbMenu();
     if(rb.classList.contains('peek')&&!rb.contains(e.target)&&!m.contains(e.target))rb.classList.remove('peek');
   });
   document.addEventListener('keydown',e=>{
@@ -11072,7 +11071,7 @@ function rbDock(){
 function rbLayout(){
   const on=ribbonOn()&&!matchMedia('(max-width:760px)').matches,rb=$('#rb'),m=rbMode();
   document.body.classList.toggle('rb-on',on);
-  rb.classList.toggle('simple',m==='simple');rb.classList.toggle('collapsed',m==='tabs'&&!(rbKeep&&dateMode));rb.classList.remove('peek');
+  rb.classList.toggle('collapsed',m==='tabs'&&!(rbKeep&&dateMode));rb.classList.remove('peek');
   document.documentElement.style.setProperty('--bar-h',(on?rb.offsetHeight:44)+'px');
   rbDock();
   if(on)rbFit();

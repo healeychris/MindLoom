@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.81.1)
+# MINDLOOM FEATURES (v1.82.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.81.1
+WHAT'S NEW IN 1.82.0
+The ribbon now starts closed, so MindLoom opens with only the tab titles showing and more room for your map. Click a tab to open it; it folds away again after you use it. To keep it open, choose Full ribbon at the far right, double-click a tab or press Ctrl+F1, and MindLoom remembers. The one-line ribbon has been removed. In a Shared map, zones and the line routes after Flow by branch now reach everyone who has the map open.
+
+EARLIER IN 1.81.1
+
 Flow by branch, a new Tidy layout for maps with many dependencies or cross-links. Each branch keeps its own rows, columns run left to right so whatever leads to a node sits to its left, and links go round the nodes instead of behind them. Use it on the whole map, a selected branch or a zone: Design tab > By branch, or right-click a node > Tidy branch. Tidy also keeps nodes in their own zone when a neighbouring zone grows. This release includes the ribbon and Date Axis changes below, which are new to the public version.
 
 EARLIER IN 1.80.1
@@ -24,7 +28,7 @@ Date Axis and views. Agenda, Timeline, Board and Date Axis have their own button
 
 EARLIER IN 1.79.0
 
-Ribbon menus, now the default. Commands sit on tabs across the top (Home, Insert, Design, View, Plan, Share, Settings and Help), with a full File page for opening, saving and exporting. Show the full ribbon, a single line, or tabs only. Prefer the old menus? Settings > Menus switches back to the classic menu bar. Phones keep the classic bar.
+Ribbon menus, now the default. Commands sit on tabs across the top (Home, Insert, Design, View, Plan, Share, Settings and Help), with a full File page for opening, saving and exporting. Show the full ribbon, or tabs only. Prefer the old menus? Settings > Menus switches back to the classic menu bar. Phones keep the classic bar.
 
 EARLIER IN 1.78.0
 
