@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.83.0)
+# MINDLOOM FEATURES (v1.83.1)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.83.0
+WHAT'S NEW IN 1.83.1
+In a Shared map, edits made in the new Side panel are now shared even if you leave the cursor in one of its fields. Pressing Esc in a Side panel field takes you back to the map.
+
+EARLIER IN 1.83.0
+
 Two new layouts for the details panel. At a glance shows only the fields an item uses, with the rest one click away under Add. Side panel sits on the right, stays open and follows the item you select. Both have one-click status buttons and a bar comparing progress with the time gone. Choose one from the Details layout list on the Home or Settings tab. Classic is still the default. The Sections and Property List layouts have been removed, and maps that used them open as Classic.
 
 EARLIER IN 1.82.0

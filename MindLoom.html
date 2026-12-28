@@ -3272,7 +3272,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -4766,7 +4766,7 @@ function showDetail(nid,anchorEl,pinned){
 }
 // Write a node's values into the panel. `same` is a refresh of the node already shown (Side panel): what you are typing is left alone
 function fillDetail(nid,same){
-  const node=gn(nid),put=(s,v)=>{const e=$(s);if(e.value!==v)e.value=v;},inCk=same&&$('#dp-ck-sec').contains(document.activeElement);
+  const node=gn(nid),put=(s,v)=>{const e=$(s);if(e.value!==v)e.value=v;},inCk=same&&ckFor===node&&$('#dp-ck-sec').contains(document.activeElement);
   const c=gc(node.colorId);
   detailPanel.querySelector('.color-pip').style.background=c.bg;
   detailPanel.querySelector('.color-pip').style.border='1.5px solid '+c.border;
@@ -4917,9 +4917,10 @@ function ckTouch(n,rebuild){
   panelChange();
   n.modifiedAt=new Date().toISOString();autoSave();render();if(rebuild)renderDetailChecks();refreshAgenda();
 }
+let ckFor=null;   // the node object the checklist rows write to: a merge replaces it, and then the rows must be rebuilt
 function renderDetailChecks(){
   const box=$('#dp-checks');if(!box)return;
-  const n=detailNodeId?gn(detailNodeId):null;box.innerHTML='';
+  const n=detailNodeId?gn(detailNodeId):null;box.innerHTML='';ckFor=n;
   const c=n?ckCount(n):{done:0,total:0};
   $('#dp-tog-ck-n').textContent=c.total?c.done+'/'+c.total:'';
   $('#dp-ck-count').textContent=c.total?'· '+c.done+' of '+c.total+' done':'';
@@ -5198,6 +5199,14 @@ function sideLater(){
   sideDue=true;queueMicrotask(()=>{sideDue=false;if(dpLayout!=='side'||!sideOpen)return;if(wiOn)sideFrame(false);else sideShow(selectedId);});
 }
 new ResizeObserver(()=>{if(dpLayout==='side'&&sideOpen)detailPanel.style.setProperty('--dp-top',viewRect().top+'px');}).observe(wrap);
+
+// Shared map and Team hold back while someone is typing. The Side panel stays open, so a cursor left in one of its fields must not
+// hold them back for good: after 3 quiet seconds they carry on, and sideShow refreshes the panel round the cursor
+let sideTyped=0;
+['input','focusin','pointerdown'].forEach(k=>detailPanel.addEventListener(k,()=>{sideTyped=Date.now();}));
+const sideIdle=a=>dpLayout==='side'&&sideOpen&&!!a&&detailPanel.contains(a)&&!editingId&&!dragNode&&Date.now()-sideTyped>3000;
+// Escape in one of its fields goes back to the map (the panel stays open)
+detailPanel.addEventListener('keydown',e=>{if(e.key==='Escape'&&dpLayout==='side'){e.preventDefault();e.stopPropagation();document.activeElement.blur();}},true);
 
 // ── Both new layouts ──
 function dpClick(e){
@@ -8531,8 +8540,7 @@ function jumpRegion(){
   else{const b=tbar&&[...tbar.querySelectorAll('button')].find(x=>x.offsetWidth>0);if(b)b.focus();}
 }
 // Escape on the map: deselect and close whatever is open
-function escapeMap(){if(dpLayout==='side'&&detailPanel.contains(document.activeElement)){document.activeElement.blur();return;}   // out of the docked panel first, back to the map
-  if(wiOn){wiClose();return;}selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
+function escapeMap(){if(wiOn){wiClose();return;}selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
 function navigateArrow(key){if(!selectedId){selectNode(nodes[0]?.id);return;}const n=gn(selectedId);if(!n)return;if(key==='ArrowRight'){const ch=gch(selectedId).filter(c=>!isHidden(c));if(ch.length)selectNode(ch[0].id);}else if(key==='ArrowLeft'){if(n.parentId)selectNode(n.parentId);}else if(key==='ArrowDown'||key==='ArrowUp'){if(n.parentId===null){const roots=getRoots();const idx=roots.findIndex(r=>r.id===selectedId);if(key==='ArrowDown'&&idx<roots.length-1)selectNode(roots[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(roots[idx-1].id);return;}const sibs=gch(n.parentId).filter(c=>!isHidden(c));const idx=sibs.findIndex(s=>s.id===selectedId);if(key==='ArrowDown'&&idx<sibs.length-1)selectNode(sibs[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(sibs[idx-1].id);}}
 
 // toast(msg) shows a short message; toast(msg,{label,fn}) adds a button (such as Undo) and stays up longer
@@ -9356,7 +9364,7 @@ function togglePres(ev){
 }
 document.addEventListener('click',e=>{const p=document.getElementById('who-pop');if(p&&p.classList.contains('visible')&&!p.contains(e.target))closePres();});
 setInterval(()=>{if(sharedMap)presShow();},15000);
-const sharedBusyEl=()=>{const a=document.activeElement,t=a?a.tagName:'';return t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||(a&&a.isContentEditable)||editingId||dragNode;};
+const sharedBusyEl=()=>{const a=document.activeElement,t=a?a.tagName:'';if(sideIdle(a))return false;return t==='INPUT'||t==='TEXTAREA'||t==='SELECT'||(a&&a.isContentEditable)||editingId||dragNode;};
 function stopShared(msg){sharedMap=false;updateAutoUI();if(msg)toast(msg);}
 async function sharedSync(manual){
   if(!sharedMap||!autoFile||autoBusy||!currentFileHandle)return;
