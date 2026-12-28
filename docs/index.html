@@ -704,41 +704,82 @@
   .dp-tog i { font-style:normal; font-size:10.5px; background:rgba(128,128,128,0.25); color:var(--text); border-radius:8px; padding:0 6px; }
   .dp-tog i:empty { display:none; }
 
-  /* Details panel layouts (Settings > Details Layout). Classic is the original look. The other two re-arrange and restyle the same blocks. */
-  .dp-sum,.dp-tog.dp-nt,.dp-tog.dp-ln{display:none}
-  .dp-sum span{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:2px 10px;font-size:11.5px}
-  .dp-sum span[class^=st-]::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px;vertical-align:0}
-  .dp-sum .st-ongoing{--c:#3a7abf} .dp-sum .st-completed{--c:#3a9f55} .dp-sum .st-blocked{--c:#bf3a3a} .dp-sum .st-awaiting{--c:#bf8f2a} .dp-sum .st-critical{--c:#f5c518}
-  #detail-panel.dpl-sections{width:460px}
-  #detail-panel.visible.dpl-sections{display:flex;flex-direction:column}
-  #detail-panel.dpl-sections>*{flex:none}
-  #detail-panel.dpl-sections>*,#detail-panel.dpl-sections .dp-togs>*{order:var(--o,0)}
-  #detail-panel.dpl-sections .dp-sum{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
-  #detail-panel.dpl-sections .dp-fields{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
-  #detail-panel.dpl-sections .dp-fields input,#detail-panel.dpl-sections .dp-fields select{min-width:0;width:100%}
-  #detail-panel.dpl-sections #dp-ck-sec>.dp-label,#detail-panel.dpl-sections #dp-notes-sec>.dp-label{display:none}
-  #detail-panel.dpl-sections .dp-fields label{text-align:left}
-  #detail-panel.dpl-sections .dp-due-quick,#detail-panel.dpl-sections .dp-due-note{grid-column:1/-1}
-  #detail-panel.dpl-sections .dp-togs{display:contents}
-  #detail-panel.dpl-sections .dp-tog.dp-nt,#detail-panel.dpl-sections .dp-tog.dp-ln{display:inline-flex}
-  #detail-panel.dpl-sections .dp-tog{width:100%;border:0;border-top:1px solid var(--border);border-radius:0;padding:9px 2px;font-size:12.5px;font-weight:600;color:var(--text);gap:8px}
-  #detail-panel.dpl-sections .dp-tog::before{content:'\25B8';width:10px}
-  #detail-panel.dpl-sections .dp-tog[aria-expanded=true]::before{content:'\25BE'}
-  #detail-panel.dpl-sections .dp-tog[aria-expanded=true],#detail-panel.dpl-sections .dp-tog:hover{border-color:var(--border);color:var(--text)}
-  #detail-panel.dpl-sections .dp-tog i{margin-left:auto;background:none;font-weight:400;font-size:11.5px;color:var(--text-muted);padding:0;max-width:65%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #detail-panel.dpl-sections .dp-shut{display:none}
-  #detail-panel.dpl-sections .dp-timestamps{border-top:1px solid var(--border);margin-top:0;padding-top:8px}
-  #detail-panel.dpl-props{width:400px;padding:16px 20px}
-  #detail-panel.dpl-props h3{font-size:18px;margin-bottom:12px}
-  #detail-panel.dpl-props .dp-fields{grid-template-columns:84px 1fr;gap:2px 8px}
-  #detail-panel.dpl-props .dp-fields label{text-align:left}
-  #detail-panel.dpl-props .dp-fields input,#detail-panel.dpl-props .dp-fields select,#detail-panel.dpl-props .notes-area{background:transparent;border-color:transparent}
-  #detail-panel.dpl-props .dp-fields input,#detail-panel.dpl-props .dp-fields select{padding:5px 8px}
-  #detail-panel.dpl-props .dp-fields input:hover,#detail-panel.dpl-props .dp-fields select:hover,#detail-panel.dpl-props .notes-area:hover{border-color:var(--border)}
-  #detail-panel.dpl-props .dp-fields input:focus,#detail-panel.dpl-props .dp-fields select:focus,#detail-panel.dpl-props .notes-area:focus{background:var(--bg);border-color:var(--accent)}
-  #detail-panel.dpl-props .dp-label{text-transform:uppercase;letter-spacing:.5px;font-weight:600;font-size:10.5px}
-  #detail-panel.dpl-props #dp-notes-sec,#detail-panel.dpl-props #dp-ck-sec,#detail-panel.dpl-props #dp-links-sec{border-top:1px solid var(--border);padding-top:10px;margin-top:10px}
-  #detail-panel.dpl-props .dp-tog{border-color:transparent}
+  /* Details panel layouts (101-details-layouts.js). Classic is the panel as it stands in the page; At a glance (dpl-glance) and
+     Side panel (dpl-side) move the same fields into #dpx. */
+  #detail-panel.dpx-on{--dp-w:350px}
+  #detail-panel.dpx-on.visible{display:flex;flex-direction:column}
+  #detail-panel.dpx-on>.dp-fields,#detail-panel.dpx-on>.dp-togs{display:none}
+  #detail-panel.dpx-on .dp-title{min-width:0;overflow-wrap:anywhere}
+  #dpx{display:flex;flex-direction:column;font-size:13px}
+  #dpx [hidden],.dpx-empty #dpx>*:not(.x-none),.dpx-empty h3 .color-pip,.dpx-empty h3 .dp-category{display:none!important}
+  #dpx #dp-tags-sec,#dpx #dp-ck-sec{display:block!important}
+  #dpx #dp-pg-sec,#dpx #dp-rp-sec{display:flex!important;margin:0}
+  #dpx #dp-notes-sec>.dp-label:first-child,#dpx #dp-ck-sec>.dp-label,#dpx .dp-pg-quick,#dpx .dp-due-note{display:none}
+  #dpx input[type=text],#dpx input[type=date],#dpx input[type=number],#dpx select,#dpx textarea{height:auto;background:var(--bg);border:1px solid var(--border);border-radius:6px;color:var(--text);font-family:var(--font);font-size:13px;padding:6px 8px;outline:none;min-width:0;width:100%;margin:0}
+  #dpx select option{background:var(--surface);color:var(--text)}
+  #dpx input[type=number]{width:62px} #dpx #dp-rp-unit,#dpx .dp-wave select{width:auto}
+  #dpx .ck-row{gap:8px} #dpx .ck-row input[type=checkbox]{width:16px;height:16px}
+  #dpx .ck-row input.ck-text{background:transparent;border-color:transparent;padding:4px}
+  #dpx input:focus,#dpx select:focus,#dpx textarea:focus{border-color:var(--accent)}
+  #dpx button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  #dpx .notes-area{min-height:64px;line-height:1.5}
+  #dpx .dp-links>.dp-label,#dpx .dp-deps>.dp-label{margin-top:0!important} #dpx .dp-links:not(:empty){margin-bottom:10px}
+  #dpx .dp-mini{font-size:12px;padding:4px 9px;border-radius:6px} #dpx .dp-due-row .dp-mini{padding:4px 7px}
+  #dpx .x-lab{font-size:12px;color:var(--text-muted);margin-bottom:5px}
+  #dpx .x-ends{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .x-st{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--bg);border-radius:8px;padding:4px}
+  .x-st button{background:none;border:1px solid transparent;border-radius:6px;color:var(--text-muted);font:inherit;font-size:12px;padding:6px 2px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;white-space:nowrap}
+  .x-st button::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--c)}
+  .x-st button:hover{color:var(--text);background:var(--surface-hover)}
+  .x-st button[aria-pressed=true]{color:var(--text);font-weight:600;background:color-mix(in srgb,var(--c) 24%,var(--surface));border-color:var(--c)}
+  .x-bar{position:relative;height:8px;border-radius:4px;background:var(--border);margin:13px 0 0}
+  .x-bar>i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--xc,var(--accent))}
+  .x-bar>b{position:absolute;top:-5px;width:2px;height:18px;margin-left:-1px;background:var(--text);border-radius:1px}
+  .x-say{font-size:12.5px;line-height:1.45;margin-top:8px} .x-say.bad{color:var(--danger);font-weight:600}
+  #dpx .dp-due-quick{display:none;gap:5px;margin-top:9px} #dpx .dp-due-quick.on{display:flex}
+  #dpx .dp-due-quick .dp-mini{font-size:11.5px;padding:3px 7px}
+  .x-av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#fff;flex:none;background:var(--av)}
+  .x-own{display:flex;gap:9px;align-items:center}
+  /* At a glance */
+  #detail-panel.dpl-glance{width:400px;padding:20px 18px 14px;border-top:5px solid var(--nc,var(--border))}
+  #detail-panel.dpl-glance h3{font-size:20px;line-height:1.25;margin:0 0 14px;padding-right:26px}
+  .dpl-glance h3 .color-pip,#detail-panel.dpl-glance h3 .dp-category{display:none}
+  #detail-panel.dpl-glance .dp-close,#detail-panel.dpl-side .dp-close{top:12px;font-size:19px}
+  .dpl-glance #dpx{gap:16px;flex:none} .dpl-glance>.dp-timestamps{flex:none;margin-top:14px}
+  .x-line{display:grid;grid-template-columns:30px 1fr 1fr;gap:9px;align-items:center}
+  .dpl-glance #dpx .x-line input,.dpl-glance #dpx .x-ends input{background:transparent;border-color:transparent;padding-left:6px}
+  .dpl-glance #dpx .x-line input:hover,.dpl-glance #dpx .x-ends input:hover{border-color:var(--border)}
+  .dpl-glance #dpx .x-line input:focus,.dpl-glance #dpx .x-ends input:focus{border-color:var(--accent)}
+  @media (hover:hover){.dpl-glance .dp-due-row:not(:hover,:focus-within) .dp-mini{visibility:hidden}}
+  .x-foot{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--text-muted);border-top:1px solid var(--border);padding-top:12px}
+  .x-foot button{background:none;border:1px solid var(--border);color:var(--text);font:inherit;border-radius:14px;padding:4px 11px;cursor:pointer}
+  .x-foot button:hover{border-color:var(--accent);color:var(--accent)}
+  /* Side panel: docked, and the map gives up its width */
+  #detail-panel.dpl-side{left:auto!important;right:0;top:var(--dp-top,var(--bar-h,44px))!important;bottom:0;width:var(--dp-w);max-height:none;border-radius:0;border-width:0 0 0 1px;box-shadow:none;padding:0;overflow:hidden;z-index:99}
+  body.dp-side #canvas-wrap{right:350px}
+  body.dp-side :is(#color-bar,#bulk-bar,#link-banner,#why-bar,#toast){left:calc(50% - 175px);max-width:calc(100vw - 370px)}
+  body.dp-side :is(#search-box,#agenda-panel,#act-panel,#bl-panel,#xp-panel,#impact-panel,#stats-panel,#legend,#ws-panel,#ws-bar,#cv-panel,#rc-panel){margin-right:350px}
+  #detail-panel.dpl-side h3{cursor:default;font-size:17px;line-height:1.3;margin:0;padding:15px 42px 13px 16px;border-bottom:1px solid var(--border);align-items:flex-start;touch-action:auto}
+  .dpl-side h3 .color-pip{margin-top:5px}
+  .dpl-side #dpx{overflow-y:auto;flex:1;min-height:0}
+  .dpl-side #dpx .x-sec{border-bottom:1px solid var(--border);padding:12px 16px 14px}
+  .dpl-side .x-h{display:flex;width:100%;align-items:center;gap:8px;font:600 13px var(--font);text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--text)}
+  .dpl-side .x-h::before{content:'';width:6px;height:6px;border:solid var(--text-muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 3px 0 1px;flex:none}
+  .dpl-side .x-h[aria-expanded=true]::before{transform:translateY(-2px) rotate(45deg)}
+  .dpl-side .x-h em{margin-left:auto;font-style:normal;font-weight:400;font-size:12px;color:var(--text-muted);max-width:60%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dpl-side .x-b{display:flex;flex-direction:column;gap:12px;padding-top:11px}
+  .dpl-side .x-st button{font-size:11px} .dpl-side .dp-due-row .dp-mini{display:none}
+  .dpl-side #dpx input[type=date]{padding:6px 5px;font-size:12.5px}
+  .dpl-side .dp-timestamps{flex-direction:column;margin:0;padding:12px 16px;border:0}
+  .dpl-side .x-none{padding:18px 16px;color:var(--text-muted);line-height:1.5} .dpl-side:not(.dpx-empty) .x-none{display:none}
+  @media (max-width:1100px){body:not(.rb-on) #detail-panel.dpl-side{bottom:52px}}
+  @media (max-width:760px){
+    #detail-panel.dpl-side{top:auto!important;left:0!important;width:auto;max-width:none;height:45vh;border-width:1px 0 0}
+    body.dp-side #canvas-wrap{right:0;bottom:45vh} body.dp-side:not(.rb-on) #canvas-wrap{bottom:calc(45vh + 52px)}
+    body.dp-side :is(#color-bar,#bulk-bar,#link-banner,#why-bar,#toast){left:50%;max-width:calc(100vw - 16px)}
+    body.dp-side :is(#color-bar,#legend,#minimap){display:none}
+    body.dp-side :is(#search-box,#agenda-panel,#act-panel,#bl-panel,#xp-panel,#impact-panel,#stats-panel,#ws-panel,#ws-bar,#cv-panel,#rc-panel){margin-right:0}
+  }
   #dp-checks { display:flex; flex-direction:column; gap:3px; margin-bottom:4px; }
   .ck-row { display:flex; align-items:center; gap:6px; }
   .ck-row input[type=checkbox] { flex:none; margin:0; accent-color:var(--accent); cursor:pointer; }
@@ -1854,9 +1895,8 @@ body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-
 <div id="minimap"><canvas id="mm-canvas"></canvas><div class="mm-vp"></div></div>
 
 <div id="detail-panel">
-  <button class="dp-close" onclick="hideDetail()" aria-label="Close details">&times;</button>
+  <button class="dp-close" onclick="closeDetail()" aria-label="Close details">&times;</button>
   <h3><span class="color-pip"></span><span class="dp-title"></span><span class="dp-category"></span></h3>
-  <div class="dp-sum" id="dp-sum"></div>
   <div class="dp-fields">
     <label>Project</label><input type="text" id="dp-project" placeholder="Project name">
     <label>Owner</label><input type="text" id="dp-owner" placeholder="Owner / Lead">
@@ -1885,45 +1925,43 @@ body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-
     <div class="dp-due-note" id="dp-due-note"></div>
   </div>
   <div class="dp-togs">
-    <button type="button" class="dp-tog" id="dp-tog-tags" style="--o:40" aria-expanded="false" title="Show or hide the tags">Tags<i id="dp-tog-tags-n"></i></button>
-    <button type="button" class="dp-tog" id="dp-tog-ck" style="--o:10" aria-expanded="false" title="Show or hide the checklist">Checklist<i id="dp-tog-ck-n"></i></button>
-    <button type="button" class="dp-tog" id="dp-tog-pg" style="--o:20" aria-expanded="false" title="Show or hide the progress (% complete)">Progress<i id="dp-tog-pg-n"></i></button>
-    <button type="button" class="dp-tog" id="dp-tog-rp" style="--o:50" aria-expanded="false" title="Show or hide the recurring setting (repeat this task on a schedule)">Recurring<i id="dp-tog-rp-n"></i></button>
-    <button type="button" class="dp-tog dp-nt" id="dp-tog-nt" style="--o:30" aria-expanded="true" title="Show or hide the notes">Notes<i id="dp-tog-nt-n"></i></button>
-    <button type="button" class="dp-tog dp-ln" id="dp-tog-ln" style="--o:60" aria-expanded="true" title="Show or hide the dependencies and cross-links">Links<i id="dp-tog-ln-n"></i></button>
+    <button type="button" class="dp-tog" id="dp-tog-tags" aria-expanded="false" title="Show or hide the tags">Tags<i id="dp-tog-tags-n"></i></button>
+    <button type="button" class="dp-tog" id="dp-tog-ck" aria-expanded="false" title="Show or hide the checklist">Checklist<i id="dp-tog-ck-n"></i></button>
+    <button type="button" class="dp-tog" id="dp-tog-pg" aria-expanded="false" title="Show or hide the progress (% complete)">Progress<i id="dp-tog-pg-n"></i></button>
+    <button type="button" class="dp-tog" id="dp-tog-rp" aria-expanded="false" title="Show or hide the recurring setting (repeat this task on a schedule)">Recurring<i id="dp-tog-rp-n"></i></button>
   </div>
-  <div id="dp-tags-sec" style="display:none;--o:41">
+  <div id="dp-tags-sec" style="display:none">
     <div id="dp-tags" class="tag-chips"></div>
     <input type="text" id="dp-tag-input" class="dp-tag-input" placeholder="Add tag and press Enter">
   </div>
-  <div id="dp-ck-sec" style="display:none;--o:11">
+  <div id="dp-ck-sec" style="display:none">
     <div class="dp-label" style="margin-top:4px">Checklist <span id="dp-ck-count" style="font-weight:400;opacity:0.75"></span></div>
     <div class="ck-bar" id="dp-ck-bar" style="display:none"><i></i></div>
     <div id="dp-checks"></div>
     <input type="text" id="dp-ck-add" class="dp-tag-input" placeholder="Add an item and press Enter (paste a list to add several)">
   </div>
-  <div id="dp-pg-sec" style="--o:21">
+  <div id="dp-pg-sec">
     <input type="range" id="dp-pg-range" min="0" max="100" step="5" value="0" aria-label="Percent complete">
     <span><input type="number" id="dp-pg-num" min="0" max="100" step="1" value="0" aria-label="Percent complete"> %</span>
     <div class="dp-pg-quick"><button class="dp-mini" type="button" data-v="0">0%</button><button class="dp-mini" type="button" data-v="25">25%</button><button class="dp-mini" type="button" data-v="50">50%</button><button class="dp-mini" type="button" data-v="75">75%</button><button class="dp-mini" type="button" data-v="100">100%</button></div>
   </div>
-  <div id="dp-rp-sec" style="--o:51">
+  <div id="dp-rp-sec">
     <span>Every</span><input type="number" id="dp-rp-num" min="1" max="99" value="1" aria-label="Recur every">
     <select id="dp-rp-unit" aria-label="Recurrence unit"><option value="d">days</option><option value="w">weeks</option><option value="m">months</option><option value="y">years</option></select>
     <button class="dp-mini" type="button" id="dp-rp-stop" title="Stop this task recurring">Stop</button>
     <div class="dp-rp-quick"><button class="dp-mini" type="button" data-n="1" data-u="d">Daily</button><button class="dp-mini" type="button" data-n="1" data-u="w">Weekly</button><button class="dp-mini" type="button" data-n="2" data-u="w">Fortnightly</button><button class="dp-mini" type="button" data-n="1" data-u="m">Monthly</button><button class="dp-mini" type="button" data-n="3" data-u="m">Quarterly</button><button class="dp-mini" type="button" data-n="1" data-u="y">Yearly</button></div>
     <div id="dp-rp-note"></div>
   </div>
-  <div id="dp-notes-sec" class="dp-coll" style="--o:31">
+  <div id="dp-notes-sec">
     <div class="dp-label" style="margin-top:7px">Notes &amp; Details</div>
     <textarea class="notes-area" placeholder="Add notes, details, references..."></textarea>
     <div class="dp-note-links" style="display:none"></div>
   </div>
-  <div id="dp-links-sec" class="dp-coll" style="--o:61">
+  <div id="dp-links-sec">
     <div class="dp-links"></div>
     <div class="dp-deps"></div>
   </div>
-  <div class="dp-timestamps" id="dp-timestamps" style="--o:90"></div>
+  <div class="dp-timestamps" id="dp-timestamps"></div>
 </div>
 
 <div id="ctx-menu"></div>
@@ -2247,7 +2285,7 @@ const COMMANDS=[
   {id:"settings.toggleWorkshop",fn:"toggleWorkshop",adv:true,elId:"workshop-toggle",label:"Workshop mode: Off",tip:"For capturing a meeting live: quick capture markers (! quick win, ? question), a session timer and agenda, and number keys to file items into themes. Off by default; saved with the map"},
   {id:"settings.toggleDepMap",fn:"toggleDepMap",adv:true,elId:"dep-toggle",label:"Application Mapping Structures: Off",tip:"Adds link types, migration waves, an impact view and a dependency check for mapping how systems rely on each other. Off by default; saved with this map"},
   {id:"settings.toggleSnap",fn:"toggleSnap",adv:true,elId:"snap-toggle",label:"Snap to Grid: Off",tip:"Snap nodes to a grid when you drag them"},
-  {id:"settings.cycleDetailLayout",fn:"cycleDetailLayout",adv:true,elId:"dpl-toggle",label:"Details Layout: Classic",tip:"How the details panel is laid out: Classic, Sections (a summary line and collapsible rows) or Property List (a quiet list that shows boxes only when you hover or edit)"},
+  {id:"settings.cycleDetailLayout",fn:"cycleDetailLayout",adv:true,elId:"dpl-toggle",label:"Details Layout: Classic",tip:"How the details panel is laid out: Classic, At a glance (only the fields that are filled in, the rest under Add) or Side panel (docked on the right, follows the node you select)"},
   {id:"settings.toggleHoverPopup",fn:"toggleHoverPopup",adv:true,elId:"hover-toggle",label:"Hover Popups: Off",tip:"Show a details popup when you hover over a node"},
   {id:"settings.toggleMotion",fn:"toggleMotion",adv:true,elId:"motion-toggle",label:"Smooth Motion: On",tip:"Nodes glide into place when you tidy, change layout, fold a branch, undo or switch views. Off when your system asks for reduced motion"},
   {id:"settings.toggleFocusSel",fn:"toggleFocusSel",adv:true,elId:"focussel-toggle",label:"Highlight Selection: On",tip:"When a node is selected, fade everything unrelated and show only its own links and dependencies"},
@@ -2895,6 +2933,7 @@ let isPanning=false,panStartX,panStartY;
 let dragNode=null,dragOffX,dragOffY;
 let fhLast='',dropDepth=0,lastDoneSweep=null;   // remembered-file key and file-drag depth (257-files.js)
 let editingId=null,detailNodeId=null,detailPinned=false,detailSnapped=false;
+let dpLayout='classic',sideOpen=false; // details panel layout, and whether the docked Side panel is open
 let dragMoved=false,dragStart={x:0,y:0};
 let agendaVisible=false,mdOwner='';
 let lastFileSig=null,lastFileSavedAt=0,lastFileName='',dirtySince=null,lastNudge=0,curSig='',initSig='',lastBackupAt=0,lastBackupSig='';
@@ -3032,7 +3071,8 @@ function stepPop(stack){
   if(nx&&typeof nx!=='string')stack[stack.length-1]=JSON.stringify(stepApply(JSON.parse(s),nx));
   return s;
 }
-function snap(full){stepPush(undoStack,snapState(full===true));if(undoStack.length>maxUndo)undoStack.shift();redoStack=[];}
+function snap(full){if(dpLayout==='side')detailSnapped=false;   // the docked panel stays open between edits, so its next edit is a new step
+  stepPush(undoStack,snapState(full===true));if(undoStack.length>maxUndo)undoStack.shift();redoStack=[];}
 // The usual way to make an undoable change: remember the map as it is, run the edit, then redraw and save.
 // An edit that returns false changed nothing: no redraw or save.
 // ── One route for every undoable edit ──
@@ -3232,7 +3272,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.82.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.0';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3453,6 +3493,7 @@ function createDefault(){
 // ── Save/Load ──
 let saveTimer=null;
 function autoSave(){
+  sideLater();
   updateStats();if(minimapVisible)drawMinimap();if(covOn)covRefresh();
   clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,300);
 }
@@ -4714,28 +4755,36 @@ function completeCrossLink(tid){
 
 // ── Detail ──
 function showDetail(nid,anchorEl,pinned){
+  if(dpLayout==='side'){if(pinned)sideShow(nid);return;}   // the docked panel follows the selection, not the pointer
   clearTimeout(detailPanel._ht);
-  const node=gn(nid);if(!node)return;
+  if(!gn(nid))return;
   if(detailNodeId!==nid)detailSnapped=false;detailNodeId=nid;detailPinned=!!pinned;
+  detailPanel.classList.add('visible');   // before filling it in: At a glance measures its notes box
+  fillDetail(nid);
+  placeDetail(anchorEl);
+  if(pinned&&dpLayout==='classic')detailPanel.querySelector('.notes-area').focus();
+}
+// Write a node's values into the panel. `same` is a refresh of the node already shown (Side panel): what you are typing is left alone
+function fillDetail(nid,same){
+  const node=gn(nid),put=(s,v)=>{const e=$(s);if(e.value!==v)e.value=v;},inCk=same&&$('#dp-ck-sec').contains(document.activeElement);
   const c=gc(node.colorId);
   detailPanel.querySelector('.color-pip').style.background=c.bg;
   detailPanel.querySelector('.color-pip').style.border='1.5px solid '+c.border;
   detailPanel.querySelector('.dp-title').textContent=node.text;
   const cat=detailPanel.querySelector('.dp-category');
   cat.textContent=c.label;cat.style.background=c.bg;cat.style.border='1px solid '+c.border;cat.style.color=c.border;
-  detailPanel.querySelector('.notes-area').value=node.notes||'';renderNoteLinks();
-  $('#dp-project').value=node.project||'';
-  $('#dp-owner').value=node.owner||'';
-  $('#dp-status').value=node.status||'';
-  $('#dp-marker').value=node.marker||'';
-  setDpField(null);
-  $('#dp-start').value=node.start||'';
-  $('#dp-due').value=node.due||'';updateDueNote();
-  $('#dp-tag-input').value='';
-  renderDetailTags(nid);renderDetailChecks();$('#dp-ck-add').value='';
+  put('#detail-panel .notes-area',node.notes||'');renderNoteLinks();
+  put('#dp-project',node.project||'');
+  put('#dp-owner',node.owner||'');
+  put('#dp-status',node.status||'');
+  put('#dp-marker',node.marker||'');
+  if(!same)setDpField(null);
+  put('#dp-start',node.start||'');
+  put('#dp-due',node.due||'');updateDueNote();
+  if(!same)$('#dp-tag-input').value=$('#dp-ck-add').value='';
+  renderDetailTags(nid);if(!inCk)renderDetailChecks();
   renderDetailProgress();renderDetailRepeat();
   setDpSec('rp',!!cleanRepeat(node.repeat));setDpSec('tags',getNodeTags(node).length>0);setDpSec('ck',ckCount(node).total>0);setDpSec('pg',cleanPct(node.progress)>0);
-  setDpColl('nt',!!(node.notes||'').trim());
 
   const tsDiv=$('#dp-timestamps');
   if(node.createdAt||node.modifiedAt){
@@ -4768,62 +4817,22 @@ function showDetail(nid,anchorEl,pinned){
     if(depMap){const w=waveOf(node);h+='<div class="dp-wave"><label>Migration wave</label><select onchange="setWave('+nid+',+this.value)"><option value="0">None</option>'+[1,2,3,4,5,6,7,8].map(k=>'<option value="'+k+'"'+(w===k?' selected':'')+'>Wave '+k+'</option>').join('')+'</select><button class="dp-mini" type="button" onclick="showImpact('+nid+')" title="Highlight everything that relies on this node">Show impact</button></div>';}
     dd.innerHTML=h;
   }
-  {const lc=nl.length+depsOf(node).length+dependentsOf(nid).length;$('#dp-tog-ln-n').textContent=lc||'';setDpColl('ln',lc>0);}
-  updateDpSum();
-
+  dpSync();
+}
+// Put the floating panel beside its node (or where the person last dragged it)
+function placeDetail(anchorEl){
   const rect=anchorEl.getBoundingClientRect();
-  detailPanel.classList.add('visible');
   // size the panel to its content first, then keep all of it on screen
   const pw=detailPanel.offsetWidth||380,ph=detailPanel.offsetHeight||440,vw=window.innerWidth,vh=window.innerHeight;
   let left=rect.right+12,top=rect.top-10;
   if(left+pw>vw-8)left=rect.left-pw-12;
-  if(left<8)left=Math.max(8,vw-pw-8);
+  if(left<8||left+pw>vw-8)left=Math.max(8,vw-pw-8);
   if(top+ph>vh-8)top=vh-ph-8;
   if(top<52)top=52;
   if(dpUser){left=dpUser.left;top=dpUser.top;const m=dpClamp(left,top);left=m.left;top=m.top;}
   detailPanel.style.left=left+'px';detailPanel.style.top=top+'px';
-  if(pinned)detailPanel.querySelector('.notes-area').focus();
 }
 
-// ── Details panel layouts ──
-// Classic is the original. Sections and Property List only add a class to the panel: the same fields and buttons are
-// re-ordered and restyled by CSS, so there is one panel to maintain.
-let dpLayout='classic';
-const DPL_NAME={classic:'Classic',sections:'Sections',props:'Property List'};
-function setDetailLayout(v,quiet){
-  dpLayout=DPL_NAME[v]?v:'classic';
-  detailPanel.classList.remove('dpl-sections','dpl-props');
-  if(dpLayout!=='classic')detailPanel.classList.add('dpl-'+dpLayout);
-  const b=$('#dpl-toggle');if(b)b.textContent='Details Layout: '+DPL_NAME[dpLayout];
-  if(!quiet&&detailNodeId!==null){saveDetailFields();const el=elOf(detailNodeId);if(el)showDetail(detailNodeId,el,detailPinned);}
-}
-function cycleDetailLayout(){
-  const k=Object.keys(DPL_NAME);setDetailLayout(k[(k.indexOf(dpLayout)+1)%k.length]);autoSave();
-  toast('Details layout: '+DPL_NAME[dpLayout]);
-}
-// Notes and Links rows of the Sections layout (the other rows reuse setDpSec)
-function setDpColl(which,open,focus){
-  const M={nt:['#dp-notes-sec','#dp-tog-nt'],ln:['#dp-links-sec','#dp-tog-ln']}[which];
-  $(M[0]).classList.toggle('dp-shut',!open);$(M[1]).setAttribute('aria-expanded',open?'true':'false');
-  if(open&&focus&&which==='nt')detailPanel.querySelector('.notes-area').focus();
-  if(detailPanel.classList.contains('visible')){const m=dpClamp(detailPanel.offsetLeft,detailPanel.offsetTop);detailPanel.style.left=m.left+'px';detailPanel.style.top=m.top+'px';}
-}
-$('#dp-tog-nt').addEventListener('click',()=>setDpColl('nt',$('#dp-notes-sec').classList.contains('dp-shut'),true));
-$('#dp-tog-ln').addEventListener('click',()=>setDpColl('ln',$('#dp-links-sec').classList.contains('dp-shut'),true));
-// Summary line (Sections layout) and the short hints on the Notes row; read from the fields so they follow your edits
-function updateDpSum(){
-  const sum=$('#dp-sum'),s=$('#dp-status'),st=s.value,o=$('#dp-owner').value.trim(),d=$('#dp-due').value,p=Math.round(+$('#dp-pg-num').value)||0;
-  sum.textContent='';
-  const mk=(t,c)=>{const e=document.createElement('span');e.textContent=t;if(c)e.className=c;sum.appendChild(e);};
-  if(st)mk(s.options[s.selectedIndex].text,'st-'+st);
-  if(o)mk(o);
-  if(d){const dt=new Date(d+'T00:00');if(!isNaN(dt))mk('Due '+dt.toLocaleDateString(undefined,{day:'numeric',month:'short'}));}
-  if(p)mk(p+'%');
-  const nt=detailPanel.querySelector('.notes-area').value.replace(/\s+/g,' ').trim();
-  $('#dp-tog-nt-n').textContent=nt.length>28?nt.slice(0,28)+'\u2026':nt;
-}
-detailPanel.addEventListener('input',updateDpSum);detailPanel.addEventListener('change',updateDpSum);
-detailPanel.addEventListener('click',()=>setTimeout(updateDpSum,0));
 // ── Details panel: collapsible Tags and Checklist, and a movable panel ──
 function setDpSec(which,open,focus){
   const M={tags:['#dp-tags-sec','#dp-tog-tags','#dp-tag-input'],ck:['#dp-ck-sec','#dp-tog-ck','#dp-ck-add'],pg:['#dp-pg-sec','#dp-tog-pg','#dp-pg-range'],rp:['#dp-rp-sec','#dp-tog-rp','#dp-rp-num']}[which];
@@ -4884,7 +4893,7 @@ function dpClamp(left,top){
 (function(){
   const h=detailPanel.querySelector('h3');let drag=null;
   h.addEventListener('pointerdown',e=>{
-    if(e.button!==0||e.target.closest('button'))return;
+    if(e.button!==0||e.target.closest('button')||dpLayout==='side')return;
     drag={dx:e.clientX-detailPanel.offsetLeft,dy:e.clientY-detailPanel.offsetTop,moved:false};
     h.setPointerCapture(e.pointerId);e.preventDefault();
   });
@@ -4900,7 +4909,7 @@ function dpClamp(left,top){
     drag=null;try{h.releasePointerCapture(e.pointerId);}catch(_){}
   };
   h.addEventListener('pointerup',end);h.addEventListener('pointercancel',end);
-  h.addEventListener('dblclick',e=>{if(e.target.closest('button'))return;dpUser=null;if(detailNodeId){const el=elOf(detailNodeId);if(el)showDetail(detailNodeId,el,true);}toast('Details panel back beside the node');});
+  h.addEventListener('dblclick',e=>{if(e.target.closest('button')||dpLayout==='side')return;dpUser=null;if(detailNodeId){const el=elOf(detailNodeId);if(el)showDetail(detailNodeId,el,true);}toast('Details panel back beside the node');});
   h.title='Drag to move this panel. Double-click to put it back beside the node.';
 })();
 // ── Checklist inside a node (details panel) ──
@@ -4982,9 +4991,15 @@ function hideDetail(){
   dismissDetail();
 }
 // Close the panel without writing its fields back (used before the node list is swapped out)
-function dismissDetail(){
-  detailPanel.classList.remove('visible');detailNodeId=null;detailPinned=false;detailSnapped=false;
+// In the Side panel layout the panel stays open and picks up the current selection again; `shut` closes it for good
+function dismissDetail(shut){
+  if(shut)sideOpen=false;
+  if(dpLayout==='side'){sideWas=detailNodeId;if(sideOpen)sideLater();else sideFrame(false);}
+  else detailPanel.classList.remove('visible');
+  detailNodeId=null;detailPinned=false;detailSnapped=false;
 }
+// The panel's own close button
+function closeDetail(){saveDetailFields();dismissDetail(true);}
 function showDetailForSelected(){if(!selectedId)return;const el=elOf(selectedId);if(el)showDetail(selectedId,el,true);}
 function removeCrossLink(f,t){change(()=>{crossLinks=crossLinks.filter(l=>!(l.from===f&&l.to===t));hideDetail();});toast('Link removed');}
 // Used by search results, bookmarks and cross-link clicks: same behaviour as the Agenda jump
@@ -5108,6 +5123,126 @@ detailPanel.querySelectorAll('.dp-due-quick button').forEach(b=>b.addEventListen
 ['start','due'].forEach(f=>{const el=$('#dp-'+f);['focus','click'].forEach(ev=>el.addEventListener(ev,()=>setDpField(f)));});
 setDpField(null);
 
+// ── Details panel layouts ──
+// Classic is the panel as it stands in body.html. At a glance shows only the fields that are in use, with the rest under Add.
+// Side panel is docked on the right, stays open and follows the selected node. Both move the same fields into #dpx (and
+// back again), so there is one set of fields and handlers, all in 100-details.js. dpLayout and sideOpen are in 010-core.js.
+const DPL_NAME={classic:'Classic',glance:'At a glance',side:'Side panel'};
+const DP_ST=[['ongoing','Ongoing','#3a7abf'],['completed','Completed','#3a9f55'],['blocked','Blocked','#d24a4a'],['awaiting','Awaiting','#bf8f2a'],['critical','Critical','#d9ab00']];
+const dpEl={project:$('#dp-project'),owner:$('#dp-owner'),marker:$('#dp-marker'),start:$('#dp-start').parentNode,due:$('#dp-due').parentNode,quick:$('#dp-quick'),tags:$('#dp-tags-sec'),
+  ck:$('#dp-ck-sec'),pg:$('#dp-pg-sec'),rp:$('#dp-rp-sec'),notes:$('#dp-notes-sec'),links:$('#dp-links-sec'),ts:$('#dp-timestamps')};
+const dpHome=Object.values(dpEl).map(e=>{const c=document.createComment('');e.before(c);return [e,c];}); // where each field lives in Classic
+const DP_HTML=(()=>{
+  const S=k=>'<slot data-k="'+k+'"></slot>',F=(t,k)=>'<div><div class="x-lab">'+t+'</div>'+S(k)+'</div>',X=(k,h)=>'<div data-x="'+k+'">'+h+'</div>';
+  const st='<div class="x-st" role="group" aria-label="Status">'+DP_ST.map(s=>'<button type="button" data-st="'+s[0]+'" style="--c:'+s[2]+'">'+s[1]+'</button>').join('')+'</div>';
+  const dates='<div><div class="x-ends">'+F('Start','start')+F('Due','due')+'</div><div class="x-bar"><i></i><b title="Today"></b></div><div class="x-say"></div>'+S('quick')+'</div>';
+  const mk=F('Marker on the Date Axis','marker'),rp=F('Recurring','rp');
+  const sec=(k,t,b)=>'<div class="x-sec" data-sec="'+k+'"><button type="button" class="x-h" data-h="'+k+'">'+t+'<em></em></button><div class="x-b">'+b+'</div></div>';
+  return {
+    glance:st+'<div class="x-line"><span class="x-av" aria-hidden="true"></span>'+S('owner')+S('project')+'</div>'+dates+X('pg',F('Progress','pg'))+X('ck',F('Checklist','ck'))+X('nt',F('Notes','notes'))+X('tg',F('Tags','tags'))+X('ln',S('links'))+X('rp',rp)+X('mk',mk)
+      +'<div class="x-foot"><span>Add</span>'+[['pg','Progress'],['ck','Checklist'],['nt','Notes'],['tg','Tags'],['ln','Links'],['rp','Recurring'],['mk','Marker']].map(a=>'<button type="button" data-add="'+a[0]+'">'+a[1]+'</button>').join('')+'</div>',
+    side:'<div class="x-none">Select a node to see its details here.</div>'+sec('plan','Status and dates',st+dates)+sec('pg','Progress',S('pg'))+sec('who','People','<div><div class="x-lab">Owner</div><div class="x-own"><span class="x-av" aria-hidden="true"></span>'+S('owner')+'</div></div>'+F('Project','project'))
+      +sec('ck','Checklist',S('ck'))+sec('nt','Notes',S('notes'))+sec('ln','Links',S('links'))+sec('more','Tags and more',F('Tags','tags')+rp+mk)+S('ts')};
+})();
+const dpShut=new Set(['more']);        // Side panel: the sections folded away
+let dpAdded=new Set(),dpAddedFor=null; // At a glance: the empty fields opened with Add, and the node they were opened for
+function setDetailLayout(v,quiet){
+  v=DPL_NAME[v]?v:'classic';   // Sections and Property List were removed in 1.83: maps that used them open as Classic
+  if(v===dpLayout&&quiet)return;
+  const nid=detailNodeId;
+  if(nid!==null&&!quiet)saveDetailFields();
+  dismissDetail(true);
+  dpLayout=v;
+  dpHome.forEach(([e,c])=>c.after(e));const old=$('#dpx');if(old)old.remove();
+  detailPanel.classList.remove('dpx-on','dpl-glance','dpl-side','dpx-empty');
+  if(dpLayout!=='classic'){
+    detailPanel.classList.add('dpx-on','dpl-'+dpLayout);
+    const d=document.createElement('div');d.id='dpx';d.innerHTML=DP_HTML[dpLayout];
+    d.querySelectorAll('slot').forEach(s=>s.replaceWith(dpEl[s.dataset.k]));
+    d.addEventListener('click',dpClick);detailPanel.querySelector('h3').after(d);
+  }
+  detailPanel.querySelector('h3').title=dpLayout==='side'?'':'Drag to move this panel. Double-click to put it back beside the node.';
+  const b=$('#dpl-toggle');if(b)b.textContent='Details Layout: '+DPL_NAME[dpLayout];
+  if(quiet)return;
+  if(dpLayout==='side')sideShow(nid!==null?nid:selectedId);   // show what was chosen straight away
+  else if(nid!==null&&elOf(nid))showDetail(nid,elOf(nid),true);
+}
+function pickDetailLayout(v){setDetailLayout(v);autoSave();toast('Details layout: '+DPL_NAME[dpLayout]);}
+function cycleDetailLayout(){const k=Object.keys(DPL_NAME);pickDetailLayout(k[(k.indexOf(dpLayout)+1)%k.length]);}
+
+// ── Side panel ──
+// Show or hide the docked panel; the map gives up its width, and the selected node is brought back into view if that covered it
+function sideFrame(on){
+  if(on===document.body.classList.contains('dp-side'))return;
+  detailPanel.classList.toggle('visible',on);document.body.classList.toggle('dp-side',on);
+  if(on){detailPanel.style.setProperty('--dp-top',viewRect().top+'px');
+    const el=selectedId!==null&&elOf(selectedId);if(el){const r=el.getBoundingClientRect(),v=viewRect(),dx=Math.min(0,v.right-24-r.right),dy=Math.min(0,v.bottom-24-r.bottom);if(dx||dy){panX+=dx;panY+=dy;}}}
+  updateTransform();if(minimapVisible)drawMinimap();
+}
+let sideWas=null;   // the node on show before dismissDetail, so a refresh (a merge, a removed link) does not interrupt typing
+function sideShow(nid){
+  sideOpen=true;if(wiOn)return;   // What if it slips? uses the same place; the panel comes back when it closes
+  const n=nid!==null?gn(nid):null,same=!!n&&(detailNodeId===nid||sideWas===nid);
+  sideWas=null;if(!same&&detailPanel.contains(document.activeElement))document.activeElement.blur();
+  if(detailNodeId!==null&&!same&&gn(detailNodeId))saveDetailFields();
+  sideFrame(true);detailPanel.classList.toggle('dpx-empty',!n);
+  if(!n){detailNodeId=null;detailPinned=false;detailPanel.querySelector('.dp-title').textContent='Details';return;}
+  if(!same)detailSnapped=false;detailNodeId=nid;detailPinned=true;
+  fillDetail(nid,same);
+  if(!same)$('#dpx').scrollTop=0;
+}
+// Selecting, editing, undo and so on all end here: once the current action has finished, show the selected node as it now is
+let sideDue=false;
+function sideLater(){
+  if(dpLayout!=='side'||!sideOpen||sideDue)return;
+  sideDue=true;queueMicrotask(()=>{sideDue=false;if(dpLayout!=='side'||!sideOpen)return;if(wiOn)sideFrame(false);else sideShow(selectedId);});
+}
+new ResizeObserver(()=>{if(dpLayout==='side'&&sideOpen)detailPanel.style.setProperty('--dp-top',viewRect().top+'px');}).observe(wrap);
+
+// ── Both new layouts ──
+function dpClick(e){
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.st){const s=$('#dp-status');s.value=s.value===d.st?'':d.st;s.dispatchEvent(new Event('change',{bubbles:true}));}
+  else if(d.h){dpShut[dpShut.has(d.h)?'delete':'add'](d.h);dpSync();}
+  else if(d.add){dpAdded.add(d.add);dpSync();const f=detailPanel.querySelector('[data-x="'+d.add+'"] :is(input,textarea,select,button)');if(f)f.focus();}
+}
+function dpHue(s){let h=0;for(const c of s)h=(h*31+c.codePointAt(0))%360;return 'hsl('+h+' 38% 38%)';}
+// Bring the parts that Classic does not have (status buttons, date bar, section summaries, Add buttons) in step with the node
+function dpSync(){
+  if(dpLayout==='classic'||detailNodeId===null)return;
+  const n=gn(detailNodeId);if(!n)return;
+  if(dpAddedFor!==n.id){dpAddedFor=n.id;dpAdded.clear();}
+  const q=s=>detailPanel.querySelector(s),all=s=>detailPanel.querySelectorAll(s),plural=(k,w)=>k+' '+w+(k===1?'':'s');
+  const st=DP_ST.find(x=>x[0]===n.status),own=(n.owner||'').trim(),pg=cleanPct(n.progress),ck=ckCount(n),nt=(n.notes||'').replace(/\s+/g,' ').trim(),tg=getNodeTags(n).length,
+    ln=crossLinks.filter(l=>l.from===n.id||l.to===n.id).length+depsOf(n).length+dependentsOf(n.id).length;
+  detailPanel.style.setProperty('--nc',gc(n.colorId).border);
+  all('.x-st button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===n.status));
+  const av=q('.x-av');av.textContent=own?own.split(/\s+/).map(w=>[...w][0]).slice(0,2).join('').toUpperCase():'?';av.style.setProperty('--av',own?dpHue(own):'#6b7385');
+  // the date bar: filled by progress, with a line at today, and the same thing in words
+  const a=dayMs(n.start),z=dayMs(n.due),t=todayMs(),bar=q('.x-bar'),say=q('.x-say'),di=dueInfo(n),done=n.status==='completed',day=86400000;
+  const bad=di.state==='overdue'||(a!==null&&z!==null&&a>z);
+  let m=a!==null&&z!==null&&a>z?'Start is after the due date':done?(z!==null?'Completed':''):di.state==='overdue'?'Overdue by '+plural(-di.days,'day'):di.state==='today'?'Due today':z!==null?'Due in '+plural(di.days,'day'):'';
+  bar.hidden=a===null||z===null||a>z;
+  if(!bar.hidden){
+    const p=Math.max(0,Math.min(100,(t-a)/((z-a)||day)*100)),f=done?100:pg,line=bar.querySelector('b');
+    bar.querySelector('i').style.width=f+'%';line.style.left=p+'%';line.hidden=t<a||t>z;bar.style.setProperty('--xc',st?st[2]:'var(--accent)');
+    if(!done&&!bad)m+=t<a?'. Starts in '+plural(Math.round((a-t)/day),'day'):'. '+f+'% done with '+Math.round(p)+'% of the time gone';
+  }
+  say.textContent=m;say.classList.toggle('bad',bad);say.hidden=!m;
+  if(dpLayout==='side'){
+    const sum={plan:[st&&st[1],n.due&&'due '+fmtDay(n.due)].filter(Boolean).join(', '),pg:pg?pg+'%':'',who:[own,n.project].filter(Boolean).join(', '),ck:ck.total?ck.done+' of '+ck.total:'',nt,ln:ln||'',more:tg?plural(tg,'tag'):''};
+    all('.x-sec').forEach(s=>{const k=s.dataset.sec,open=!dpShut.has(k),h=s.querySelector('.x-h');s.querySelector('.x-b').hidden=!open;h.setAttribute('aria-expanded',open);h.querySelector('em').textContent=open&&!['ck','ln'].includes(k)?'':sum[k];});
+  }else{
+    const has={pg,ck:ck.total,nt,tg,ln:ln||depMap||(n.log||[]).length&&trackActivity,rp:cleanRepeat(n.repeat),mk:n.marker};let left=0;
+    // a field in use, or being edited, stays on show even once it is emptied; the next node starts afresh
+    all('[data-x]').forEach(x=>{const k=x.dataset.x;if(has[k])dpAdded.add(k);const on=dpAdded.has(k);x.hidden=!on;q('[data-add='+k+']').hidden=on;if(!on)left++;});
+    q('.x-foot').hidden=!left;
+  }
+  const ta=q('.notes-area');if(ta.offsetParent){ta.style.height='auto';ta.style.height=Math.min(220,ta.scrollHeight+4)+'px';}
+  // keep a panel that has just grown on the screen
+  if(dpLayout==='glance'&&detailPanel.classList.contains('visible')){const o=detailPanel.offsetTop+detailPanel.offsetHeight+8-innerHeight;if(o>0)detailPanel.style.top=Math.max(52,detailPanel.offsetTop-o)+'px';}
+}
+['input','change','click'].forEach(k=>detailPanel.addEventListener(k,()=>{if(dpLayout!=='classic')setTimeout(dpSync,0);}));
 // ── Selection ──
 function selectNode(id){const _prev=selectedId;selectedId=id;if(dateMode&&!showUndated&&id!==null&&gn(id)&&!canvas.querySelector('[data-id="'+id+'"]')){_dmHid=null;if(dmHiddenUndated().has(id))render();} // a node just added without a date stays visible while it is selected
  canvas.querySelectorAll('.node').forEach(el=>{const on=parseInt(el.dataset.id)===id;el.classList.toggle('selected',on);el.tabIndex=on?0:-1;el.setAttribute('aria-selected',on?'true':'false');});
@@ -5115,6 +5250,7 @@ function selectNode(id){const _prev=selectedId;selectedId=id;if(dateMode&&!showU
   if(focusSel||dateMode||canvas.classList.contains('has-focus')){applyFocus();drawConnectors();}
   if(id!==null&&!editingId){const a=document.activeElement;if(!a||a===document.body||(a.classList&&a.classList.contains('node'))){const se=elOf(id);if(se&&a!==se)se.focus({preventScroll:true});}}
  colorBar.classList.toggle('visible',id!==null);updateColorBarActive();updateToolbarEnabled();if(!id&&!detailPinned)hideDetail();
+  sideLater();
   if(depMap&&impactId!==null&&!linkMode&&id!==null&&id!==impactId&&gn(id)){impactId=id;refreshImpact();}}
 
 // ── CRUD ──
@@ -8395,7 +8531,8 @@ function jumpRegion(){
   else{const b=tbar&&[...tbar.querySelectorAll('button')].find(x=>x.offsetWidth>0);if(b)b.focus();}
 }
 // Escape on the map: deselect and close whatever is open
-function escapeMap(){if(wiOn){wiClose();return;}selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
+function escapeMap(){if(dpLayout==='side'&&detailPanel.contains(document.activeElement)){document.activeElement.blur();return;}   // out of the docked panel first, back to the map
+  if(wiOn){wiClose();return;}selectNode(null);hideCtx();hideDetail();closeAbout();if(multiSelected.size)clearMultiSelect();if(statsPanelVisible)toggleStatsPanel();if(agendaVisible)toggleAgenda();if(focusPanelVisible)toggleFocusPanel();if(linkMode)cancelLinkMode();if(impactId!==null)clearImpact();if(searchActive)toggleSearch();if($('#bookmarks-panel').classList.contains('visible'))toggleBookmarks();if($('#views-panel').classList.contains('visible'))toggleViews();if($('#xp-panel').classList.contains('visible'))toggleExportPresets();if(blPanelOpen())toggleBaselines();if(actOpen())closeAct();if($('#why-bar').classList.contains('visible'))hideWhy();}
 function navigateArrow(key){if(!selectedId){selectNode(nodes[0]?.id);return;}const n=gn(selectedId);if(!n)return;if(key==='ArrowRight'){const ch=gch(selectedId).filter(c=>!isHidden(c));if(ch.length)selectNode(ch[0].id);}else if(key==='ArrowLeft'){if(n.parentId)selectNode(n.parentId);}else if(key==='ArrowDown'||key==='ArrowUp'){if(n.parentId===null){const roots=getRoots();const idx=roots.findIndex(r=>r.id===selectedId);if(key==='ArrowDown'&&idx<roots.length-1)selectNode(roots[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(roots[idx-1].id);return;}const sibs=gch(n.parentId).filter(c=>!isHidden(c));const idx=sibs.findIndex(s=>s.id===selectedId);if(key==='ArrowDown'&&idx<sibs.length-1)selectNode(sibs[idx+1].id);if(key==='ArrowUp'&&idx>0)selectNode(sibs[idx-1].id);}}
 
 // toast(msg) shows a short message; toast(msg,{label,fn}) adds a button (such as Undo) and stays up longer
@@ -10870,7 +11007,7 @@ const RB_TABS=[
  {id:'home',label:'Home',groups:[
   G('Clipboard',[L('paste','Paste','edit.pasteSelection'),C(S('cut','Cut','edit.cutSelection',sel),S('copy','Copy','edit.copySelection',sel),S('dup','Duplicate','edit.duplicateSelected',sel))]),
   G('Add',[L('child','Child','tb.addChild',sel),L('sibling','Sibling','tb.addSibling',sel),C(S('root','New root','tb.addRootNode'),S('capture','Quick capture','edit.openCapture'),S('several','Add several','edit.openBulkAdd',sel))]),
-  G('Node',[L('details','Details','edit.showDetailForSelected',sel),C(S('rename','Rename','edit.editSelected',sel),S('del','Delete','edit.deleteSelected',sel),S('bookmark','Bookmark','ctx.toggleBookmarkSelected',aS))]),
+  G('Node',[L('details','Details','edit.showDetailForSelected',sel),C(S('rename','Rename','edit.editSelected',sel),S('del','Delete','edit.deleteSelected',sel),S('bookmark','Bookmark','ctx.toggleBookmarkSelected',aS)),C(S('details','Details layout','settings.cycleDetailLayout',{adv:true,val:true,menu:'details'}))]),
   G('Colour',[{t:'colours'}]),
   G('Find',[L('search','Search','view.toggleSearch'),C(S('filter','Filter bar','view.toggleFilter'),S('done','Hide completed','settings.toggleHideCompleted',tog),S('impact','Show impact','view.showImpactSelected',sel))]),
  ]},
@@ -10905,7 +11042,7 @@ const RB_TABS=[
  ]},
  {id:'settings',label:'Settings',groups:[
   G('Appearance',[L('theme','Theme','settings.toggleTheme',val),L('bg','Background','',{menu:'bg'}),C(S('curve','Connectors','settings.toggleConnStyle',val),S('tidylinks','Tidy Links','settings.toggleTidyLinks',tog),S('display','Simple Menus','settings.toggleSimpleMenus',tog)),C(S('ribbon','Menus','settings.toggleRibbon',val))]),
-  G('Editing',[C(S('done','Hide completed','settings.toggleHideCompleted',tog),S('grid','Snap to grid','settings.toggleSnap',aT),S('focus','Highlight selection','settings.toggleFocusSel',aT)),C(S('details','Details layout','settings.cycleDetailLayout',aV),S('views','Hover popups','settings.toggleHoverPopup',aT),S('motion','Smooth motion','settings.toggleMotion',aT))]),
+  G('Editing',[C(S('done','Hide completed','settings.toggleHideCompleted',tog),S('grid','Snap to grid','settings.toggleSnap',aT),S('focus','Highlight selection','settings.toggleFocusSel',aT)),C(S('details','Details layout','settings.cycleDetailLayout',{adv:true,val:true,menu:'details'}),S('views','Hover popups','settings.toggleHoverPopup',aT),S('motion','Smooth motion','settings.toggleMotion',aT))]),
   G('Specialist',[C(S('comments','Activity & comments','settings.toggleActivity',aT),S('person','Your name','settings.setAuthorName',aV),S('workshop','Workshop mode','settings.toggleWorkshop',aT)),C(S('apps','App mapping','settings.toggleDepMap',aT),S('baseline','Baselines…','settings.toggleBaselines',adv))],{adv:true}),
   G('Date Axis',[C(S('lanes','Lane bands','settings.toggleLaneBands',aT),S('undated','Undated nodes','settings.toggleShowUndated',aV),S('lines','Lines','settings.cycleLinkVis',{adv:true,val:true,menu:'lines'})),C(S('bars','Bar colours','settings.toggleBarColors',aV),S('crit','Critical path only','settings.toggleCritOnly',aT),S('slide','Slide view','settings.toggleSlide',aT))],{adv:true}),
  ]},
@@ -10968,10 +11105,12 @@ function openRbMenu(anchor,html,onPick){
   const r=anchor.getBoundingClientRect();m.style.top=(r.bottom+4)+'px';m.style.left=Math.max(4,Math.min(r.left,innerWidth-m.offsetWidth-8))+'px';
   m.onclick=e=>{const b=e.target.closest('button[data-k],button[data-c],button[data-m]');if(!b)return;closeRbMenu();onPick(b);};
 }
-function rbLinesMenu(anchor){
-  const T={selected:"The selected node's lines",links:'Every cross-link, Depends on and Needed by',all:'Every connection and the branch lines',off:'No lines'};
-  openRbMenu(anchor,'<div class="hd">Lines</div>'+LINKVIS_ORDER.map(k=>'<button type="button" data-k="'+k+'" class="'+(linkVis===k?'on':'')+'"><span>'+LINKVIS_NAME[k]+'<small>'+T[k]+'</small></span></button>').join(''),b=>{pickLinkVis(b.dataset.k);rbSync();});
+// a list of the choices for one setting, each with a line of explanation: order and names, the current choice, and what a pick does
+function rbPickMenu(anchor,title,order,names,tips,cur,pick){
+  openRbMenu(anchor,'<div class="hd">'+title+'</div>'+order.map(k=>'<button type="button" data-k="'+k+'" class="'+(cur===k?'on':'')+'"><span>'+names[k]+'<small>'+tips[k]+'</small></span></button>').join(''),b=>{pick(b.dataset.k);rbSync();});
 }
+const rbLinesMenu=a=>rbPickMenu(a,'Lines',LINKVIS_ORDER,LINKVIS_NAME,{selected:"The selected node's lines",links:'Every cross-link, Depends on and Needed by',all:'Every connection and the branch lines',off:'No lines'},linkVis,pickLinkVis);
+const rbDetailsMenu=a=>rbPickMenu(a,'Details layout',Object.keys(DPL_NAME),DPL_NAME,{classic:'Every field, beside the node',glance:'Only the fields in use, the rest under Add',side:'Docked on the right, follows your selection'},dpLayout,pickDetailLayout);
 function closeRbMenu(){
   const m=$('#rb-menu');if(!m||!m.classList.contains('open'))return;
   if(rbBg){rbBg.forEach(([el,p,nx])=>p.insertBefore(el,nx));rbBg=null;}   // the background swatches go back into the Settings menu
@@ -10995,6 +11134,7 @@ function rbWire(){
         openRbMenu(b,'<div class="hd">Map type</div>'+ids.map(id=>'<button type="button" data-c="'+id+'" class="'+(mapType===CMD[id].args[0]?'on':'')+'" title="'+rbEsc(rbPlain(CMD[id].tip))+'">'+rbPlain(CMD[id].label)+'</button>').join(''),x=>rbRun({cmd:x.dataset.c}));return;}
       if(it.menu==='bg'){rbBackground(b);return;}
       if(it.menu==='lines'){rbLinesMenu(b);return;}
+      if(it.menu==='details'){rbDetailsMenu(b);return;}
       rbRun(it);return;}
     const sw=e.target.closest('[data-col]');if(sw){if(!selectedId){toast('Select a node first');return;}setNodeColor(sw.dataset.col);return;}
     const ly=e.target.closest('[data-lay]');
@@ -11150,11 +11290,11 @@ const TOUR=[
  {title:'Colours group your ideas',body:'Select a node, then click a colour to give it a category. Children follow their parent’s colour. You can rename the colours later.',do:'Your turn: pick a colour',
   pre:()=>tourSelect(tourKid()),el:()=>tourVis($('#color-bar')),side:'above',ok:b=>tourSnap().col!==b.col},
  {title:'The details panel',body:'Notes, owner, status, due dates and tags live here. Select a node and press <kbd>I</kbd>, or click the <b>⋯</b> on it.',do:'Your turn: open it',
-  pre:()=>tourSelect(tourKid()),post:()=>dismissDetail(),
+  pre:()=>tourSelect(tourKid()),post:()=>dismissDetail(true),
   el:()=>tourPanel()?tourVis(detailPanel):tourVis(selectedId&&elOf(selectedId)&&elOf(selectedId).querySelector('.more-btn')),
   side:e=>e===detailPanel?'left':'right',ok:()=>tourPanel()},
  {title:'Change the connectors',body:'The lines between nodes can be <b>curved</b> or <b>squared</b>. Click this to switch, and click again to switch back.',do:'Your turn: try it',
-  pre:()=>{dismissDetail();tourMenu('design',true);},post:()=>closeDD(),ensure:()=>tourMenu('design',true),
+  pre:()=>{dismissDetail(true);tourMenu('design',true);},post:()=>closeDD(),ensure:()=>tourMenu('design',true),
   el:()=>tourBtn('settings.toggleConnStyle'),side:'right',ok:b=>connStyle!==b.cs},
  {title:'Map type',body:()=>tourRb()?'This is the <b>map type</b>. A plain mind map hides the <b>Plan</b> tab, so it stays simple. Every view is still on the <b>View</b> tab.':'This is the <b>map type</b>. It decides which planning views the toolbar shows, so a plain mind map stays simple. Every view is still under <b>View</b>.',
   pre:()=>tourMenu('design'),el:()=>tourVis($('#tb-type'))||tourVis($('#rb-type')),side:'below'},
@@ -11175,7 +11315,7 @@ function startTour(steps,opt){
   const basic=!Array.isArray(steps);tourSteps=basic?TOUR:steps;tourOpt=basic?{done:'That is the tour. Replay it any time from File > Take the 1-minute tour'}:(opt||{});
   if(basic&&!tourFresh()){
     if(!confirm('The tour uses a blank practice map.\nYour current map is backed up first (File > Restore backup), and any file it is saved to is left alone.\n\nStart the tour?'))return;
-    dismissDetail();pushBackup('before tour',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();
+    dismissDetail(true);pushBackup('before tour',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();
   }
   closeTemplates();closeDD();hideCtx();
   if(basic){prefs.tourSeen=true;savePrefs();}
@@ -11269,7 +11409,7 @@ function welcomeGo(a){
   else if(a==='open')loadFromFile();
   else if(a==='guide')openGuide();
   else if(a==='share')startShareTour();
-  else if(a==='blank'){if(!tourFresh()){if(!confirm('Start a new blank map?\nYour current map is backed up first (File > Restore backup).'))return;dismissDetail();pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();}
+  else if(a==='blank'){if(!tourFresh()){if(!confirm('Start a new blank map?\nYour current map is backed up first (File > Restore backup).'))return;dismissDetail(true);pushBackup('before new map',true);replaceMap();setDateMode(false,true);createDefault();selectedId=null;docResetMap();docExtrasUI();multiSelected.clear();updateBulkBar();render();updateTransform();autoSave();detachFile();}
     const r=tourRoot();if(r){selectNode(r.id);}toast('Double-click the central idea to rename it. Press Tab to add a child.');}
 }
 $('#wl-hide').addEventListener('change',e=>{prefs.noWelcome=e.target.checked;savePrefs();toast(e.target.checked?'MindLoom will open on the template gallery. The Welcome screen is under File':'The Welcome screen will show when MindLoom opens');});
@@ -11426,7 +11566,7 @@ function wiOpen(){
 function wiClose(){
   if(!wiOn)return;
   if(wiYs)for(const n of nodes){const y=wiYs.get(n.id);if(y!==undefined)n.y=y;}
-  wiOn=false;wiId=null;wiSlip=0;wiPrev=null;wiData=null;wiYs=null;
+  sideLater();wiOn=false;wiId=null;wiSlip=0;wiPrev=null;wiData=null;wiYs=null;
   document.body.classList.remove('wi-open');render();updateTransform();autoSave();
 }
 function wiSet(d,fast){wiSlip=Math.max(0,Math.min(365,Math.round(+d)||0));if(fast)motionSkip=true;render();}

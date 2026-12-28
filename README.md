@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.82.0)
+# MINDLOOM FEATURES (v1.83.0)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -15,7 +15,11 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.82.0
+WHAT'S NEW IN 1.83.0
+Two new layouts for the details panel. At a glance shows only the fields an item uses, with the rest one click away under Add. Side panel sits on the right, stays open and follows the item you select. Both have one-click status buttons and a bar comparing progress with the time gone. Choose one from the Details layout list on the Home or Settings tab. Classic is still the default. The Sections and Property List layouts have been removed, and maps that used them open as Classic.
+
+EARLIER IN 1.82.0
+
 The ribbon now starts closed, so MindLoom opens with only the tab titles showing and more room for your map. Click a tab to open it; it folds away again after you use it. To keep it open, choose Full ribbon at the far right, double-click a tab or press Ctrl+F1, and MindLoom remembers. The one-line ribbon has been removed. In a Shared map, zones and the line routes after Flow by branch now reach everyone who has the map open.
 
 EARLIER IN 1.81.1
@@ -261,7 +265,7 @@ Quick capture (key Q, or Edit > Quick capture): a one-line box that adds a task 
 Renamable colour categories: double-click a colour on the colour bar, or use View > Panels > Legend / Rename Colours.
   Pick a ready-made label set (Task status, RAG, Workstream) or Reset to the original names. Names are saved with the map
 Export SVG (vector image, editable in PowerPoint or Inkscape) and Export presets (File > Export > Export Presets)
-Details Layout (Settings): Classic, Sections or Property List for the details panel
+Details Layout (Home or Settings tab): Classic, At a glance or Side panel for the details panel
 
 APPLICATION MAPPING STRUCTURES (OPTIONAL, OFF BY DEFAULT)
 
