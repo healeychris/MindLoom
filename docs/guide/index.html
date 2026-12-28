@@ -334,15 +334,16 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td><b>Recurring</b></td><td>Repeat every n days, weeks, months or years. Completing the item rolls its dates forward, ticks the checklist off and resets progress.</td></tr>
   </table>
   <h3>Details layout</h3>
-  <p>The details panel can be laid out three ways. Choose <b>Settings &rarr; Details Layout</b> to switch (each click moves to the next one). The choice is saved with the map and every layout holds the same information.</p>
+  <p>The details panel can be laid out three ways. Pick one from the <b>Details layout</b> list on the ribbon's Home or Settings tab. With the classic menus, <b>Settings &rarr; Details Layout</b> moves to the next one each time you click it. The choice is saved with the map, and every layout holds the same information.</p>
   <table>
     <tr><th>Layout</th><th>What it looks like</th></tr>
-    <tr><td><b>Classic</b></td><td>The original panel, with every field visible. This is the default.</td></tr>
-    <tr><td><b>Sections</b></td><td>A summary line of status, owner and due date at the top, then collapsible rows for Checklist, Progress, Notes, Tags, Recurring and Links.</td></tr>
-    <tr><td><b>Property List</b></td><td>A quiet list that shows input boxes only when you hover or edit, which keeps a busy panel tidy.</td></tr>
+    <tr><td><b>Classic</b></td><td>The original panel, with every field visible beside the node. This is the default.</td></tr>
+    <tr><td><b>At a glance</b></td><td>Beside the node, showing only the fields the item uses. Click a name under <b>Add</b> to open one of the others.</td></tr>
+    <tr><td><b>Side panel</b></td><td>Docked on the right, with sections you can fold. It stays open, and shows whichever node you select, until you click its &times;. The map moves over to make room. On a phone it opens along the bottom.</td></tr>
   </table>
-  <figure class="small"><img src="img/details-sections.png" alt="The Sections details layout" loading="lazy"><figcaption>The Sections layout.</figcaption></figure>
-  <figure class="small"><img src="img/details-props.png" alt="The Property List details layout" loading="lazy"><figcaption>The Property List layout: values read as plain text until you hover or click to edit them.</figcaption></figure>
+  <p>At a glance and Side panel set the status with one click; click the same status again to clear it. When an item has a start and a due date, a bar shows its progress, with a line at today, so you can see whether it is behind.</p>
+  <figure class="small"><img src="img/details-glance.png" alt="The At a glance details layout" loading="lazy"><figcaption>At a glance: only the fields in use, and the rest under Add.</figcaption></figure>
+  <figure><img src="img/details-side.png" alt="The Side panel details layout" loading="lazy"><figcaption>Side panel: click through the map and the panel follows.</figcaption></figure>
   <h3>Bookmarks</h3>
   <p>Right-click a node and choose <b>Bookmark</b>, then press <kbd>B</kbd> to jump straight to any bookmarked node, which is useful in very large maps.</p>
 </section>
@@ -728,7 +729,7 @@ footer{color:var(--muted);font-size:13px;border-top:1px solid var(--border);padd
     <tr><td>Simple Menus</td><td>Hide the specialist items so only the everyday ones show (<a href="#simple-menus">details</a>)</td></tr>
     <tr><td>Menus</td><td>Ribbon (the default) or the classic menu bar (<a href="#ribbon">details</a>). Remembered in your browser</td></tr>
     <tr><td>Background and pattern</td><td>Canvas colour, and a grid, dots or none</td></tr>
-    <tr><td>Details Layout</td><td>Classic, Sections or Property List for the details panel (<a href="#details">details</a>)</td></tr>
+    <tr><td>Details Layout</td><td>Classic, At a glance or Side panel for the details panel (<a href="#details">details</a>)</td></tr>
     <tr><td>Advanced Activity &amp; Comments</td><td>History and comments per item (<a href="#activity">details</a>)</td></tr>
     <tr><td>Application Mapping Structures</td><td>Link types, waves and impact view (<a href="#mapping">details</a>)</td></tr>
     <tr><td>Snap to Grid</td><td>Keeps nodes aligned when you drag</td></tr>
@@ -958,7 +959,7 @@ frame-src 'none';  object-src 'none'</code></pre>
     <li><b>This guide.</b> It is a static page in the <code>docs</code> folder, served with GitHub Pages. Edit <code>docs/index.html</code> and commit to update it.</li>
   </ul>
   <pre><code>{ "version": "1.65.1", "date": "2026-12-03", "notes": "What changed" }</code></pre>
-  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.82.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
+  <footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). This guide describes version 1.83.0. <a href="../about.html">About MindLoom</a> · <a href="../privacy.html">Privacy</a> · <a href="mailto:mindloom.fun@gmail.com">Contact</a>. MindLoom is licensed under the <a href="https://polyformproject.org/licenses/internal-use/1.0.0">PolyForm Internal Use License 1.0.0</a>.</footer>
 </section>
 </main>
 </div>
