@@ -1,0 +1,4 @@
+# Replace maps.example.com with your server's name
+maps.example.com {
+    reverse_proxy mindloom:8080
+}

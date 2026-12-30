@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MindLoom Team demo</title>
+<meta name="description" content="See MindLoom Team with sample maps. A live demo is on the way; until then you can run the same demo yourself with one Docker command.">
+<link rel="canonical" href="https://mindloom.fun/team/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MindLoom">
+<meta property="og:url" content="https://mindloom.fun/team/demo.html">
+<meta property="og:title" content="MindLoom Team demo">
+<meta property="og:description" content="See MindLoom Team with sample maps. A live demo is on the way; until then you can run the same demo yourself with one Docker command.">
+<meta property="og:image" content="https://mindloom.fun/icons/mindloom-512.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f232b%22/%3E%3Cg fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 32 C18 32 18 18 13 18%22 stroke=%22%239a6fe0%22/%3E%3Cpath d=%22M24 32 C18 32 18 46 13 46%22 stroke=%22%233fa58a%22/%3E%3Cpath d=%22M40 32 C46 32 46 18 51 18%22 stroke=%22%23e0a43a%22/%3E%3Cpath d=%22M40 32 C46 32 46 46 51 46%22 stroke=%22%23d9558a%22/%3E%3C/g%3E%3Crect x=%225%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%239a6fe0%22/%3E%3Crect x=%225%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%233fa58a%22/%3E%3Crect x=%2245%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23e0a43a%22/%3E%3Crect x=%2245%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23d9558a%22/%3E%3Crect x=%2220%22 y=%2224%22 width=%2224%22 height=%2216%22 rx=%225%22 fill=%22%236b9eff%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../icons/mindloom-180.png">
+<link rel="stylesheet" href="team.css">
+</head>
+<body>
+<header>
+<div class="top"><a class="logo" href="https://mindloom.fun/">MindLoom</a><nav aria-label="Site"><a href="https://mindloom.fun/">Open the free app</a><a href="./">Team edition</a><a href="../guide/">User Guide</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></div>
+<div class="sub"><nav aria-label="Team edition"><a href="./">Overview</a><a href="pricing.html">Pricing</a><a href="licence.html">Licensing</a><a href="install.html">Install</a><a href="demo.html" aria-current="page">Demo</a></nav></div>
+</header>
+<main>
+<!-- WHEN THE DEMO IS HOSTED (steps in the dev repo: notes/demo-hosting.md)
+     Replace the heading, lead and first button below with:
+<h1>Try the live demo</h1>
+<p class="lead">Sign in as an admin, editor or viewer and explore the sample maps. Nothing to install.</p>
+<p><a class="btn" href="https://demo.mindloom.fun/">Open the demo</a><a class="btn alt" href="install.html">Install the trial</a></p>
+<p class="small">The demo is public: other visitors can see what you type. Please don't enter real plans or personal details. Everything is wiped every 24 hours.</p>
+-->
+<h1>A live demo is on the way</h1>
+<p class="lead">You'll be able to explore MindLoom Team here with sample maps and nothing to install. Until then, you can run the same demo on your own computer.</p>
+<p><a class="btn" href="mailto:mindloom.fun@gmail.com?subject=MindLoom%20Team%20demo&amp;body=Please%20let%20me%20know%20when%20the%20live%20demo%20is%20ready.%0AOrganisation%20%28optional%29%3A%0A">Ask to be told when it's ready</a><a class="btn alt" href="install.html">Install the trial</a></p>
+
+<h2>What's in the demo</h2>
+<p>There are six sample maps, including a website relaunch, an annual roadmap and a product launch. You can sign in as any of three people:</p>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Sign in as</th><th scope="col">Role</th><th scope="col">What to try</th></tr></thead>
+<tbody>
+<tr><th scope="row">Alex Admin</th><td>Admin</td><td>Open the admin page to see people, maps, backups and the licence</td></tr>
+<tr><th scope="row">Sam Editor</th><td>Editor</td><td>Change a map, then look at its version history</td></tr>
+<tr><th scope="row">Viv Viewer</th><td>Viewer</td><td>Open a map and export it. Changes aren't kept</td></tr>
+</tbody></table></div>
+<p>To see two people working together, open the demo in your normal browser window as Sam and in a private window as Alex. Open the same map in both and change something.</p>
+
+<h2>Run the demo yourself</h2>
+<p>With Docker installed, run:</p>
+<pre><code>docker run --rm -p 8080:8080 -e DEMO=1 ghcr.io/healeychris/mindloom-team:latest</code></pre>
+<p>Then open <code>http://localhost:8080</code> and pick a person on the sign-in page, which also shows the password. The sample maps go back to how they were every 24 hours. Press <kbd>Ctrl</kbd>+<kbd>C</kbd> to stop the demo.</p>
+<figure class="narrow"><img src="img/demo-signin.webp" width="800" height="960" loading="lazy" alt="The demo sign-in page, with buttons for Admin, Editor and Viewer."><figcaption>On the demo's sign-in page, one click signs you in.</figcaption></figure>
+<p>Don't use the demo for real work, because it is wiped every day. The <a href="install.html">free trial</a> keeps your maps.</p>
+</main>
+<footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). Questions about the Team edition: <a href="mailto:mindloom.fun@gmail.com?subject=MindLoom%20Team%20question">mindloom.fun@gmail.com</a>. <a href="../privacy.html#team">Privacy</a>.</footer>
+</body>
+</html>
