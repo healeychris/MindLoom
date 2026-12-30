@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.83.2)
+# MINDLOOM FEATURES (v1.83.3)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -16,7 +16,10 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.83.2
+WHAT'S NEW IN 1.83.3
+MindLoom for teams has its own box on File > About and a button on the Help tab. Both open the MindLoom Team pages (https://mindloom.fun/team/). It is also in the classic File menu and Ctrl+K. Nothing else in the app has changed.
+
+EARLIER IN 1.83.2
 MindLoom for teams: links on the Welcome and About screens to the new MindLoom Team pages (https://mindloom.fun/team/). MindLoom Team is a paid edition that runs on your own server, with a shared map library, sign-in and version history. Nothing else in the app has changed.
 
 EARLIER IN 1.83.1

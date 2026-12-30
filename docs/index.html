@@ -2244,6 +2244,7 @@ const COMMANDS=[
   {id:"file.startTour",fn:"startTour",label:"Take the 1-minute tour",tip:"A short guided walk through the basics on a practice map: adding nodes, moving around, the details panel, connectors and saving"},
   {id:"file.startShareTour",fn:"startShareTour",label:"How to share a map",tip:"A guided walk through sharing a map with your team: save it in a shared folder, turn on Shared map, enter your name and see who is here"},
   {id:"file.openGuide",fn:"openGuide",label:"User Guide&hellip;",tip:"Open the full illustrated User Guide in your browser. It needs an internet connection; MindLoom itself never goes online on its own."},
+  {id:"file.openTeams",fn:"openTeams",label:"MindLoom for teams&hellip;",tip:"See the paid edition for teams: a shared map library, sign-in and version history on your own server. Opens mindloom.fun in a new tab (needs an internet connection)"},
   {id:"file.showAbout",fn:"showAbout",label:"About MindLoom",tip:"Version, features and information about MindLoom"},
   {id:"edit.undo",fn:"undo",label:"Undo",hint:"Ctrl+Z",tip:"Undo the last change to the map: nodes, links, bookmarks and hidden trees (not saved views or display settings)"},
   {id:"edit.redo",fn:"redo",label:"Redo",hint:"Ctrl+Y",tip:"Redo the change you just undid"},
@@ -2431,6 +2432,7 @@ const MENU_TOOLBAR=`
       {{file.startTour}}
       {{file.startShareTour}}
       {{file.openGuide}}
+      {{file.openTeams}}
       {{file.showAbout}}
     </div>
   </div>
@@ -3273,7 +3275,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.2';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.3';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -3430,6 +3432,7 @@ function setSimpleMenus(v,quiet){
   savePrefs();if(!quiet)toast(prefs.simple?'Simple menus on. Ctrl+K still finds every command':'Simple menus off');
 }
 function toggleSimpleMenus(){setSimpleMenus(!prefs.simple);}
+function openTeams(){window.open('https://mindloom.fun/team/','_blank','noopener,noreferrer');}
 function openGuide(){window.open(GUIDE_URL,'_blank','noopener,noreferrer');}
 
 // ── Init ──
@@ -9535,7 +9538,7 @@ function teamStart(){
   }
   const sb=document.getElementById('save-badge');if(sb)sb.title='Team: click to save to the server now';
   // File-based sharing, auto-save and the name setting do not apply here: the server does those. Hidden from the menus and Ctrl+K
-  ['file.toggleShared','file.toggleAutoFile','file.startShareTour','settings.setAuthorName'].forEach(id=>document.querySelectorAll('[data-cmd="'+id+'"]').forEach(b=>{b.style.display='none';b.disabled=true;b.dataset.tmHide='1';}));
+  ['file.toggleShared','file.toggleAutoFile','file.startShareTour','file.openTeams','settings.setAuthorName'].forEach(id=>document.querySelectorAll('[data-cmd="'+id+'"]').forEach(b=>{b.style.display='none';b.disabled=true;b.dataset.tmHide='1';}));
   // The update check looks at the free edition on GitHub; a Team server is updated by its admin
   const ub=document.getElementById('upd-btn'),um=document.getElementById('upd-msg');
   document.querySelectorAll('.for-team').forEach(a=>{a.style.display='none';});   // they already have it
@@ -10959,6 +10962,7 @@ const RB_I={
  raci:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>',
  coverage:'<circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6"/>',
  shared:'<circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-4 3-6 6-6s6 2 6 6M14 15c3-1 7 0 8 4"/>',
+ teams:'<rect x="3" y="3" width="18" height="6" rx="1.5"/><path d="M6.5 6h.01M10 6h7M12 9v3M5 15v-1.5A1.5 1.5 0 0 1 6.5 12h11a1.5 1.5 0 0 1 1.5 1.5V15"/><circle cx="5" cy="18" r="2.5"/><circle cx="12" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/>',
  autosave:'<path d="M5 3h11l3 3v15H5z"/><path d="M12 10v5M9.5 12.5L12 15l2.5-2.5" />',
  person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>',
  comments:'<path d="M4 4h16v12H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
@@ -11058,7 +11062,7 @@ const RB_TABS=[
  ]},
  {id:'help',label:'Help',groups:[
   G('Learn',[L('tour','1-minute tour','file.startTour'),L('guide','User Guide','file.openGuide'),C(S('welcome','Welcome screen','file.openWelcome'),S('keys','Every command','app.openPalette'),S('about','About MindLoom','file.showAbout'))]),
-  G('Sharing',[L('shared','How to share','file.startShareTour')]),
+  G('Sharing',[L('shared','How to share','file.startShareTour'),L('teams','MindLoom for teams','file.openTeams')]),
  ]},
  {id:'axis',label:'Date Axis',noTab:true,groups:[
   G('Go to',[{t:'quarters'}]),
@@ -11243,7 +11247,7 @@ function rbPage(p){
   if(p==='import')return '<h2>Import</h2><div class="bs-tiles">'+rbTile('file.importCSV','csv','From CSV')+rbTile('file.importMarkdown','md','From Markdown')+rbTile('file.openMerge','merge','Merge from file…')+'</div>';
   if(p==='print')return '<h2>Print</h2><div class="bs-tiles">'+rbTile('file.printMap','print','Print the map')+rbTile('tb.toggleReport','report','Status report','Open the status report, which has its own Print button.')+'</div>';
   if(p==='help')return '<h2>Help</h2><div class="bs-tiles">'+rbTile('file.startTour','tour','1-minute tour')+rbTile('file.startShareTour','shared','How to share a map')+rbTile('file.openGuide','guide','User Guide')+rbTile('app.openPalette','keys','Every command','Search every command and its shortcut (Ctrl+K).')+'</div>';
-  if(p==='about')return '<h2>About</h2><div class="bs-tiles">'+rbTile('file.showAbout','about','About MindLoom','Version '+APP_VERSION+', features, keyboard shortcuts and the update check.')+'</div>';
+  if(p==='about')return '<h2>About</h2><div class="bs-tiles">'+rbTile('file.showAbout','about','About MindLoom','Version '+APP_VERSION+', features, keyboard shortcuts and the update check.')+rbTile('file.openTeams','teams','MindLoom for teams','See the paid edition: a shared map library, sign-in and version history on your own server. Opens mindloom.fun.')+'</div>';
   return '';
 }
 let rbPageOn='new';
