@@ -1455,8 +1455,8 @@
   .wl-opt span { display:block; font-size:12px; color:var(--text-muted); margin-top:2px; }
   .wl-opt:hover, .wl-opt:focus-visible { border-color:var(--accent); background:var(--surface-hover); outline:none; }
   .wl-opt.pri { background:var(--accent-dim); border-color:var(--accent); }
-  .wl-more { display:flex; justify-content:center; gap:18px; margin-top:14px; }
-  .wl-link { font:inherit; font-size:12px; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px; }
+  .wl-more { display:flex; justify-content:center; gap:6px 18px; margin-top:14px; }
+  .wl-link { text-decoration:none; font:inherit; font-size:12px; background:none; border:none; color:var(--accent); cursor:pointer; padding:2px; }
   .wl-link:hover { text-decoration:underline; }
   .wl-chk { display:flex; align-items:center; justify-content:center; gap:6px; margin-top:12px; padding-top:10px; border-top:1px solid var(--border); font-size:11px; color:var(--text-muted); cursor:pointer; }
   #sh-box .sh-guide { margin:6px 0 2px; }
@@ -2027,7 +2027,7 @@ body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-
       <button type="button" class="wl-opt" id="wl-blank" onclick="welcomeGo('blank')"><b>Start with a blank map</b><span>One central idea, ready for you to build on</span></button>
       <button type="button" class="wl-opt" id="wl-tpl" onclick="welcomeGo('tpl')"><b>Choose a template</b><span>Project plans, workshops, risk maps and more</span></button>
     </div>
-    <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('share')">How to share a map</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button></div>
+    <div class="wl-more"><button type="button" class="wl-link" onclick="welcomeGo('open')">Open an existing map&hellip;</button><button type="button" class="wl-link" onclick="welcomeGo('share')">How to share a map</button><button type="button" class="wl-link" onclick="welcomeGo('guide')">Read the User Guide</button><a class="wl-link for-team" href="https://mindloom.fun/team/" target="_blank" rel="noopener noreferrer" title="Shared maps, sign-in and version history on your own server (needs an internet connection)">MindLoom for teams &#8599;</a></div>
     <label class="wl-chk"><input type="checkbox" id="wl-hide"> Don&rsquo;t show this again (open on the template gallery instead)</label>
   </div>
 </div>
@@ -2116,6 +2116,7 @@ body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-
       <span id="upd-msg" role="status" aria-live="polite">Only checks when you click.</span>
       <a class="ab-guide" href="https://mindloom.fun/guide/" target="_blank" rel="noopener noreferrer" title="Screenshots and step-by-step recipes (needs an internet connection)">User Guide &#8599;</a>
       <a class="ab-guide ab-cs" href="https://mindloom.fun/guide/cheatsheet.html" target="_blank" rel="noopener noreferrer" title="One page to print and keep by your desk (needs an internet connection)">Cheat sheet &#8599;</a>
+      <a class="ab-guide ab-cs for-team" href="https://mindloom.fun/team/" target="_blank" rel="noopener noreferrer" title="Shared maps, sign-in and version history on your own server (needs an internet connection)">MindLoom for teams &#8599;</a>
     </div>
 
     <div id="demo-section">
@@ -3272,7 +3273,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.1';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.2';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -9537,6 +9538,7 @@ function teamStart(){
   ['file.toggleShared','file.toggleAutoFile','file.startShareTour','settings.setAuthorName'].forEach(id=>document.querySelectorAll('[data-cmd="'+id+'"]').forEach(b=>{b.style.display='none';b.disabled=true;b.dataset.tmHide='1';}));
   // The update check looks at the free edition on GitHub; a Team server is updated by its admin
   const ub=document.getElementById('upd-btn'),um=document.getElementById('upd-msg');
+  document.querySelectorAll('.for-team').forEach(a=>{a.style.display='none';});   // they already have it
   if(ub)ub.style.display='none';if(um)um.textContent='Team edition '+(tmCfg().version||'')+': updates come with the MindLoom Team server, which your admin updates.';
   window.addEventListener('beforeunload',e=>{if(tmMap&&tmCanEdit()&&refreshDirty()){teamSync(true);e.preventDefault();e.returnValue='';}});
   setInterval(tmGuard,1000);

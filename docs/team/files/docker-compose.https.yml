@@ -1,0 +1,24 @@
+# MindLoom Team behind Caddy, which gets and renews an HTTPS certificate automatically.
+# 1. Point a DNS name (for example maps.example.com) at this server, with ports 80 and 443 open.
+# 2. Put that name in the Caddyfile next to this file.
+# 3. docker compose -f docker-compose.https.yml up -d
+services:
+  mindloom:
+    image: ghcr.io/healeychris/mindloom-team:latest
+    environment:
+      TRUST_PROXY: "1"
+    volumes:
+      - mindloom-data:/data
+    restart: unless-stopped
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    restart: unless-stopped
+volumes:
+  mindloom-data:
+  caddy-data:

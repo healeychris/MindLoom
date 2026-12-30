@@ -1,0 +1,14 @@
+# MindLoom Team: put this file in a folder on your server, then run
+#   docker compose up -d
+# and open http://<server>:8080 to create the first (admin) account.
+# For HTTPS, use docker-compose.https.yml instead (see https://mindloom.fun/team/install).
+services:
+  mindloom:
+    image: ghcr.io/healeychris/mindloom-team:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - mindloom-data:/data
+    restart: unless-stopped
+volumes:
+  mindloom-data:

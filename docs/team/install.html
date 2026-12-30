@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install MindLoom Team on your own server</title>
+<meta name="description" content="How to install MindLoom Team with Docker: setup, HTTPS, email, backups, updates and security details for IT teams.">
+<link rel="canonical" href="https://mindloom.fun/team/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MindLoom">
+<meta property="og:url" content="https://mindloom.fun/team/install.html">
+<meta property="og:title" content="Install MindLoom Team on your own server">
+<meta property="og:description" content="How to install MindLoom Team with Docker: setup, HTTPS, email, backups, updates and security details for IT teams.">
+<meta property="og:image" content="https://mindloom.fun/icons/mindloom-512.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231f232b%22/%3E%3Cg fill=%22none%22 stroke-width=%224%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M24 32 C18 32 18 18 13 18%22 stroke=%22%239a6fe0%22/%3E%3Cpath d=%22M24 32 C18 32 18 46 13 46%22 stroke=%22%233fa58a%22/%3E%3Cpath d=%22M40 32 C46 32 46 18 51 18%22 stroke=%22%23e0a43a%22/%3E%3Cpath d=%22M40 32 C46 32 46 46 51 46%22 stroke=%22%23d9558a%22/%3E%3C/g%3E%3Crect x=%225%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%239a6fe0%22/%3E%3Crect x=%225%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%233fa58a%22/%3E%3Crect x=%2245%22 y=%2212%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23e0a43a%22/%3E%3Crect x=%2245%22 y=%2240%22 width=%2214%22 height=%2212%22 rx=%224%22 fill=%22%23d9558a%22/%3E%3Crect x=%2220%22 y=%2224%22 width=%2224%22 height=%2216%22 rx=%225%22 fill=%22%236b9eff%22/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="../icons/mindloom-180.png">
+<link rel="stylesheet" href="team.css">
+</head>
+<body>
+<header>
+<div class="top"><a class="logo" href="https://mindloom.fun/">MindLoom</a><nav aria-label="Site"><a href="https://mindloom.fun/">Open the free app</a><a href="./">Team edition</a><a href="../guide/">User Guide</a><a href="../about.html">About</a><a href="../privacy.html">Privacy</a></nav></div>
+<div class="sub"><nav aria-label="Team edition"><a href="./">Overview</a><a href="pricing.html">Pricing</a><a href="licence.html">Licensing</a><a href="install.html" aria-current="page">Install</a><a href="demo.html">Demo</a></nav></div>
+</header>
+<main>
+<h1>Install MindLoom Team</h1>
+<p class="lead">For your IT team. If the server already runs Docker, setup takes about five minutes.</p>
+
+<h2>What you need</h2>
+<ul>
+<li>A server or virtual machine (Linux, Windows or macOS) with Docker and Docker Compose. Intel, AMD and ARM all work.</li>
+<li>1 CPU and 1 GB of memory, which is plenty for a few hundred people.</li>
+<li>A DNS name such as <code>maps.example.com</code>, if you want HTTPS. We recommend it.</li>
+</ul>
+<p>People only need a browser: Chrome, Edge, Firefox or Safari.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Make a folder on the server, for example <code>mindloom</code>, and save <a href="files/docker-compose.yml" download>docker-compose.yml</a> in it:
+<pre><code>services:
+  mindloom:
+    image: ghcr.io/healeychris/mindloom-team:latest
+    ports:
+      - "8080:8080"
+    volumes:
+      - mindloom-data:/data
+    restart: unless-stopped
+volumes:
+  mindloom-data:</code></pre></li>
+<li>In that folder, run:
+<pre><code>docker compose up -d</code></pre></li>
+<li>Open <code>http://your-server:8080</code>. The first visit asks you to create an account, which becomes the admin. Do this straight away, because whoever gets there first becomes the admin.</li>
+<li>Go to <strong>Admin &gt; Users</strong> and add everyone else. Each person gets a temporary password and chooses their own when they first sign in.</li>
+</ol>
+<p>Your 30-day trial starts now, for up to 10 people. To carry on afterwards, <a href="pricing.html">order a licence</a> and paste it into <strong>Admin &gt; Licence</strong>.</p>
+
+<h2>Add HTTPS</h2>
+<p><strong>If you don't have a reverse proxy,</strong> use these two files instead of the one above:</p>
+<ol>
+<li>Save <a href="files/docker-compose.https.yml" download>docker-compose.https.yml</a> and <a href="files/Caddyfile" download>Caddyfile</a> in the folder.</li>
+<li>In <code>Caddyfile</code>, replace <code>maps.example.com</code> with your DNS name.</li>
+<li>Open ports 80 and 443, then run:
+<pre><code>docker compose -f docker-compose.https.yml up -d</code></pre></li>
+</ol>
+<p>Caddy gets a certificate and renews it by itself. For that, the DNS name must be reachable from the internet.</p>
+<p><strong>If you already have a reverse proxy</strong> (nginx, Traefik, IIS or a load balancer), or your server isn't reachable from the internet, point your own proxy and certificate at port 8080 and set <code>TRUST_PROXY=1</code> on the container.</p>
+
+<h2>Send sign-in details by email</h2>
+<p>This is optional. In <strong>Admin &gt; Settings &gt; Email</strong>, enter your mail server's details and send yourself a test. New people, and anyone whose password you reset, are then emailed a sign-in link and a temporary password.</p>
+
+<h2>Back up and restore</h2>
+<ul>
+<li><strong>Admin &gt; Backups &gt; Download backup</strong> gives you one file with every person, map and version. MindLoom keeps running while it is made.</li>
+<li>Or include the Docker volume <code>mindloom-data</code> in your usual server backups.</li>
+<li>To restore, use <strong>Admin &gt; Backups &gt; Restore from a backup</strong>. MindLoom checks the file and saves a safety copy of the current data first. Everyone then signs in again.</li>
+</ul>
+<p>A backup holds your maps, your people's names and email addresses, and your mail server password if you set one. Store it somewhere safe.</p>
+
+<h2>Update</h2>
+<pre><code>docker compose pull
+docker compose up -d</code></pre>
+<p>If you installed with HTTPS, add <code>-f docker-compose.https.yml</code> after <code>docker compose</code> in both lines. Your data is kept. During the beta, download a backup before each update.</p>
+
+<h2 id="security">Security</h2>
+<div class="scroll"><table>
+<tbody>
+<tr><th scope="row">Where data is kept</th><td>One SQLite database file in the Docker volume <code>mindloom-data</code>. It isn't encrypted by MindLoom, so use disk encryption if your policy asks for it.</td></tr>
+<tr><th scope="row">Outside connections</th><td>None to MindLoom. The server only connects to your mail server, if you set one up. Docker downloads the image from GitHub's registry (<code>ghcr.io</code>) when you install or update.</td></tr>
+<tr><th scope="row">Passwords</th><td>At least 10 characters, stored only as salted scrypt hashes. Sign-in attempts are limited.</td></tr>
+<tr><th scope="row">Sign-in</th><td>A session cookie that scripts and other sites can't use. It is limited to HTTPS when MindLoom runs behind an HTTPS proxy.</td></tr>
+<tr><th scope="row">Access to maps</th><td>Everyone who signs in can open every map. Viewers can't change them.</td></tr>
+<tr><th scope="row">Software inside</th><td>Node.js using only its built-in modules, with no third-party packages.</td></tr>
+</tbody></table></div>
+
+<h2>Settings</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><td><code>PORT</code></td><td><code>8080</code></td><td>Port inside the container</td></tr>
+<tr><td><code>TRUST_PROXY</code></td><td><code>0</code></td><td>Set to <code>1</code> when a reverse proxy handles HTTPS</td></tr>
+<tr><td><code>COOKIE_SECURE</code></td><td><code>0</code></td><td>Set to <code>1</code> to always limit the sign-in cookie to HTTPS</td></tr>
+</tbody></table></div>
+
+<h2>Get help</h2>
+<p>Email <a href="mailto:mindloom.fun@gmail.com?subject=MindLoom%20Team%3A%20help%20with%20installing">mindloom.fun@gmail.com</a> with the version from <strong>Admin &gt; Settings</strong> and what you see. You can ask during the trial too.</p>
+</main>
+<footer>MindLoom was created by Chris Healey, built with assistance from Claude (Anthropic). Questions about the Team edition: <a href="mailto:mindloom.fun@gmail.com?subject=MindLoom%20Team%20question">mindloom.fun@gmail.com</a>. <a href="../privacy.html#team">Privacy</a>.</footer>
+</body>
+</html>
