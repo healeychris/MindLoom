@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.83.3)
+# MINDLOOM FEATURES (v1.83.4)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -16,7 +16,10 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.83.3
+WHAT'S NEW IN 1.83.4
+Date Axis with several roots: a branch detached as a root keeps its compact swimlane and its heading stays in line with the others. Items placed directly under a root share one swimlane instead of taking a row each, so some maps get shorter the next time they are tidied. Selecting a root now shows its links and fades the rest, as it does for a branch.
+
+EARLIER IN 1.83.3
 MindLoom for teams has its own box on File > About and a button on the Help tab. Both open the MindLoom Team pages (https://mindloom.fun/team/). It is also in the classic File menu and Ctrl+K. Nothing else in the app has changed.
 
 EARLIER IN 1.83.2
