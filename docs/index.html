@@ -3275,7 +3275,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.3';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.83.4';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -4031,14 +4031,21 @@ function applyDateLayout(){
   const o=dmOrigin();
   for(const n of nodes){const i=dmInfo(n);if(!i)continue;n.x=i.bar?(i.s-o)*DM_PX:dmMarkX(i.d);}
 }
+// Which children of a root get a swimlane of their own: those with something beneath them to show. The rest are loose items,
+// which share one lane. A root with loose items only (such as a branch detached as a root) is itself the heading of that lane.
+function dmHasLane(k){const all=showUndated&&!critOnly&&!axSlide,hid=dmHiddenUndated();return gch(k.id).some(c=>all||!hid.has(c.id));}
+function dmRootLane(r){return !gch(r.id).some(dmHasLane);}
 // Undated nodes (headings, roots) are parked in columns to the left of the axis
 function dmParkUndated(){
   const und=nodes.filter(n=>!isHidden(n)&&!dmInfo(n));if(!und.length)return;
   const set=new Set(und.map(n=>n.id));
-  const lvl=n=>{let a=0,x=n;while(x&&x.parentId!==null){x=gn(x.parentId);if(x&&set.has(x.id))a++;}return a;};
+  // a root that heads a lane lines up with the other lane headings, not with the roots that have headings beneath them
+  const solo=new Set(und.filter(n=>n.parentId===null&&dmRootLane(n)).map(n=>n.id)),shift=und.some(n=>n.parentId===null&&!solo.has(n.id))?1:0;
+  const lvl=n=>{let a=0,x=n;while(x&&x.parentId!==null){x=gn(x.parentId);if(x&&set.has(x.id))a++;}return a+(x&&solo.has(x.id)?shift:0);};
   const lv=new Map(und.map(n=>[n.id,lvl(n)])),L=Math.max(...lv.values()),w=[];
   und.forEach(n=>{const a=lv.get(n.id),el=elOf(n.id);w[a]=Math.max(w[a]||0,el?el.offsetWidth:140);});
-  const xs=[];let right=-80;for(let a=L;a>=0;a--){xs[a]=right-(w[a]||140);right=xs[a]-60;}
+  // clear of the earliest item, which can be dated before the axis starts
+  const xs=[];let right=Math.min(0,...nodes.filter(n=>dmInfo(n)&&!isHidden(n)).map(n=>n.x))-80;for(let a=L;a>=0;a--){xs[a]=right-(w[a]||140);right=xs[a]-60;}
   und.forEach(n=>{n.x=xs[lv.get(n.id)];});
 }
 let dmLanes=[];
@@ -4189,9 +4196,12 @@ function lineWeights(){
     x:(a,b)=>v==='off'?0:v==='links'?(FS&&!li(a,b)?0.25:1):v==='selected'?(FS&&li(a,b)?1:0):FS?(li(a,b)?1:0):(quiet?0.5:1)};
 }
 function focusSets(force){
-  if((!focusSel&&!force)||selectedId===null||!gn(selectedId)||gn(selectedId).parentId===null)return null; // a root would light up the whole map
+  if((!focusSel&&!force)||selectedId===null||!gn(selectedId))return null;
+  const root=gn(selectedId).parentId===null;if(root&&!dateMode)return null;
   const kids=buildKids(),core=new Set(),anc=new Set(),rel=new Set();
   const st=[selectedId];while(st.length){const i=st.pop();if(core.has(i))continue;core.add(i);for(const c of (kids.get(i)||[]))st.push(c.id);}
+  // a root counts as a branch when there is something else on the axis; on its own it would only light up the whole map
+  if(root&&!nodes.some(n=>!core.has(n.id)&&!isHidden(n)))return null;
   let x=gn(selectedId);while(x&&x.parentId!==null){anc.add(x.parentId);x=gn(x.parentId);}
   core.forEach(i=>rel.add(i));anc.forEach(i=>rel.add(i));
   for(const n of nodes){for(const pid of depsOf(n)){if(core.has(n.id))rel.add(pid);if(core.has(pid))rel.add(n.id);}}
@@ -4206,26 +4216,31 @@ function applyFocus(){
 }
 function setLaneBands(on,quiet){laneBands=!!on;const b=$('#lanes-toggle');if(b)b.textContent='Lane Bands: '+(laneBands?'On':'Off');if(!quiet)drawDateAxis();}
 function toggleLaneBands(){setLaneBands(!laneBands);autoSave();toast('Lane bands '+(laneBands?'on':'off')+(dateMode?'':' (shown with the Date Axis)'));}
-// Swimlanes: one band per workstream (child of a root), spanning every item beneath it
+// Swimlanes: one band per workstream (child of a root), spanning every item beneath it, and one for a root's loose items
 function dmComputeLanes(){
   dmLanes=[];
   if(!dateMode)return;
   const kids=buildKids();
   for(const r of getRoots()){
     if(isHidden(r))continue;
-    for(const h of (kids.get(r.id)||[])){
-      if(isHidden(h))continue;
-      let y1=Infinity,y2=-Infinity;const st=[h];
+    const vis=(kids.get(r.id)||[]).filter(h=>!isHidden(h)),loose=vis.filter(h=>!dmHasLane(h)),solo=loose.length&&dmRootLane(r);
+    const band=(h,st)=>{
+      let y1=Infinity,y2=-Infinity;
       while(st.length){
         const n=st.pop();if(isHidden(n))continue;
         const el=elOf(n.id),hh=el?el.offsetHeight:30;
         y1=Math.min(y1,n.y);y2=Math.max(y2,n.y+hh);
         if(!n.collapsed)for(const c of (kids.get(n.id)||[]))st.push(c);
       }
-      if(y1===Infinity)continue;
+      if(y1===Infinity)return null;
       const he=elOf(h.id);
-      dmLanes.push({id:h.id,text:h.text,y1:y1-8,y2:y2+8,color:gc(h.colorId).border,right:h.x+(he?he.offsetWidth:0),edge:dmInfo(h)?h.x:h.x+(he?he.offsetWidth:0)});
-    }
+      return{id:h.id,text:h.text,y1:y1-8,y2:y2+8,color:gc(h.colorId).border,right:h.x+(he?he.offsetWidth:0),edge:dmInfo(h)?h.x:h.x+(he?he.offsetWidth:0)};
+    };
+    if(solo){dmLanes.push(band(r,[r]));continue;}
+    const own=vis.filter(dmHasLane).map(h=>band(h,[h])).filter(Boolean),pool=loose.length?band(r,loose.slice()):null;
+    // in a map last tidied before loose items shared a lane they can sit among the other lanes, so there they keep a band each
+    const mixed=pool&&own.some(o=>o.y1<pool.y2&&pool.y1<o.y2);
+    dmLanes.push(...own,...(mixed?loose.map(h=>band(h,[h])):pool?[pool]:[]));
   }
   drawDateAxis();
 }
@@ -4369,12 +4384,19 @@ function dateTidy(scope,quiet){
   const key=n=>{const i=dmInfo(n);return i?(i.bar?i.s:i.d):null;};
   const cmp=(a,b)=>{const ka=key(a),kb=key(b);if(ka!==null&&kb!==null&&ka!==kb)return ka-kb;if((ka===null)!==(kb===null))return ka===null?1:-1;return 0;};
   const below=n=>{const r=[];for(const c of gch(n.id)){if(isHidden(c))continue;r.push(c);if(!c.collapsed)r.push(...below(c));}return r;};
-  // lanes: the children of each top node (or the top node itself when it is a leaf group)
+  // lanes: the children of each top node that have items of their own, and one for its loose items
+  // (headed by the top node itself when loose items are all it has)
   const lanes=[];
   for(const t of tops){
     const kids=t.collapsed?[]:gch(t.id).filter(c=>!isHidden(c));
-    if(scope==='branch'||!kids.length)lanes.push({head:t,items:t.collapsed?[]:below(t),root:null});
-    else{kids.forEach((k,i)=>lanes.push({head:k,items:k.collapsed?[]:below(k),root:i===0?t:null,rootGroup:t}));}
+    if(scope==='branch'||!kids.length||dmRootLane(t))lanes.push({head:t,items:t.collapsed?[]:below(t),root:null});
+    else{
+      const loose=kids.filter(k=>!dmHasLane(k));
+      kids.forEach((k,i)=>{
+        if(!loose.includes(k))lanes.push({head:k,items:k.collapsed?[]:below(k),root:i===0?t:null});
+        else if(k===loose[0])lanes.push({head:null,items:loose,root:i===0?t:null});
+      });
+    }
   }
   let y=Math.min(...tops.map(t=>t.y));
   const laneInfo=[],rootOwn=new Set();
@@ -4382,20 +4404,20 @@ function dateTidy(scope,quiet){
     // a root that has dates of its own is a bar, so it gets a row of its own above its first lane
     if(L.root&&dmInfo(L.root)){L.root.y=y;rootOwn.add(L.root.id);y+=ROW;}
     const dated=L.items.filter(n=>dmInfo(n)).sort(cmp),undated=L.items.filter(n=>!dmInfo(n));
-    const own=dmInfo(L.head)?[L.head]:[];
+    const own=L.head&&dmInfo(L.head)?[L.head]:[];
     const rowsEnd=[];const place=n=>{
       const el=elOf(n.id),w=(el?el.offsetWidth:160)+H_GAP;let r=0;
       while(r<rowsEnd.length&&rowsEnd[r]>n.x-H_GAP)r++;
       rowsEnd[r]=n.x+w;n.y=y+r*ROW;
     };
-    L.head.y=y;
+    if(L.head)L.head.y=y;
     // x for dated nodes is known from their dates
     applyDateLayout();
     own.concat(dated).forEach(place);
     // undated items stack beneath the dated rows, each as tall as its own card; an undated heading card also needs room
     let uy=y+Math.max(rowsEnd.length,own.length?1:0)*ROW;
     undated.forEach(n=>{n.y=uy;const e=elOf(n.id);uy+=Math.max(ROW,(e?e.offsetHeight:30)+6);});
-    const he=elOf(L.head.id),headNeed=(!own.length&&he)?he.offsetHeight+6:0;
+    const he=L.head&&elOf(L.head.id),headNeed=(!own.length&&he)?he.offsetHeight+6:0;
     const laneH=Math.max(uy-y,headNeed,ROW);
     laneInfo.push({L,top:y,rows:Math.round(laneH/ROW)});
     y+=laneH+LANE_GAP;

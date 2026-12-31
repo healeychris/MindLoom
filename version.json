@@ -1,1 +1,1 @@
-{"version": "1.83.3", "date": "2026-12-30", "notes": "MindLoom for teams now has its own box on File > About and a button on the Help tab. Both open the MindLoom Team pages at mindloom.fun. Nothing else in the app has changed."}
+{"version": "1.83.4", "date": "2026-12-31", "notes": "Date Axis: a branch detached as a root now packs into the same few rows as before, with its heading in line with the others. Items placed directly under a root share one swimlane instead of taking a row each. Selecting a detached root shows its links and fades the rest, as it does for a branch."}
