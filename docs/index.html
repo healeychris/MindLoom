@@ -1241,10 +1241,10 @@
   #about-box p.ab-tag { color:var(--text-muted); margin:0 0 12px; max-width:560px; }
   #about-box p.ab-lic { color:var(--text-muted); margin:0 0 12px; max-width:560px; font-size:12px; }
   #about-box p.ab-lic a { color:inherit; text-decoration:underline; }
-  #about-box .upd-row { margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border); }
-  #about-box .ab-guide { margin-left:auto; color:var(--accent); text-decoration:none; font-size:13px; white-space:nowrap; }
+  #about-box .ab-links { margin-bottom:16px; padding-bottom:14px; border-bottom:1px solid var(--border); }
+  #about-box .ab-guide { color:var(--accent); text-decoration:none; font-size:13px; white-space:nowrap; }
   #about-box .ab-guide:hover { text-decoration:underline; }
-  #about-box .ab-cs { margin-left:14px; }
+  #about-box .ab-links { gap:6px 24px; margin-top:10px; }
   .ab-tabs { display:flex; gap:4px; margin-bottom:14px; }
   .ab-tabs button { background:none; border:none; border-bottom:2px solid transparent; color:var(--text-muted); font:inherit; font-size:13px; padding:5px 12px; cursor:pointer; }
   .ab-tabs button:hover { color:var(--text); }
@@ -1259,7 +1259,7 @@
   .ab-tiplist { margin:0; padding-left:18px; font-size:13px; line-height:1.55; color:var(--text-muted); }
   .ab-tiplist li { margin-bottom:6px; }
   #about-box #ab-keys .shortcut-grid { grid-template-columns:auto 1fr auto 1fr; gap:5px 12px; }
-  @media (max-width:640px) { .ab-cards { grid-template-columns:1fr 1fr; } #about-box #ab-keys .shortcut-grid { grid-template-columns:auto 1fr; } #about-box { padding:22px 18px; } #about-box .ab-guide { margin-left:0; } }
+  @media (max-width:640px) { .ab-cards { grid-template-columns:1fr 1fr; } #about-box #ab-keys .shortcut-grid { grid-template-columns:auto 1fr; } #about-box { padding:22px 18px; } }
   #about-box .shortcut-grid { display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:12px; }
   #about-box .shortcut-grid kbd {
     font-family:var(--font); font-size:11px; color:var(--text-muted);
@@ -2114,6 +2114,9 @@ body.st-synthwave #rb .brand{background:linear-gradient(90deg,#ff4fd8,#00eaff);-
     <div class="upd-row">
       <button class="dp-mini" type="button" id="upd-btn" onclick="checkForUpdate()" title="Look up the latest version on GitHub. Only runs when you click, nothing is sent from your map.">Check for updates</button>
       <span id="upd-msg" role="status" aria-live="polite">Only checks when you click.</span>
+      <button class="dp-mini" type="button" id="repo-btn" onclick="openRepo()" title="Open the public MindLoom project page on GitHub in a new tab (needs an internet connection)">MindLoom on GitHub &#8599;</button>
+    </div>
+    <div class="upd-row ab-links">
       <a class="ab-guide" href="https://mindloom.fun/guide/" target="_blank" rel="noopener noreferrer" title="Screenshots and step-by-step recipes (needs an internet connection)">User Guide &#8599;</a>
       <a class="ab-guide ab-cs" href="https://mindloom.fun/guide/cheatsheet.html" target="_blank" rel="noopener noreferrer" title="One page to print and keep by your desk (needs an internet connection)">Cheat sheet &#8599;</a>
       <a class="ab-guide ab-cs for-team" href="https://mindloom.fun/team/" target="_blank" rel="noopener noreferrer" title="Shared maps, sign-in and version history on your own server (needs an internet connection)">MindLoom for teams &#8599;</a>
@@ -2245,6 +2248,7 @@ const COMMANDS=[
   {id:"file.startShareTour",fn:"startShareTour",label:"How to share a map",tip:"A guided walk through sharing a map with your team: save it in a shared folder, turn on Shared map, enter your name and see who is here"},
   {id:"file.openGuide",fn:"openGuide",label:"User Guide&hellip;",tip:"Open the full illustrated User Guide in your browser. It needs an internet connection; MindLoom itself never goes online on its own."},
   {id:"file.openTeams",fn:"openTeams",label:"MindLoom for teams&hellip;",tip:"See the paid edition for teams: a shared map library, sign-in and version history on your own server. Opens mindloom.fun in a new tab (needs an internet connection)"},
+  {id:"file.openRepo",fn:"openRepo",label:"MindLoom on GitHub&hellip;",tip:"Open the public MindLoom project page on GitHub, with every release to download and the list of changes, in a new tab (needs an internet connection)"},
   {id:"file.showAbout",fn:"showAbout",label:"About MindLoom",tip:"Version, features and information about MindLoom"},
   {id:"edit.undo",fn:"undo",label:"Undo",hint:"Ctrl+Z",tip:"Undo the last change to the map: nodes, links, bookmarks and hidden trees (not saved views or display settings)"},
   {id:"edit.redo",fn:"redo",label:"Redo",hint:"Ctrl+Y",tip:"Redo the change you just undid"},
@@ -3275,7 +3279,7 @@ function sanitizeLinks(raw,list){
 const OLD_KEY='mindmap_v5';
 const LEGACY_KEY='mindloom_v1';
 const STORE_KEY=location.protocol==='file:'?LEGACY_KEY+':'+location.pathname:LEGACY_KEY;
-const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.84.0';
+const FORMAT_NAME='MindLoom',FORMAT_VERSION=6,APP_VERSION='1.84.1';
 const BK_KEY=STORE_KEY+':backups',BACKUP_EVERY=10*60*1000,NUDGE_EVERY=10*60*1000,BACKUP_KEEP=6,PROTECTED_KEEP=6,PROTECTED_LABELS=['last session','before open','before load','before new map','before restore'];
 let storageWarned=false;
 function storageGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -9812,6 +9816,7 @@ async function checkForUpdate(){
   }catch(e){say('Could not reach GitHub. Check your internet connection and try again.');}
   finally{clearTimeout(tm);btn.disabled=false;}
 }
+function openRepo(){window.open(REPO_URL,'_blank','noopener,noreferrer');}
 function showAbout(){$('#about-overlay').classList.add('visible');}
 document.querySelectorAll('.ab-tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.ab-tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.ab-pane').forEach(x=>x.classList.toggle('on',x.id===b.dataset.ab));}));
 function closeAbout(){$('#about-overlay').classList.remove('visible');$('#demo-section').classList.remove('show');}
@@ -11005,6 +11010,7 @@ const RB_I={
  tour:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  guide:'<path d="M4 4h6a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4zM20 4h-6a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h6z"/>',
  welcome:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/>',
+ github:'<circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 7.5v9M18 10.5c0 4-12 2-12 6"/>',
  about:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
  keys:'<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h1M10 10h1M14 10h1M18 10h0M7 14h10"/>',
  folder:'<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>',
@@ -11282,7 +11288,7 @@ function rbPage(p){
   if(p==='import')return '<h2>Import</h2><div class="bs-tiles">'+rbTile('file.importCSV','csv','From CSV')+rbTile('file.importMarkdown','md','From Markdown')+rbTile('file.openMerge','merge','Merge from file…')+'</div>';
   if(p==='print')return '<h2>Print</h2><div class="bs-tiles">'+rbTile('file.printMap','print','Print the map')+rbTile('tb.toggleReport','report','Status report','Open the status report, which has its own Print button.')+'</div>';
   if(p==='help')return '<h2>Help</h2><div class="bs-tiles">'+rbTile('file.startTour','tour','1-minute tour')+rbTile('file.startShareTour','shared','How to share a map')+rbTile('file.openGuide','guide','User Guide')+rbTile('app.openPalette','keys','Every command','Search every command and its shortcut (Ctrl+K).')+'</div>';
-  if(p==='about')return '<h2>About</h2><div class="bs-tiles">'+rbTile('file.showAbout','about','About MindLoom','Version '+APP_VERSION+', features, keyboard shortcuts and the update check.')+rbTile('file.openTeams','teams','MindLoom for teams','See the paid edition: a shared map library, sign-in and version history on your own server. Opens mindloom.fun.')+'</div>';
+  if(p==='about')return '<h2>About</h2><div class="bs-tiles">'+rbTile('file.showAbout','about','About MindLoom','Version '+APP_VERSION+', features, keyboard shortcuts and the update check.')+rbTile('file.openTeams','teams','MindLoom for teams','See the paid edition: a shared map library, sign-in and version history on your own server. Opens mindloom.fun.')+rbTile('file.openRepo','github','MindLoom on GitHub','The public project page: every release to download and the list of changes. Opens github.com.')+'</div>';
   return '';
 }
 let rbPageOn='new';
