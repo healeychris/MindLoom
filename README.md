@@ -1,6 +1,6 @@
 <img src="icons/mindloom-128.png" width="96" alt="MindLoom icon">
 
-# MINDLOOM FEATURES (v1.84.0)
+# MINDLOOM FEATURES (v1.84.1)
 
 Use MindLoom online:  https://mindloom.fun
 User Guide:           https://mindloom.fun/guide/
@@ -16,7 +16,10 @@ LICENCE
 MindLoom is free to use, at work or at home, under the PolyForm Internal Use License 1.0.0 (see LICENSE). You may use it and change it for your own use, but you may not resell it or redistribute it. Copyright (c) 2026 Chris Healey.
 
 
-WHAT'S NEW IN 1.84.0
+WHAT'S NEW IN 1.84.1
+MindLoom on GitHub: a button on the About screen and a box on File > About open this project page, with every release to download. Nothing else in the app has changed.
+
+EARLIER IN 1.84.0
 Right-click an empty part of the map for a fuller menu. Add a node, add several nodes, paste or add a zone exactly where you clicked, or tidy the whole map, Fit All, Expand All and Collapse All. On the Date Axis the menu has Fit All, Expand All and Collapse All.
 
 EARLIER IN 1.83.4
